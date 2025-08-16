@@ -1,24 +1,34 @@
-'use client'
-import React from 'react'
-import useImageSubmit from '@/hooks/useImageSubmit'
-import EditorImgUpload from '../globalImgUpload'
-import { useGetImageQuery } from '@/redux-store/services/image'
-import CustomTextField from '@/@core/components/mui/TextField'
-import ErrorMsg from '@/components/common/error-msg'
-import { Button } from '@mui/material'
+'use client';
+import React from 'react';
+import useImageSubmit from '@/hooks/useImageSubmit';
+import EditorImgUpload from '../globalImgUpload';
+import { useGetImageQuery } from '@/redux-store/services/image';
+import CustomTextField from '@/@core/components/mui/TextField';
+import ErrorMsg from '@/components/common/error-msg';
+import { Button } from '@mui/material';
+import Loader from '@/components/Loader';
 
 const EditImage = ({ id }: { id: string }) => {
-  const { data: imageData, isError, isLoading } = useGetImageQuery(id)
+  const { data: imageData, isError, isLoading } = useGetImageQuery(id);
 
-  const { errors, control, editorImg, setEditorImg, handleSubmit, register, isSubmitted, handleSubmitEditImage } =
-    useImageSubmit()
+  const {
+    errors,
+    control,
+    editorImg,
+    setEditorImg,
+    handleSubmit,
+    register,
+    isSubmitted,
+    handleSubmitEditImage,
+    editImageLoading
+  } = useImageSubmit();
 
   if (isError) {
-    return <div className='text-red-500'>Error fetching category data</div>
+    return <div className='text-red-500'>Error fetching category data</div>;
   }
 
   if (isLoading) {
-    return <div className='text-gray-500'>Loading...</div>
+    return <div className='text-gray-500'>Loading...</div>;
   }
 
   return (
@@ -29,7 +39,7 @@ const EditImage = ({ id }: { id: string }) => {
             isSubmitted={isSubmitted}
             setImage={setEditorImg}
             image={editorImg}
-            default_img={imageData?.url}
+            default_img={imageData?.image}
           />
 
           <div className='mb-6'>
@@ -42,18 +52,18 @@ const EditImage = ({ id }: { id: string }) => {
               type='text'
               name='image_name'
               placeholder='Enter image name'
-              defaultValue={imageData?.name}
+              defaultValue={imageData?.imagename}
             />
-            <ErrorMsg msg={(errors?.parent?.message as string) || ''} />
+            <ErrorMsg msg={(errors?.name?.message as string) || ''} />
           </div>
 
-          <Button type='submit' variant='contained' className='w-full'>
-            Edit Image
+          <Button type='submit' variant='contained' className='w-full' disabled={editImageLoading}>
+            <Loader loading={editImageLoading}>Edit Image</Loader>
           </Button>
         </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default EditImage
+export default EditImage;

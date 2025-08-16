@@ -1,6 +1,6 @@
-'use client'
+'use client';
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react';
 
 import {
   Box,
@@ -13,16 +13,16 @@ import {
   Skeleton,
   TablePagination,
   Typography
-} from '@mui/material'
+} from '@mui/material';
 
-import classnames from 'classnames'
-import Image from 'next/image'
+import classnames from 'classnames';
+import Image from 'next/image';
 
-import CategoryImgUpload from '../globalImgUpload'
-import ErrorMsg from '@/components/common/error-msg'
-import tableStyles from '@core/styles/table.module.css'
-import OptionMenu from '@core/components/option-menu'
-import CustomTextField from '@core/components/mui/TextField'
+import CategoryImgUpload from '../globalImgUpload';
+import ErrorMsg from '@/components/common/error-msg';
+import tableStyles from '@core/styles/table.module.css';
+import OptionMenu from '@core/components/option-menu';
+import CustomTextField from '@core/components/mui/TextField';
 
 import {
   createColumnHelper,
@@ -35,35 +35,35 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable
-} from '@tanstack/react-table'
+} from '@tanstack/react-table';
 
-import CategoryChildren from '../categoryChildren'
-import useCategorySubmit from '@/hooks/useCategorySubmit'
-import type { ICategoryItem } from '@/types/apps/categoryTypes'
-import DebouncedInput from '@/components/common/debounced-input'
-import TablePaginationComponent from '@/components/TablePaginationComponent'
-import { useDeleteCategoryMutation, useGetAllCategoriesQuery } from '@/redux-store/services/category'
-import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler'
-import Loader from '@/components/Loader'
+import CategoryChildren from '../categoryChildren';
+import useCategorySubmit from '@/hooks/useCategorySubmit';
+import type { ICategoryItem } from '@/types/apps/categoryTypes';
+import DebouncedInput from '@/components/common/debounced-input';
+import TablePaginationComponent from '@/components/TablePaginationComponent';
+import { useDeleteCategoryMutation, useGetAllCategoriesQuery } from '@/redux-store/services/category';
+import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
+import Loader from '@/components/Loader';
 
 const CategoryTables = () => {
-  const { data: categories, isLoading, isError, error } = useGetAllCategoriesQuery()
-  const [deleteCategory, {}] = useDeleteCategoryMutation()
-  const { handleQueryError } = useQueryErrorHandler()
+  const { data: categories, isLoading, isError, error } = useGetAllCategoriesQuery();
+  const [deleteCategory, {}] = useDeleteCategoryMutation();
+  const { handleQueryError } = useQueryErrorHandler();
 
-  const [globalFilter, setGlobalFilter] = useState<string>('')
-  const [data, setData] = useState<ICategoryItem[]>([])
-  const [filteredData, setFilteredData] = useState<ICategoryItem[]>([])
-  const [isOpen, setIsOpen] = useState<boolean>(false)
+  const [globalFilter, setGlobalFilter] = useState<string>('');
+  const [data, setData] = useState<ICategoryItem[]>([]);
+  const [filteredData, setFilteredData] = useState<ICategoryItem[]>([]);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   useEffect(() => {
     if (categories?.result) {
-      setData(categories.result)
-      setFilteredData(categories.result)
+      setData(categories.result);
+      setFilteredData(categories.result);
     }
-  }, [categories])
+  }, [categories]);
 
-  const columnHelper = createColumnHelper<ICategoryItem>()
+  const columnHelper = createColumnHelper<ICategoryItem>();
 
   const columns = useMemo(
     () => [
@@ -86,7 +86,7 @@ const CategoryTables = () => {
               </Typography>
               <Typography className='font-medium text-sm truncate w-96' color='text.primary'>
                 {/* {row.original?.parent || 'No description'} */}
-                {row.original?.name || 'No description'}
+                {'No description'}
               </Typography>
             </div>
           </div>
@@ -134,7 +134,7 @@ const CategoryTables = () => {
       })
     ],
     [data]
-  )
+  );
 
   const table = useReactTable({
     data: filteredData || [],
@@ -150,13 +150,13 @@ const CategoryTables = () => {
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues(),
     onGlobalFilterChange: setGlobalFilter
-  })
+  });
 
   useEffect(() => {
     if (!!error) {
-      handleQueryError(error)
+      handleQueryError(error);
     }
-  }, [error])
+  }, [error]);
 
   const {
     errors,
@@ -171,7 +171,7 @@ const CategoryTables = () => {
     // categoryImg,
     // error: validationError,
     isSubmitted
-  } = useCategorySubmit()
+  } = useCategorySubmit();
 
   if (isLoading) {
     return (
@@ -183,7 +183,7 @@ const CategoryTables = () => {
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
       </Card>
-    )
+    );
   }
 
   if (isError) {
@@ -204,7 +204,7 @@ const CategoryTables = () => {
           </Box>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   return (
@@ -344,7 +344,7 @@ const CategoryTables = () => {
                         <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                       ))}
                     </tr>
-                  )
+                  );
                 })}
             </tbody>
           )}
@@ -356,12 +356,12 @@ const CategoryTables = () => {
         rowsPerPage={table.getState().pagination.pageSize}
         page={table.getState().pagination.pageIndex}
         onPageChange={(_, page) => {
-          table.setPageIndex(page)
+          table.setPageIndex(page);
         }}
         onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
       />
     </Card>
-  )
-}
+  );
+};
 
-export default CategoryTables
+export default CategoryTables;

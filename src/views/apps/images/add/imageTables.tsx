@@ -1,5 +1,5 @@
-'use client'
-import React, { useEffect, useMemo, useState } from 'react'
+'use client';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import {
   Button,
@@ -11,16 +11,16 @@ import {
   Skeleton,
   TablePagination,
   Typography
-} from '@mui/material'
+} from '@mui/material';
 
-import classnames from 'classnames'
-import Image from 'next/image'
+import classnames from 'classnames';
+import Image from 'next/image';
 
-import EditorImgUpload from '../globalImgUpload'
-import ErrorMsg from '@/components/common/error-msg'
-import tableStyles from '@core/styles/table.module.css'
-import OptionMenu from '@core/components/option-menu'
-import CustomTextField from '@core/components/mui/TextField'
+import EditorImgUpload from '../globalImgUpload';
+import ErrorMsg from '@/components/common/error-msg';
+import tableStyles from '@core/styles/table.module.css';
+import OptionMenu from '@core/components/option-menu';
+import CustomTextField from '@core/components/mui/TextField';
 
 import {
   createColumnHelper,
@@ -33,31 +33,32 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable
-} from '@tanstack/react-table'
+} from '@tanstack/react-table';
 
-import useImageSubmit from '@/hooks/useImageSubmit'
-import type { IImageItem, ImageRes } from '@/types/apps/imageTypes'
-import DebouncedInput from '@/components/common/debounced-input'
-import TablePaginationComponent from '@/components/TablePaginationComponent'
-import { useDeleteImageMutation, useGetAllImagesQuery } from '@/redux-store/services/image'
+import useImageSubmit from '@/hooks/useImageSubmit';
+import type { IImageItem, ImageRes } from '@/types/apps/imageTypes';
+import DebouncedInput from '@/components/common/debounced-input';
+import TablePaginationComponent from '@/components/TablePaginationComponent';
+import { useDeleteImageMutation, useGetAllImagesQuery } from '@/redux-store/services/image';
+import Loader from '@/components/Loader';
 
 const ImageTables = () => {
-  const { data: images, isError, isLoading } = useGetAllImagesQuery()
-  const [deleteImage, {}] = useDeleteImageMutation()
+  const { data: images, isError, isLoading } = useGetAllImagesQuery();
+  const [deleteImage, {}] = useDeleteImageMutation();
 
-  const [globalFilter, setGlobalFilter] = useState<string>('')
-  const [data, setData] = useState<IImageItem[]>([])
-  const [filteredData, setFilteredData] = useState<IImageItem[]>([])
-  const [isOpen, setIsOpen] = useState<boolean>(false)
+  const [globalFilter, setGlobalFilter] = useState<string>('');
+  const [data, setData] = useState<IImageItem[]>([]);
+  const [filteredData, setFilteredData] = useState<IImageItem[]>([]);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    if (images?.result) {
-      setData(images.result)
-      setFilteredData(images.result)
+    if (images?.imageGallary) {
+      setData(images.imageGallary);
+      setFilteredData(images.imageGallary);
     }
-  }, [images])
+  }, [images]);
 
-  const columnHelper = createColumnHelper<ImageRes>()
+  const columnHelper = createColumnHelper<ImageRes>();
 
   const columns = useMemo(
     () => [
@@ -69,17 +70,17 @@ const ImageTables = () => {
           </Typography>
         )
       }),
-      columnHelper.accessor('url', {
+      columnHelper.accessor('image', {
         header: 'Image',
         cell: ({ row }) => (
           <div>
-            <Image height={100} width={100} src={row.original.url} alt={row.original.name} />
+            <Image height={100} width={100} src={row.original.image} alt={row.original.imagename} />
           </div>
         )
       }),
-      columnHelper.accessor('name', {
+      columnHelper.accessor('imagename', {
         header: 'Title',
-        cell: ({ row }) => <Typography>{row.original.name}</Typography>
+        cell: ({ row }) => <Typography>{row.original.imagename}</Typography>
       }),
       columnHelper.accessor('action', {
         header: 'Action',
@@ -102,7 +103,7 @@ const ImageTables = () => {
                 {
                   text: 'Edit',
                   icon: 'tabler-pencil',
-                  href: `/en/dashboard/products/category/${row.original._id}`,
+                  href: `/en/dashboard/images/${row.original._id}`,
                   linkProps: {
                     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
                   }
@@ -119,7 +120,7 @@ const ImageTables = () => {
       })
     ],
     [data]
-  )
+  );
 
   const table = useReactTable({
     data: filteredData || [],
@@ -135,10 +136,19 @@ const ImageTables = () => {
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues(),
     onGlobalFilterChange: setGlobalFilter
-  })
+  });
 
-  const { errors, control, editorImg, setEditorImg, handleSubmit, register, handleSubmitImage, isSubmitted } =
-    useImageSubmit()
+  const {
+    errors,
+    control,
+    editorImg,
+    setEditorImg,
+    handleSubmit,
+    addImageLoading,
+    register,
+    handleSubmitImage,
+    isSubmitted
+  } = useImageSubmit();
 
   if (isLoading) {
     return (
@@ -150,7 +160,7 @@ const ImageTables = () => {
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
       </Card>
-    )
+    );
   }
 
   return (
@@ -208,11 +218,11 @@ const ImageTables = () => {
                       name='image_name'
                       placeholder='Enter image name'
                     />
-                    <ErrorMsg msg={(errors?.parent?.message as string) || ''} />
+                    <ErrorMsg msg={(errors?.name?.message as string) || ''} />
                   </div>
 
-                  <Button type='submit' variant='contained' className='w-full'>
-                    Add Image
+                  <Button type='submit' variant='contained' className='w-full' disabled={addImageLoading}>
+                    <Loader loading={addImageLoading}>Add Image</Loader>
                   </Button>
                 </div>
               </form>
@@ -269,7 +279,7 @@ const ImageTables = () => {
                         <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                       ))}
                     </tr>
-                  )
+                  );
                 })}
             </tbody>
           )}
@@ -281,12 +291,12 @@ const ImageTables = () => {
         rowsPerPage={table.getState().pagination.pageSize}
         page={table.getState().pagination.pageIndex}
         onPageChange={(_, page) => {
-          table.setPageIndex(page)
+          table.setPageIndex(page);
         }}
         onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
       />
     </Card>
-  )
-}
+  );
+};
 
-export default ImageTables
+export default ImageTables;
