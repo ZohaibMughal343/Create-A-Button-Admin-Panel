@@ -7,7 +7,7 @@ import { useAddImageMutation, useEditImageMutation } from '@/redux-store/service
 import { useRouter } from 'next/navigation';
 
 const useImageSubmit = () => {
-  const [editorImg, setEditorImg] = useState<string>('');
+  const [editorImg, setEditorImg] = useState<File | null>(null);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
   const [addImage, { isLoading: addImageLoading }] = useAddImageMutation();
@@ -18,6 +18,7 @@ const useImageSubmit = () => {
     handleSubmit,
     control,
     formState: { errors },
+    setValue,
     reset
   } = useForm();
 
@@ -30,7 +31,15 @@ const useImageSubmit = () => {
         imagename: data.image_name
       };
 
-      const res = await addImage({ ...image_data });
+      const formData = new FormData();
+      if (!!image_data.image) {
+        formData.append('image', image_data.image!);
+      }
+      if (!!image_data.imagename) {
+        formData.append('imagename', image_data.imagename);
+      }
+
+      const res = await addImage(formData);
       if ('error' in res) {
         if ('data' in res.error!) {
           const errorData = res.error.data as { message?: string };
@@ -42,7 +51,7 @@ const useImageSubmit = () => {
         notifySuccess('Category added successfully');
         setIsSubmitted(true);
         reset();
-        setEditorImg('');
+        setEditorImg(null);
       }
     } catch (error) {
       console.log(error);
@@ -58,8 +67,15 @@ const useImageSubmit = () => {
         imagename: data.image_name
       };
 
-      const res = await editImage({ id, data: image_data });
+      const formData = new FormData();
+      if (!!image_data.image) {
+        formData.append('image', image_data.image!);
+      }
+      if (!!image_data.imagename) {
+        formData.append('imagename', image_data.imagename);
+      }
 
+      const res = await editImage({ id, formData });
       if ('error' in res) {
         if ('data' in res.error!) {
           const errorData = res.error.data as { message?: string };
@@ -89,7 +105,8 @@ const useImageSubmit = () => {
     handleSubmitImage,
     isSubmitted,
     handleSubmitEditImage,
-    editImageLoading
+    editImageLoading,
+    setValue
   };
 };
 

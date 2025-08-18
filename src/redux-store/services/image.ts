@@ -16,11 +16,11 @@ export const imageService = createApi({
       keepUnusedDataFor: 600
     }),
     // Add image
-    addImage: builder.mutation<IAddImageResponse, IAddImage>({
-      query: data => ({
+    addImage: builder.mutation<IAddImageResponse, FormData>({
+      query: formData => ({
         url: `/imagegallary/upload-gallary-image`,
         method: 'POST',
-        body: data
+        body: formData
       }),
       invalidatesTags: ['AllImage']
     }),
@@ -33,11 +33,11 @@ export const imageService = createApi({
       invalidatesTags: ['AllImage', 'getImage']
     }),
     // Edit image
-    editImage: builder.mutation<IAddImageResponse, { id: string; data: Partial<ImageRes> }>({
-      query: ({ id, data }) => ({
+    editImage: builder.mutation<IAddImageResponse, { id: string; formData: FormData }>({
+      query: ({ id, formData }) => ({
         url: `/imagegallary/update-image/${id}`,
         method: 'PUT',
-        body: data
+        body: formData
       }),
       invalidatesTags: ['AllImage', 'getImage']
     }),

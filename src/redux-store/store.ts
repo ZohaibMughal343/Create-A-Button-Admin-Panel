@@ -1,20 +1,21 @@
 // Third-party Imports
-import { configureStore } from '@reduxjs/toolkit'
+import { configureStore } from '@reduxjs/toolkit';
 
 // Slice Imports
-import { chatSlice } from '@/redux-store/slices/chat'
-import { emailSlice } from '@/redux-store/slices/email'
-import { kanbanSlice } from '@/redux-store/slices/kanban'
+import { chatSlice } from '@/redux-store/slices/chat';
+import { emailSlice } from '@/redux-store/slices/email';
+import { kanbanSlice } from '@/redux-store/slices/kanban';
 
 // Api Imports
-import { authService } from './services/auth'
-import { orderService } from './services/order'
-import { imageService } from './services/image'
-import { productService } from './services/product'
-import { categoryService } from './services/category'
-import { templateService } from './services/template'
+import { authService } from './services/auth';
+import { fontService } from './services/font';
+import { orderService } from './services/order';
+import { imageService } from './services/image';
+import { productService } from './services/product';
+import { categoryService } from './services/category';
+import { templateService } from './services/template';
 
-import { templateCategoryService } from './services/templateCategory'
+import { templateCategoryService } from './services/templateCategory';
 
 export const store = configureStore({
   reducer: {
@@ -23,6 +24,7 @@ export const store = configureStore({
     [kanbanSlice.name]: chatSlice.reducer,
 
     [authService.reducerPath]: authService.reducer,
+    [fontService.reducerPath]: fontService.reducer,
     [orderService.reducerPath]: orderService.reducer,
     [imageService.reducerPath]: imageService.reducer,
     [productService.reducerPath]: productService.reducer,
@@ -34,6 +36,7 @@ export const store = configureStore({
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({ serializableCheck: false, immutableCheck: false }).concat(
       authService.middleware,
+      fontService.middleware,
       orderService.middleware,
       imageService.middleware,
       productService.middleware,
@@ -42,7 +45,7 @@ export const store = configureStore({
 
       templateCategoryService.middleware
     )
-})
+});
 
-export type RootState = ReturnType<typeof store.getState>
-export type AppDispatch = typeof store.dispatch
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

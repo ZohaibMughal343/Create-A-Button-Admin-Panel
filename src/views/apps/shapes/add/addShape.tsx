@@ -1,5 +1,11 @@
-const AddShape = () => {
-  return <div>Add Shape</div>
-}
+import ShapeTables from './shapeTables';
 
-export default AddShape
+const AddShape = () => {
+  return (
+    <div>
+      <ShapeTables />
+    </div>
+  );
+};
+
+export default AddShape;

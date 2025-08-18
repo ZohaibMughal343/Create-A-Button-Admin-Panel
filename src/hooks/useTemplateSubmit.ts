@@ -1,22 +1,22 @@
-import { notifySuccess, notifyError } from '@/utils/toast'
-import { useAddTemplateMutation, useEditTemplateMutation } from '@/redux-store/services/template'
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { useParams, useRouter } from 'next/navigation'
+import { notifySuccess, notifyError } from '@/utils/toast';
+import { useAddTemplateMutation, useEditTemplateMutation } from '@/redux-store/services/template';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useParams, useRouter } from 'next/navigation';
 
 const useTemplateSubmit = () => {
-  const [templateImg, setTemplateImg] = useState<string>('')
-  const [templateJson, setTemplateJson] = useState<string>('')
-  const [name, setName] = useState<string>('')
-  const [error, setError] = useState<string>('')
-  const [templateChildren, setTemplateChildren] = useState<string[]>([])
-  const [isSubmitted, setIsSubmitted] = useState<boolean>(false)
-  const [tags, setTags] = useState<string[]>([])
-  const router = useRouter()
+  const [templateImg, setTemplateImg] = useState<File | null>('');
+  const [templateJson, setTemplateJson] = useState<string>('');
+  const [name, setName] = useState<string>('');
+  const [error, setError] = useState<string>('');
+  const [templateChildren, setTemplateChildren] = useState<string[]>([]);
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [tags, setTags] = useState<string[]>([]);
+  const router = useRouter();
   // add
-  const [addTemplate, { isLoading: addLoading }] = useAddTemplateMutation()
+  const [addTemplate, { isLoading: addLoading }] = useAddTemplateMutation();
   // edit
-  const [editTemplate, { isLoading: editLoading }] = useEditTemplateMutation()
+  const [editTemplate, { isLoading: editLoading }] = useEditTemplateMutation();
 
   // react hook form
   const {
@@ -26,27 +26,27 @@ const useTemplateSubmit = () => {
     control,
     formState: { errors },
     reset
-  } = useForm()
+  } = useForm();
 
-  const { lang: locale } = useParams()
+  const { lang: locale } = useParams();
 
   //handleSubmitTemplate
   const handleSubmitTemplate = async (data: any) => {
     try {
       if (!templateImg) {
-        return notifyError('Image is required')
+        return notifyError('Image is required');
       }
       if (!data.name) {
-        return notifyError('Name is required')
+        return notifyError('Name is required');
       }
       if (!templateJson) {
-        return notifyError('Json file is required')
+        return notifyError('Json file is required');
       }
       if (!data.category) {
-        return notifyError('Category is required')
+        return notifyError('Category is required');
       }
       if (!tags.length) {
-        return notifyError('Tags are required')
+        return notifyError('Tags are required');
       }
 
       const template_data = {
@@ -55,28 +55,28 @@ const useTemplateSubmit = () => {
         name: data?.name,
         tags: tags,
         category: data?.category
-      }
+      };
 
-      const res = await addTemplate(template_data)
+      const res = await addTemplate(template_data);
       if ('error' in res) {
         if ('data' in res.error!) {
-          const errorData = res.error.data as { message?: string }
+          const errorData = res.error.data as { message?: string };
           if (typeof errorData.message === 'string') {
-            return notifyError(errorData.message)
+            return notifyError(errorData.message);
           }
         }
       } else {
-        notifySuccess('Template added successfully')
-        setIsSubmitted(true)
-        reset()
-        setTemplateChildren([])
-        setTemplateImg('')
+        notifySuccess('Template added successfully');
+        setIsSubmitted(true);
+        reset();
+        setTemplateChildren([]);
+        setTemplateImg(null);
       }
     } catch (error) {
-      console.log(error)
-      notifyError('Something went wrong')
+      console.log(error);
+      notifyError('Something went wrong');
     }
-  }
+  };
 
   //handle Submit edit Template
   const handleSubmitEditTemplate = async (data: any, id: string) => {
@@ -87,28 +87,28 @@ const useTemplateSubmit = () => {
         name: data?.name,
         tags: tags,
         category: data?.category
-      }
-      console.log('template_data', template_data)
+      };
+      console.log('template_data', template_data);
 
-      const res = await editTemplate({ id, data: template_data })
+      const res = await editTemplate({ id, data: template_data });
       if ('error' in res) {
         if ('data' in res.error!) {
-          const errorData = res.error.data as { message?: string }
+          const errorData = res.error.data as { message?: string };
           if (typeof errorData.message === 'string') {
-            return notifyError(errorData.message)
+            return notifyError(errorData.message);
           }
         }
       } else {
-        notifySuccess('Template update successfully')
-        router.push(`/${locale}/dashboard/template/template-list`)
-        setIsSubmitted(true)
-        reset()
+        notifySuccess('Template update successfully');
+        router.push(`/${locale}/dashboard/template/template-list`);
+        setIsSubmitted(true);
+        reset();
       }
     } catch (error) {
-      console.log(error)
-      notifyError('Something went wrong')
+      console.log(error);
+      notifyError('Something went wrong');
     }
-  }
+  };
 
   return {
     register,
@@ -130,7 +130,7 @@ const useTemplateSubmit = () => {
     handleSubmitEditTemplate,
     tags,
     setTags
-  }
-}
+  };
+};
 
-export default useTemplateSubmit
+export default useTemplateSubmit;

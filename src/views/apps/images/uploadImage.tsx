@@ -1,19 +1,19 @@
-'use client'
-import React from 'react'
-import Image from 'next/image'
-import SmClose from '@core/svg/smClose'
-import useCloudinary from '@/hooks/useCloudinary'
-import upload_default from '@/assets/Icons/upload.png'
+'use client';
+import React from 'react';
+import Image from 'next/image';
+import SmClose from '@core/svg/smClose';
+import useCloudinary from '@/hooks/useCloudinary';
+import upload_default from '@/assets/Icons/upload.png';
 
 type IPropType = {
-  file: { url: string; id: string }
-  setFormData?: React.Dispatch<React.SetStateAction<string[]>>
-  setImgUrl?: React.Dispatch<React.SetStateAction<string>>
-  isCenter?: boolean
-}
+  file: { url: string };
+  setFormData?: React.Dispatch<React.SetStateAction<string[]>>;
+  setImgUrl?: React.Dispatch<React.SetStateAction<string>>;
+  isCenter?: boolean;
+};
 
 const UploadImage = ({ file, setFormData, setImgUrl, isCenter = false }: IPropType) => {
-  const { handleDeleteImg, item } = useCloudinary(file, setFormData, setImgUrl)
+  const { handleDeleteImg, item } = useCloudinary(file, setFormData, setImgUrl);
   return (
     <>
       {item.url && (
@@ -27,7 +27,7 @@ const UploadImage = ({ file, setFormData, setImgUrl, isCenter = false }: IPropTy
               height={100}
             />
             <button
-              onClick={() => handleDeleteImg(file)}
+              onClick={() => setImgUrl && setImgUrl('')}
               type='button'
               className='absolute -top-4 -right-3 text-red-500 focus:outline-none'
             >
@@ -50,7 +50,7 @@ const UploadImage = ({ file, setFormData, setImgUrl, isCenter = false }: IPropTy
         </div>
       )}
     </>
-  )
-}
+  );
+};
 
-export default UploadImage
+export default UploadImage;

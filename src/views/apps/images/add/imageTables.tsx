@@ -147,8 +147,24 @@ const ImageTables = () => {
     addImageLoading,
     register,
     handleSubmitImage,
-    isSubmitted
+    isSubmitted,
+    setValue
   } = useImageSubmit();
+
+  useEffect(() => {
+    if (editorImg?.name) {
+      const nameWithoutExt =
+        editorImg.name
+          .split(/(\\|\/)/g)
+          .pop()!
+          .replace(/\.(jpg|jpeg|png|webp|gif|bmp|tiff)$/i, '')
+          .replace(/\s+/g, '-')
+          .trim() || '';
+
+      const capitalized = nameWithoutExt.charAt(0).toUpperCase() + nameWithoutExt.slice(1);
+      setValue('image_name', capitalized);
+    }
+  }, [editorImg]);
 
   if (isLoading) {
     return (
@@ -218,7 +234,7 @@ const ImageTables = () => {
                       name='image_name'
                       placeholder='Enter image name'
                     />
-                    <ErrorMsg msg={(errors?.name?.message as string) || ''} />
+                    <ErrorMsg msg={(errors?.image_name?.message as string) || ''} />
                   </div>
 
                   <Button type='submit' variant='contained' className='w-full' disabled={addImageLoading}>

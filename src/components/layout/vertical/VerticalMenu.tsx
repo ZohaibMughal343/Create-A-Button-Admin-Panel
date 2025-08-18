@@ -1,41 +1,41 @@
-import { useParams } from 'next/navigation'
-import { useTheme } from '@mui/material/styles'
-import PerfectScrollbar from 'react-perfect-scrollbar'
-import type { getDictionary } from '@/utils/getDictionary'
-import type { VerticalMenuContextProps } from '@menu/components/vertical-menu/Menu'
-import { Menu, MenuItem, MenuSection, SubMenu } from '@menu/vertical-menu'
-import useVerticalNav from '@menu/hooks/useVerticalNav'
-import StyledVerticalNavExpandIcon from '@menu/styles/vertical/StyledVerticalNavExpandIcon'
-import menuItemStyles from '@core/styles/vertical/menuItemStyles'
-import menuSectionStyles from '@core/styles/vertical/menuSectionStyles'
+import { useParams } from 'next/navigation';
+import { useTheme } from '@mui/material/styles';
+import PerfectScrollbar from 'react-perfect-scrollbar';
+import type { getDictionary } from '@/utils/getDictionary';
+import type { VerticalMenuContextProps } from '@menu/components/vertical-menu/Menu';
+import { Menu, MenuItem, MenuSection, SubMenu } from '@menu/vertical-menu';
+import useVerticalNav from '@menu/hooks/useVerticalNav';
+import StyledVerticalNavExpandIcon from '@menu/styles/vertical/StyledVerticalNavExpandIcon';
+import menuItemStyles from '@core/styles/vertical/menuItemStyles';
+import menuSectionStyles from '@core/styles/vertical/menuSectionStyles';
 
 type RenderExpandIconProps = {
-  open?: boolean
-  transitionDuration?: VerticalMenuContextProps['transitionDuration']
-}
+  open?: boolean;
+  transitionDuration?: VerticalMenuContextProps['transitionDuration'];
+};
 
 type Props = {
-  dictionary: Awaited<ReturnType<typeof getDictionary>>
-  scrollMenu: (container: any, isPerfectScrollbar: boolean) => void
-}
+  dictionary: Awaited<ReturnType<typeof getDictionary>>;
+  scrollMenu: (container: any, isPerfectScrollbar: boolean) => void;
+};
 
 const RenderExpandIcon = ({ open, transitionDuration }: RenderExpandIconProps) => (
   <StyledVerticalNavExpandIcon open={open} transitionDuration={transitionDuration}>
     <i className='tabler-chevron-right' />
   </StyledVerticalNavExpandIcon>
-)
+);
 
 const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
   // Hooks
-  const theme = useTheme()
-  const verticalNavOptions = useVerticalNav()
-  const params = useParams()
+  const theme = useTheme();
+  const verticalNavOptions = useVerticalNav();
+  const params = useParams();
 
   // Vars
-  const { isBreakpointReached, transitionDuration } = verticalNavOptions
-  const { lang: locale } = params
+  const { isBreakpointReached, transitionDuration } = verticalNavOptions;
+  const { lang: locale } = params;
 
-  const ScrollWrapper = isBreakpointReached ? 'div' : PerfectScrollbar
+  const ScrollWrapper = isBreakpointReached ? 'div' : PerfectScrollbar;
 
   return (
     <ScrollWrapper
@@ -86,6 +86,10 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
             Images
           </MenuItem>
 
+          <MenuItem href={`/${locale}/dashboard/fonts`} icon={<i className='tabler-text-size' />}>
+            Fonts
+          </MenuItem>
+
           <MenuItem href={`/${locale}/dashboard/shapes`} icon={<i className='tabler-sort-descending-shapes' />}>
             Shapes
           </MenuItem>
@@ -105,7 +109,7 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
         <GenerateVerticalMenu menuData={menuData(dictionary)} />
       </Menu> */}
     </ScrollWrapper>
-  )
-}
+  );
+};
 
-export default VerticalMenu
+export default VerticalMenu;

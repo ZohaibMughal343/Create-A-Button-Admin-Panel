@@ -1,18 +1,24 @@
-import { useUploadImageMutation } from '@/redux-store/services/cloudinary'
+// import { useUploadImageMutation } from '@/redux-store/services/cloudinary';
 
 const useUploadImage = () => {
-  const [uploadImage, { data: uploadData, isError, isLoading, error }] = useUploadImageMutation()
+  // const [uploadImage, { data: uploadData, isError, isLoading, error }] = useUploadImageMutation();
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    setImage: React.Dispatch<React.SetStateAction<File | null>>,
+    setImagePreviewUrl: React.Dispatch<React.SetStateAction<string>>
+  ) => {
     if (e.target && e.target.files && e.target.files.length > 0) {
-      const file = e.target.files[0]
-      const formData = new FormData()
-      formData.append('image', file)
-      uploadImage(formData)
+      const file = e.target.files[0];
+      setImage(file);
+
+      // Generate local preview URL
+      const previewUrl = URL.createObjectURL(file);
+      setImagePreviewUrl(previewUrl);
     }
-  }
+  };
 
-  return { handleImageUpload, uploadData, isError, isLoading, error }
-}
+  return { handleImageUpload };
+};
 
-export default useUploadImage
+export default useUploadImage;
