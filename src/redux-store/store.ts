@@ -10,6 +10,7 @@ import { kanbanSlice } from '@/redux-store/slices/kanban';
 import { authService } from './services/auth';
 import { fontService } from './services/font';
 import { orderService } from './services/order';
+import { shapeService } from './services/shape';
 import { imageService } from './services/image';
 import { productService } from './services/product';
 import { categoryService } from './services/category';
@@ -26,6 +27,7 @@ export const store = configureStore({
     [authService.reducerPath]: authService.reducer,
     [fontService.reducerPath]: fontService.reducer,
     [orderService.reducerPath]: orderService.reducer,
+    [shapeService.reducerPath]: shapeService.reducer,
     [imageService.reducerPath]: imageService.reducer,
     [productService.reducerPath]: productService.reducer,
     [categoryService.reducerPath]: categoryService.reducer,
@@ -38,6 +40,7 @@ export const store = configureStore({
       authService.middleware,
       fontService.middleware,
       orderService.middleware,
+      shapeService.middleware,
       imageService.middleware,
       productService.middleware,
       categoryService.middleware,

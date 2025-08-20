@@ -15,13 +15,13 @@ const GlobalFontUpload = ({ setFont, isSubmitted, default_font, font, setIsSubmi
   const { handleFontUpload /* uploadFontData, isError, isLoading  */ } = useUploadFont();
   // const showDefaultImage = !uploadFontData && !isLoading && !isError && default_font;
   console.log(font);
-  const upload_json = font ? (
+  const upload_file = font ? (
     <div className='text-center'>
       <p className='text-sm text-gray-600'>{font.name}</p>
     </div>
-  ) : default_font?.font_name ? (
+  ) : default_font ? (
     <div className='text-center'>
-      <p className='text-sm text-gray-600'>{default_font.id}.json</p>
+      <p className='text-sm text-gray-600'>{default_font}</p>
     </div>
   ) : null;
 
@@ -46,14 +46,7 @@ const GlobalFontUpload = ({ setFont, isSubmitted, default_font, font, setIsSubmi
         </label>
       </div>
       <div className='text-center'>
-        <p className='text-sm text-gray-600 w-96 break-words text-start'>{default_font}</p>
-        {isSubmitted ? (
-          <div className='text-center'>
-            <span className='text-tiny text-center w-full inline-block mb-3'>(Only ttf file will be accepted)</span>
-          </div>
-        ) : (
-          upload_json
-        )}
+        <p className='text-sm text-gray-600 w-96 break-words text-start'>{upload_file}</p>
       </div>
     </div>
   );

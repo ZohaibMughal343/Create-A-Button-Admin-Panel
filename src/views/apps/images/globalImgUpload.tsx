@@ -1,10 +1,9 @@
 'use client';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@mui/material';
-import React, { useEffect, useState } from 'react';
 import UploadImage from './uploadImage';
 import useUploadImage from '@/hooks/useUploadImg';
-import Loading from '@/components/common/loading';
 import upload_default from '@/assets/Icons/upload.png';
 
 // prop type
@@ -16,7 +15,7 @@ type IPropType = {
   setIsSubmitted?: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmitted }: IPropType) => {
+const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmitted, setValue }: IPropType) => {
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string>('');
   const { handleImageUpload } = useUploadImage();
 
@@ -27,6 +26,8 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
       }}
       isCenter={true}
       setImgUrl={setImagePreviewUrl}
+      setImage={setImage}
+      setValue={setValue}
     />
   ) : (
     <Image src={upload_default} alt='upload-img' width={100} height={91} />

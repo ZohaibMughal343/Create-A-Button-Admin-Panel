@@ -10,6 +10,10 @@ const useImageSubmit = () => {
   const [editorImg, setEditorImg] = useState<File | null>(null);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
+  const [name, setName] = useState<string>('');
+  const [error, setError] = useState<string>('');
+  const [tags, setTags] = useState<string[]>([]);
+
   const [addImage, { isLoading: addImageLoading }] = useAddImageMutation();
   const [editImage, { isLoading: editImageLoading }] = useEditImageMutation();
 
@@ -28,7 +32,8 @@ const useImageSubmit = () => {
     try {
       const image_data = {
         image: editorImg,
-        imagename: data.image_name
+        imagename: data.image_name,
+        image_tags: tags
       };
 
       const formData = new FormData();
@@ -37,6 +42,15 @@ const useImageSubmit = () => {
       }
       if (!!image_data.imagename) {
         formData.append('imagename', image_data.imagename);
+      }
+      if (image_data.image_tags.length === 0) {
+        setError('Please add at least one tag.');
+        return;
+      } else {
+        setError('');
+      }
+      if (!!image_data.image_tags) {
+        formData.append('image_tags', image_data.image_tags);
       }
 
       const res = await addImage(formData);
@@ -48,9 +62,10 @@ const useImageSubmit = () => {
           }
         }
       } else {
-        notifySuccess('Category added successfully');
+        notifySuccess('Image added successfully');
         setIsSubmitted(true);
         reset();
+        setTags([]);
         setEditorImg(null);
       }
     } catch (error) {
@@ -64,7 +79,8 @@ const useImageSubmit = () => {
     try {
       const image_data = {
         image: editorImg,
-        imagename: data.image_name
+        imagename: data.image_name,
+        image_tags: tags
       };
 
       const formData = new FormData();
@@ -73,6 +89,15 @@ const useImageSubmit = () => {
       }
       if (!!image_data.imagename) {
         formData.append('imagename', image_data.imagename);
+      }
+      if (image_data.image_tags.length === 0) {
+        setError('Please add at least one tag.');
+        return;
+      } else {
+        setError('');
+      }
+      if (!!image_data.image_tags) {
+        formData.append('image_tags', image_data.image_tags);
       }
 
       const res = await editImage({ id, formData });
@@ -84,7 +109,7 @@ const useImageSubmit = () => {
           }
         }
       } else {
-        notifySuccess('Category update successfully');
+        notifySuccess('Image update successfully');
         router.push('/en/dashboard/images');
         setIsSubmitted(true);
         reset();
@@ -106,6 +131,10 @@ const useImageSubmit = () => {
     isSubmitted,
     handleSubmitEditImage,
     editImageLoading,
+    tags,
+    setTags,
+    error,
+    setError,
     setValue
   };
 };

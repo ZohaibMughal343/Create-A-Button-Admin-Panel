@@ -7,15 +7,28 @@ import React from 'react';
 import Loader from '@/components/Loader';
 import { Button } from '@mui/material';
 import ErrorMsg from '@/components/common/error-msg';
+import FontTags from '../fontTags';
 
 const EditFont = ({ id }: { id: string }) => {
   const { data: fontData, isError, isLoading } = useGetFontQuery(id);
 
-  const { errors, control, font, setFont, handleSubmit, register, isSubmitted, handleSubmitEditFont, editFontLoading } =
-    useFontSubmit();
+  const {
+    errors,
+    control,
+    font,
+    setFont,
+    handleSubmit,
+    register,
+    isSubmitted,
+    handleSubmitEditFontFile,
+    editFontLoading,
+    tags,
+    setTags,
+    error: validationError
+  } = useFontSubmit();
 
   if (isError) {
-    return <div className='text-red-500'>Error fetching category data</div>;
+    return <div className='text-red-500'>Error fetching font data</div>;
   }
 
   if (isLoading) {
@@ -24,7 +37,7 @@ const EditFont = ({ id }: { id: string }) => {
 
   return (
     <div className='max-w-md mx-auto'>
-      <form onSubmit={handleSubmit(values => handleSubmitEditFont(values, id))}>
+      <form onSubmit={handleSubmit(values => handleSubmitEditFontFile(values, id))}>
         <div className='mb-6 bg-backgroundPaper px-6 py-8 rounded-md'>
           <GlobalFontUpload isSubmitted={isSubmitted} setFont={setFont} font={font} default_font={fontData?.font} />
 
@@ -42,6 +55,14 @@ const EditFont = ({ id }: { id: string }) => {
             />
             <ErrorMsg msg={(errors?.font_name?.message as string) || ''} />
           </div>
+
+          <FontTags
+            register={register}
+            tags={tags}
+            setTags={setTags}
+            error={validationError}
+            default_value={fontData?.font_tags}
+          />
 
           <Button type='submit' variant='contained' className='w-full' disabled={editFontLoading}>
             <Loader loading={editFontLoading}>Edit Image</Loader>

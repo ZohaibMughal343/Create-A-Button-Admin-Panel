@@ -41,6 +41,7 @@ import DebouncedInput from '@/components/common/debounced-input';
 import TablePaginationComponent from '@/components/TablePaginationComponent';
 import { useDeleteImageMutation, useGetAllImagesQuery } from '@/redux-store/services/image';
 import Loader from '@/components/Loader';
+import ImageTags from '../imageTags';
 
 const ImageTables = () => {
   const { data: images, isError, isLoading } = useGetAllImagesQuery();
@@ -148,6 +149,9 @@ const ImageTables = () => {
     register,
     handleSubmitImage,
     isSubmitted,
+    tags,
+    setTags,
+    error: validationError,
     setValue
   } = useImageSubmit();
 
@@ -221,7 +225,12 @@ const ImageTables = () => {
             <div className='col-span-12 lg:col-span-4'>
               <form onSubmit={handleSubmit(async data => await handleSubmitImage({ image_name: data.image_name }))}>
                 <div className='mb-6 bg-backgroundPaper px-6 py-8 rounded-md'>
-                  <EditorImgUpload isSubmitted={isSubmitted} setImage={setEditorImg} image={editorImg} />
+                  <EditorImgUpload
+                    isSubmitted={isSubmitted}
+                    setImage={setEditorImg}
+                    image={editorImg}
+                    setValue={setValue}
+                  />
 
                   <div className='mb-6'>
                     <p className='mb-0 text-base'>Image Name</p>
@@ -236,6 +245,8 @@ const ImageTables = () => {
                     />
                     <ErrorMsg msg={(errors?.image_name?.message as string) || ''} />
                   </div>
+
+                  <ImageTags register={register} tags={tags} setTags={setTags} error={validationError} />
 
                   <Button type='submit' variant='contained' className='w-full' disabled={addImageLoading}>
                     <Loader loading={addImageLoading}>Add Image</Loader>

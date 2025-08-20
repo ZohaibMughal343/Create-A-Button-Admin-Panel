@@ -41,6 +41,7 @@ import TablePaginationComponent from '@/components/TablePaginationComponent';
 import { useDeleteFontMutation, useGetAllFontsQuery } from '@/redux-store/services/font';
 import Loader from '@/components/Loader';
 import GlobalFontUpload from '../globalFontUpload';
+import FontTags from '../fontTags';
 
 const FontTable = () => {
   const { data: fonts, isError, isLoading } = useGetAllFontsQuery();
@@ -79,8 +80,8 @@ const FontTable = () => {
       columnHelper.accessor('font', {
         header: 'Sample',
         cell: ({ row }) => {
-          const fontUrl = row.original.font; // full URL to .woff or .ttf
-          const fontName = row.original.font_name || `Font_${row.original._id}`; // unique name per row
+          const fontUrl = row.original.font;
+          const fontName = row.original.font_name || `Font_${row.original._id}`;
 
           const fontFace = `@font-face {
                   font-family: '${fontName}';
@@ -154,8 +155,20 @@ const FontTable = () => {
     onGlobalFilterChange: setGlobalFilter
   });
 
-  const { errors, control, font, setFont, handleSubmit, addFontLoading, register, handleSubmitImage, isSubmitted } =
-    useFontSubmit();
+  const {
+    errors,
+    control,
+    font,
+    setFont,
+    handleSubmit,
+    addFontLoading,
+    register,
+    handleSubmitFontFile,
+    isSubmitted,
+    tags,
+    setTags,
+    error: validationError
+  } = useFontSubmit();
 
   if (isLoading) {
     return (
@@ -210,7 +223,7 @@ const FontTable = () => {
             }}
           >
             <div className='col-span-12 lg:col-span-4'>
-              <form onSubmit={handleSubmit(async data => await handleSubmitImage({ font_name: data.font_name }))}>
+              <form onSubmit={handleSubmit(async data => await handleSubmitFontFile({ font_name: data.font_name }))}>
                 <div className='mb-6 bg-backgroundPaper px-6 py-8 rounded-md'>
                   <GlobalFontUpload isSubmitted={isSubmitted} setFont={setFont} font={font} />
 
@@ -227,6 +240,8 @@ const FontTable = () => {
                     />
                     <ErrorMsg msg={(errors?.font_name?.message as string) || ''} />
                   </div>
+
+                  <FontTags register={register} tags={tags} setTags={setTags} error={validationError} />
 
                   <Button type='submit' variant='contained' className='w-full' disabled={addFontLoading}>
                     <Loader loading={addFontLoading}>Add Font</Loader>

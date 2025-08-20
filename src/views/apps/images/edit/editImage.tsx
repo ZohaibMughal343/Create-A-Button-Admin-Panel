@@ -7,6 +7,7 @@ import CustomTextField from '@/@core/components/mui/TextField';
 import ErrorMsg from '@/components/common/error-msg';
 import { Button } from '@mui/material';
 import Loader from '@/components/Loader';
+import ImageTags from '../imageTags';
 
 const EditImage = ({ id }: { id: string }) => {
   const { data: imageData, isError, isLoading } = useGetImageQuery(id);
@@ -20,11 +21,14 @@ const EditImage = ({ id }: { id: string }) => {
     register,
     isSubmitted,
     handleSubmitEditImage,
-    editImageLoading
+    editImageLoading,
+    tags,
+    setTags,
+    error: validationError
   } = useImageSubmit();
 
   if (isError) {
-    return <div className='text-red-500'>Error fetching category data</div>;
+    return <div className='text-red-500'>Error fetching image data</div>;
   }
 
   if (isLoading) {
@@ -56,6 +60,14 @@ const EditImage = ({ id }: { id: string }) => {
             />
             <ErrorMsg msg={(errors?.name?.message as string) || ''} />
           </div>
+
+          <ImageTags
+            register={register}
+            tags={tags}
+            setTags={setTags}
+            error={validationError}
+            default_value={imageData?.image_tags}
+          />
 
           <Button type='submit' variant='contained' className='w-full' disabled={editImageLoading}>
             <Loader loading={editImageLoading}>Edit Image</Loader>

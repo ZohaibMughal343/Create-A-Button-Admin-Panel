@@ -14,9 +14,9 @@ const useTemplateSubmit = () => {
   const [tags, setTags] = useState<string[]>([]);
   const router = useRouter();
   // add
-  const [addTemplate, { isLoading: addLoading }] = useAddTemplateMutation();
+  const [addTemplate, { isLoading: addTemplateLoading }] = useAddTemplateMutation();
   // edit
-  const [editTemplate, { isLoading: editLoading }] = useEditTemplateMutation();
+  const [editTemplate, { isLoading: editTemplateLoading }] = useEditTemplateMutation();
 
   // react hook form
   const {
@@ -36,7 +36,7 @@ const useTemplateSubmit = () => {
       if (!templateImg) {
         return notifyError('Image is required');
       }
-      if (!data.name) {
+      if (!data.template_name) {
         return notifyError('Name is required');
       }
       if (!templateJson) {
@@ -52,12 +52,20 @@ const useTemplateSubmit = () => {
       const template_data = {
         img: templateImg,
         json_file: templateJson,
-        name: data?.name,
+        name: data?.template_name,
         tags: tags,
         category: data?.category
       };
 
-      const res = await addTemplate(template_data);
+      const formData = new FormData();
+
+      formData.append('image', template_data.img);
+      formData.append('json_file', template_data.json_file);
+      formData.append('name', template_data.name);
+      formData.append('tags', template_data.tags);
+      formData.append('category', template_data.category);
+
+      const res = await addTemplate(formData);
       if ('error' in res) {
         if ('data' in res.error!) {
           const errorData = res.error.data as { message?: string };
@@ -69,6 +77,7 @@ const useTemplateSubmit = () => {
         notifySuccess('Template added successfully');
         setIsSubmitted(true);
         reset();
+        setTags([]);
         setTemplateChildren([]);
         setTemplateImg(null);
       }
@@ -83,14 +92,21 @@ const useTemplateSubmit = () => {
     try {
       const template_data = {
         img: templateImg,
-        templateJson: templateJson,
-        name: data?.name,
+        json_file: templateJson,
+        name: data?.name || '',
         tags: tags,
         category: data?.category
       };
-      console.log('template_data', template_data);
 
-      const res = await editTemplate({ id, data: template_data });
+      const formData = new FormData();
+
+      formData.append('image', template_data.img);
+      formData.append('json_file', template_data.json_file);
+      formData.append('name', template_data.name);
+      formData.append('tags', template_data.tags);
+      formData.append('category', template_data.category);
+
+      const res = await editTemplate({ id, formData });
       if ('error' in res) {
         if ('data' in res.error!) {
           const errorData = res.error.data as { message?: string };
@@ -125,9 +141,11 @@ const useTemplateSubmit = () => {
     templateChildren,
     setTemplateChildren,
     handleSubmitTemplate,
+    addTemplateLoading,
     error,
     isSubmitted,
     handleSubmitEditTemplate,
+    editTemplateLoading,
     tags,
     setTags
   };

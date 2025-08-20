@@ -22,12 +22,12 @@ export const templateService = createApi({
       keepUnusedDataFor: 600
     }),
     // Add template
-    addTemplate: builder.mutation<IAddTemplateResponse, IAddTemplate>({
-      query(data: IAddTemplate) {
+    addTemplate: builder.mutation<IAddTemplateResponse, FormData>({
+      query(formData: FormData) {
         return {
           url: `/templates`,
           method: 'POST',
-          body: data
+          body: formData
         };
       },
       invalidatesTags: ['AllTemplate', 'getTemplate']
@@ -43,12 +43,12 @@ export const templateService = createApi({
       invalidatesTags: ['AllTemplate', 'getTemplate']
     }),
     // Edit template
-    editTemplate: builder.mutation<IAddTemplateResponse, { id: string; data: Partial<TemplateRes> }>({
-      query({ id, data }) {
+    editTemplate: builder.mutation<IAddTemplateResponse, { id: string; formData: FormData }>({
+      query({ id, formData }) {
         return {
           url: `/templates/${id}`,
           method: 'PUT',
-          body: data
+          body: formData
         };
       },
       invalidatesTags: ['AllTemplate', 'getTemplate']

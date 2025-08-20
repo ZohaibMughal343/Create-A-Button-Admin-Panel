@@ -1,17 +1,18 @@
-'use client'
-import React from 'react'
-import CustomTextField from '@/@core/components/mui/TextField'
-import ErrorMsg from '@/components/common/error-msg'
-import { Box, Button, Card, CardContent, Skeleton, Typography } from '@mui/material'
-import useTemplateSubmit from '@/hooks/useTemplateSubmit'
-import { useGetTemplateQuery } from '@/redux-store/services/template'
-import TemplateImgUpload from '../../globalImgUpload'
-import TemplateTags from '../../templateTags'
-import TemplateCategoryList from '../../templateCatagoryList'
-import TemplateJsonFile from '../../globalJsonUpload'
+'use client';
+import React from 'react';
+import CustomTextField from '@/@core/components/mui/TextField';
+import ErrorMsg from '@/components/common/error-msg';
+import { Box, Button, Card, CardContent, Skeleton, Typography } from '@mui/material';
+import useTemplateSubmit from '@/hooks/useTemplateSubmit';
+import { useGetTemplateQuery } from '@/redux-store/services/template';
+import TemplateImgUpload from '../../globalImgUpload';
+import TemplateTags from '../../templateTags';
+import TemplateCategoryList from '../../templateCatagoryList';
+import TemplateJsonFile from '../../globalJsonUpload';
+import Loader from '@/components/Loader';
 
 const EditTemplate = ({ id }: { id: string }) => {
-  const { data: templateData, isError, isLoading } = useGetTemplateQuery(id)
+  const { data: templateData, isError, isLoading } = useGetTemplateQuery(id);
 
   const {
     errors,
@@ -21,12 +22,13 @@ const EditTemplate = ({ id }: { id: string }) => {
     templateImg,
     isSubmitted,
     handleSubmitEditTemplate,
+    editTemplateLoading,
     tags,
     setTags,
     error,
     setTemplateJson,
     templateJson
-  } = useTemplateSubmit()
+  } = useTemplateSubmit();
 
   if (isLoading) {
     return (
@@ -38,7 +40,7 @@ const EditTemplate = ({ id }: { id: string }) => {
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
       </Card>
-    )
+    );
   }
 
   if (isError) {
@@ -59,7 +61,7 @@ const EditTemplate = ({ id }: { id: string }) => {
           </Box>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   return (
@@ -93,7 +95,7 @@ const EditTemplate = ({ id }: { id: string }) => {
               isSubmitted={isSubmitted}
               setJson={setTemplateJson}
               image={templateJson}
-              default_json={templateData?.data?.templateJson}
+              default_json={templateData?.data?.templateJsonUrl}
             />
             <TemplateCategoryList register={register} default_value={templateData?.data?.templateCategoryId} />
 
@@ -105,14 +107,14 @@ const EditTemplate = ({ id }: { id: string }) => {
               default_value={templateData?.data?.templateTags}
             />
 
-            <Button type='submit' variant='contained' className='w-full'>
-              Edit Template
+            <Button type='submit' variant='contained' className='w-full' disabled={editTemplateLoading}>
+              <Loader loading={editTemplateLoading}>Edit Template</Loader>
             </Button>
           </div>
         </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default EditTemplate
+export default EditTemplate;

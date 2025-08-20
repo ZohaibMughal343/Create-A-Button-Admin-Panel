@@ -1,42 +1,35 @@
-import React, { useEffect } from 'react'
-import Loading from '@/components/common/loading'
-import useUploadJson from '@/hooks/useUploadJson'
+import React, { useEffect, useState } from 'react';
+import useUploadJson from '@/hooks/useUploadJson';
 
 // prop type
 type IPropType = {
-  setJson: React.Dispatch<React.SetStateAction<string>>
-  isSubmitted: boolean
-  default_json?: string
-  image?: string
-  setIsSubmitted?: React.Dispatch<React.SetStateAction<boolean>>
-}
+  setJson: React.Dispatch<React.SetStateAction<File | null>>;
+  isSubmitted: boolean;
+  default_json?: string;
+  jsonFile?: string;
+  setIsSubmitted?: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
-const GlobalJsonUpload = ({ setJson, isSubmitted, default_json, image, setIsSubmitted }: IPropType) => {
-  const { handleImageUpload, uploadJsonData, isError, isLoading } = useUploadJson()
-  const showDefaultImage = !uploadJsonData && !isLoading && !isError && default_json
+const GlobalJsonUpload = ({ setJson, isSubmitted, default_json, jsonFile, setIsSubmitted }: IPropType) => {
+  const [jsonFilePreviewUrl, setJsonFilePreviewUrl] = useState<string>('');
+  const { handleJsonFileUpload } = useUploadJson();
+  const showDefaultjsonFile = default_json;
 
-  const upload_json = isLoading ? (
-    <Loading loading={isLoading} spinner='scale' />
-  ) : uploadJsonData?.data.url ? (
+  const upload_json = jsonFile ? (
     <div className='text-center'>
-      <p className='text-sm text-gray-600'>{uploadJsonData.data.id}.json</p>
+      <p className='text-sm text-gray-600'>{jsonFile}</p>
     </div>
-  ) : null
-
-  // set upload image
-  useEffect(() => {
-    if (isLoading && setIsSubmitted) {
-      setIsSubmitted(false)
-    }
-  }, [isLoading, setIsSubmitted])
+  ) : jsonFilePreviewUrl ? (
+    <div className='text-center'>
+      <p className='text-sm text-gray-600'>{jsonFilePreviewUrl}.json</p>
+    </div>
+  ) : null;
 
   useEffect(() => {
-    if (uploadJsonData && !isError && !isLoading) {
-      setJson(uploadJsonData.data.url)
-    } else if (default_json) {
-      setJson(default_json)
+    if (default_json) {
+      setJsonFilePreviewUrl(default_json);
     }
-  }, [default_json, uploadJsonData, isError, isLoading, setJson])
+  }, [default_json]);
 
   return (
     <div className='mb-6'>
@@ -44,7 +37,7 @@ const GlobalJsonUpload = ({ setJson, isSubmitted, default_json, image, setIsSubm
 
       <div className=''>
         <input
-          onChange={handleImageUpload}
+          onChange={event => handleJsonFileUpload(event, setJson, setJsonFilePreviewUrl)}
           type='file'
           name='json_file'
           id='json_file'
@@ -60,16 +53,9 @@ const GlobalJsonUpload = ({ setJson, isSubmitted, default_json, image, setIsSubm
       </div>
       <div className='text-center'>
         <p className='text-sm text-gray-600 w-96 break-words text-start'>{default_json}</p>
-        {isSubmitted ? (
-          <div className='text-center'>
-            <span className='text-tiny text-center w-full inline-block mb-3'>(Only json file will be accepted)</span>
-          </div>
-        ) : (
-          upload_json
-        )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default GlobalJsonUpload
+export default GlobalJsonUpload;

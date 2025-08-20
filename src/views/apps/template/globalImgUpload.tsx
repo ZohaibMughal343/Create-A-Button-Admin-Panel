@@ -9,14 +9,14 @@ import upload_default from '@/assets/Icons/upload.png';
 
 // prop type
 type IPropType = {
-  setImage: React.Dispatch<React.SetStateAction<string>>;
+  setImage: React.Dispatch<React.SetStateAction<File | null>>;
   isSubmitted: boolean;
   default_img?: string;
-  image?: string;
+  image?: File | null;
   setIsSubmitted?: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmitted }: IPropType) => {
+const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmitted, setValue }: IPropType) => {
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string>('');
   const { handleImageUpload } = useUploadImage();
 
@@ -27,6 +27,8 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
       }}
       isCenter={true}
       setImgUrl={setImagePreviewUrl}
+      setImage={setImage}
+      setValue={setValue}
     />
   ) : (
     <Image src={upload_default} alt='upload-img' width={100} height={91} />

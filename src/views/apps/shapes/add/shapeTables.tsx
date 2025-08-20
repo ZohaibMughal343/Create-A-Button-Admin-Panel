@@ -18,7 +18,7 @@ import {
 import classnames from 'classnames';
 import Image from 'next/image';
 
-import CategoryImgUpload from '../globalImgUpload';
+import ShapeImgUpload from '../globalImgUpload';
 import ErrorMsg from '@/components/common/error-msg';
 import tableStyles from '@core/styles/table.module.css';
 import OptionMenu from '@core/components/option-menu';
@@ -37,32 +37,34 @@ import {
   useReactTable
 } from '@tanstack/react-table';
 
-import useCategorySubmit from '@/hooks/useCategorySubmit';
+import useShapeSubmit from '@/hooks/useShapeSubmit';
 import type { ICategoryItem } from '@/types/apps/categoryTypes';
 import DebouncedInput from '@/components/common/debounced-input';
 import TablePaginationComponent from '@/components/TablePaginationComponent';
-import { useDeleteCategoryMutation, useGetAllCategoriesQuery } from '@/redux-store/services/category';
+import { useDeleteShapeMutation, useGetAllShapesQuery } from '@/redux-store/services/shape';
 import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
 import Loader from '@/components/Loader';
+import { IShapeItem } from '@/types/apps/shapeTypes';
+import ShapeTags from '../shapeTags';
 
 const ShapeTables = () => {
-  const { data: categories, isLoading, isError, error } = useGetAllCategoriesQuery();
-  const [deleteCategory, {}] = useDeleteCategoryMutation();
+  const { data: shapes, isLoading, isError, error } = useGetAllShapesQuery();
+  const [deleteShape, {}] = useDeleteShapeMutation();
   const { handleQueryError } = useQueryErrorHandler();
 
   const [globalFilter, setGlobalFilter] = useState<string>('');
-  const [data, setData] = useState<ICategoryItem[]>([]);
-  const [filteredData, setFilteredData] = useState<ICategoryItem[]>([]);
+  const [data, setData] = useState<IShapeItem[]>([]);
+  const [filteredData, setFilteredData] = useState<IShapeItem[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    if (categories?.result) {
-      setData(categories.result);
-      setFilteredData(categories.result);
+    if (shapes?.shape) {
+      setData(shapes.shape);
+      setFilteredData(shapes.shape);
     }
-  }, [categories]);
+  }, [shapes]);
 
-  const columnHelper = createColumnHelper<ICategoryItem>();
+  const columnHelper = createColumnHelper<IShapeItem>();
 
   const columns = useMemo(
     () => [
@@ -74,33 +76,35 @@ const ShapeTables = () => {
           </Typography>
         )
       }),
-      columnHelper.accessor('name', {
-        header: 'Categories',
+      columnHelper.accessor('shape_name', {
+        header: 'Shape Name',
         cell: ({ row }) => (
           <div className='flex items-center gap-2'>
             {/* <Image height={35} width={35} src={row.original.img} alt={row.original.parent} className='rounded-sm' /> */}
             <div>
               <Typography className='font-medium' color='text.primary'>
-                {row.original.name}
+                {row.original.shape_name}
               </Typography>
-              <Typography className='font-medium text-sm truncate w-96' color='text.primary'>
-                {/* {row.original?.parent || 'No description'} */}
+              {/* <Typography className='font-medium text-sm truncate w-96' color='text.primary'>
+                {row.original?.parent || 'No description'}
                 {'No description'}
-              </Typography>
+              </Typography> */}
             </div>
           </div>
         )
       }),
-      columnHelper.accessor('products', {
-        header: 'Total Products',
-        cell: ({ row }) => <Typography>{row.original.products?.length}</Typography>
+      columnHelper.accessor('shape', {
+        header: 'Shape',
+        cell: ({ row }) => (
+          <img src={row.original.shape} alt={row.original.shape_name} style={{ width: '100px', height: '100px' }} />
+        )
       }),
       columnHelper.accessor('action', {
         header: 'Action',
         enableSorting: false,
         cell: ({ row }) => (
           <div className='flex items-center'>
-            <IconButton onClick={() => deleteCategory(row.original._id)}>
+            <IconButton onClick={() => deleteShape(row.original._id)}>
               <i className='tabler-trash text-textSecondary' />
             </IconButton>
 
@@ -116,7 +120,7 @@ const ShapeTables = () => {
                 {
                   text: 'Edit',
                   icon: 'tabler-pencil',
-                  href: `/en/dashboard/products/category/${row.original._id}`,
+                  href: `/en/dashboard/shapes/${row.original._id}`,
                   linkProps: {
                     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
                   }
@@ -157,8 +161,21 @@ const ShapeTables = () => {
     }
   }, [error]);
 
-  const { errors, control, register, handleSubmit, handleSubmitCategory, addCategoryLoading, isSubmitted } =
-    useCategorySubmit();
+  const {
+    errors,
+    control,
+    editorShape,
+    setEditorShape,
+    register,
+    handleSubmit,
+    handleSubmitShape,
+    addShapeLoading,
+    isSubmitted,
+    tags,
+    setTags,
+    error: validationError,
+    setValue
+  } = useShapeSubmit();
 
   if (isLoading) {
     return (
@@ -222,7 +239,7 @@ const ShapeTables = () => {
           </div>
 
           <Button variant='contained' startIcon={<i className='tabler-plus' />} onClick={() => setIsOpen(true)}>
-            Add Product Category
+            Add Shape
           </Button>
 
           <Drawer
@@ -234,26 +251,28 @@ const ShapeTables = () => {
             }}
           >
             <div className='col-span-12 lg:col-span-4'>
-              <form onSubmit={handleSubmit(handleSubmitCategory)}>
+              <form onSubmit={handleSubmit(handleSubmitShape)}>
                 <div className='mb-6 bg-backgroundPaper px-6 py-8 rounded-md'>
-                  {/* <CategoryImgUpload isSubmitted={isSubmitted} setImage={setCategoryImg} image={categoryImg} /> */}
+                  <ShapeImgUpload isSubmitted={isSubmitted} setImage={setEditorShape} image={editorShape} />
 
                   <div className='mb-6'>
-                    <p className='mb-0 text-base'>Product Category Name</p>
+                    <p className='mb-0 text-base'>Shape Name</p>
                     <CustomTextField
-                      {...register('name', {
-                        required: `Category name is required!`
+                      {...register('shape_name', {
+                        required: `Shape name is required!`
                       })}
                       className='input w-full h-[44px] rounded-md border border-gray6 text-base mt-3'
                       type='text'
-                      name='name'
-                      placeholder='Enter category name'
+                      name='shape_name'
+                      placeholder='Enter shape name'
                     />
-                    <ErrorMsg msg={(errors?.name?.message as string) || ''} />
+                    <ErrorMsg msg={(errors?.shape_name?.message as string) || ''} />
                   </div>
 
+                  <ShapeTags register={register} tags={tags} setTags={setTags} error={validationError} />
+
                   <Button type='submit' variant='contained' className='w-full'>
-                    <Loader loading={addCategoryLoading}>Add Product Category</Loader>
+                    <Loader loading={addShapeLoading}>Add Shape</Loader>
                   </Button>
                 </div>
               </form>

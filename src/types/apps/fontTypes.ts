@@ -2,6 +2,7 @@ export interface IFontItem {
   _id: string;
   font_name: string;
   font_file: string;
+  font_tags: string[];
   font: string;
   public_id: string;
   createdAt: string;
@@ -22,6 +23,7 @@ export interface FontRes {
   _id: string;
   font_name: string;
   font_file: string;
+  font_tags: string[];
   font: string;
   public_id: string;
   createdAt: string;

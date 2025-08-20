@@ -1,6 +1,6 @@
-'use client'
+'use client';
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react';
 
 import {
   Box,
@@ -14,16 +14,16 @@ import {
   TablePagination,
   TextFieldProps,
   Typography
-} from '@mui/material'
+} from '@mui/material';
 
-import classnames from 'classnames'
-import Image from 'next/image'
+import classnames from 'classnames';
+import Image from 'next/image';
 
-import TemplateImgUpload from '../../globalImgUpload'
-import ErrorMsg from '@/components/common/error-msg'
-import tableStyles from '@core/styles/table.module.css'
-import OptionMenu from '@core/components/option-menu'
-import CustomTextField from '@core/components/mui/TextField'
+import TemplateImgUpload from '../../globalImgUpload';
+import ErrorMsg from '@/components/common/error-msg';
+import tableStyles from '@core/styles/table.module.css';
+import OptionMenu from '@core/components/option-menu';
+import CustomTextField from '@core/components/mui/TextField';
 
 import {
   createColumnHelper,
@@ -36,38 +36,39 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable
-} from '@tanstack/react-table'
+} from '@tanstack/react-table';
 
-import TablePaginationComponent from '@/components/TablePaginationComponent'
-import TemplateCategoryList from '../../templateCatagoryList'
-import useTemplateSubmit from '@/hooks/useTemplateSubmit'
-import TemplateJsonFile from '../../globalJsonUpload'
-import TemplateTags from '../../templateTags'
+import TablePaginationComponent from '@/components/TablePaginationComponent';
+import TemplateCategoryList from '../../templateCatagoryList';
+import useTemplateSubmit from '@/hooks/useTemplateSubmit';
+import TemplateJsonFile from '../../globalJsonUpload';
+import TemplateTags from '../../templateTags';
 
-import type { ITemplateItem, TemplateRes } from '@/types/apps/templateTypes'
+import type { ITemplateItem, TemplateRes } from '@/types/apps/templateTypes';
 
-import { useDeleteTemplateMutation, useGetAllTemplatesQuery } from '@/redux-store/services/template'
-import { useParams } from 'next/navigation'
-import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler'
+import { useDeleteTemplateMutation, useGetAllTemplatesQuery } from '@/redux-store/services/template';
+import { useParams } from 'next/navigation';
+import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
+import Loader from '@/components/Loader';
 
 const TemplateTables = () => {
-  const { data: templates, isLoading, isError, error } = useGetAllTemplatesQuery()
-  const [deleteTemplate, {}] = useDeleteTemplateMutation()
-  const { handleQueryError } = useQueryErrorHandler()
+  const { data: templates, isLoading, isError, error } = useGetAllTemplatesQuery();
+  const [deleteTemplate, {}] = useDeleteTemplateMutation();
+  const { handleQueryError } = useQueryErrorHandler();
 
-  const [globalFilter, setGlobalFilter] = useState<string>('')
-  const [data, setData] = useState<ITemplateItem[]>([])
-  const [filteredData, setFilteredData] = useState<ITemplateItem[]>([])
-  const [isOpen, setIsOpen] = useState<boolean>(false)
+  const [globalFilter, setGlobalFilter] = useState<string>('');
+  const [data, setData] = useState<ITemplateItem[]>([]);
+  const [filteredData, setFilteredData] = useState<ITemplateItem[]>([]);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const { lang: locale } = useParams()
+  const { lang: locale } = useParams();
 
   useEffect(() => {
     if (templates?.data) {
-      setData(templates.data)
-      setFilteredData(templates.data)
+      setData(templates.data);
+      setFilteredData(templates.data);
     }
-  }, [templates])
+  }, [templates]);
 
   const DebouncedInput = ({
     value: initialValue,
@@ -75,28 +76,28 @@ const TemplateTables = () => {
     debounce = 500,
     ...props
   }: {
-    value: string | number
-    onChange: (value: string | number) => void
-    debounce?: number
+    value: string | number;
+    onChange: (value: string | number) => void;
+    debounce?: number;
   } & Omit<TextFieldProps, 'onChange'>) => {
-    const [value, setValue] = useState(initialValue)
+    const [value, setValue] = useState(initialValue);
 
     useEffect(() => {
-      setValue(initialValue)
-    }, [initialValue])
+      setValue(initialValue);
+    }, [initialValue]);
 
     useEffect(() => {
       const timeout = setTimeout(() => {
-        onChange(value)
-      }, debounce)
+        onChange(value);
+      }, debounce);
 
-      return () => clearTimeout(timeout)
-    }, [value])
+      return () => clearTimeout(timeout);
+    }, [value]);
 
-    return <CustomTextField {...props} value={value} onChange={e => setValue(e.target.value)} />
-  }
+    return <CustomTextField {...props} value={value} onChange={e => setValue(e.target.value)} />;
+  };
 
-  const columnHelper = createColumnHelper<TemplateRes>()
+  const columnHelper = createColumnHelper<TemplateRes>();
 
   const columns = useMemo(
     () => [
@@ -167,7 +168,7 @@ const TemplateTables = () => {
       })
     ],
     [data]
-  )
+  );
 
   const table = useReactTable({
     data: filteredData || [],
@@ -183,19 +184,20 @@ const TemplateTables = () => {
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues(),
     onGlobalFilterChange: setGlobalFilter
-  })
+  });
 
   useEffect(() => {
     if (!!error) {
-      handleQueryError(error)
+      handleQueryError(error);
     }
-  }, [error])
+  }, [error]);
 
   const {
     errors,
     register,
     handleSubmit,
     handleSubmitTemplate,
+    addTemplateLoading,
     setTemplateImg,
     templateImg,
     isSubmitted,
@@ -204,9 +206,9 @@ const TemplateTables = () => {
     error: validationError,
     setTemplateJson,
     templateJson
-  } = useTemplateSubmit()
+  } = useTemplateSubmit();
 
-  let content = null
+  let content = null;
 
   if (isLoading) {
     return (
@@ -218,7 +220,7 @@ const TemplateTables = () => {
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
       </Card>
-    )
+    );
   }
 
   if (isError) {
@@ -239,11 +241,11 @@ const TemplateTables = () => {
           </Box>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   if (!isLoading && !isError && templates?.data.length === 0) {
-    content = <ErrorMsg msg='No Template Found' />
+    content = <ErrorMsg msg='No Template Found' />;
   }
 
   if (!isLoading && !isError && templates?.success) {
@@ -296,12 +298,12 @@ const TemplateTables = () => {
                       <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                     ))}
                   </tr>
-                )
+                );
               })}
           </tbody>
         )}
       </table>
-    )
+    );
   }
 
   return (
@@ -351,15 +353,15 @@ const TemplateTables = () => {
                   <div className='mb-6'>
                     <p className='mb-0 text-base'>Template Name</p>
                     <CustomTextField
-                      {...register('name', {
+                      {...register('template_name', {
                         required: `Name is required!`
                       })}
                       className='input w-full h-[44px] rounded-md border border-gray6 text-base mt-3'
                       type='text'
-                      name='name'
+                      name='template_name'
                       placeholder='Template Name Here'
                     />
-                    <ErrorMsg msg={(errors?.name?.message as string) || ''} />
+                    <ErrorMsg msg={(errors?.template_name?.message as string) || ''} />
                   </div>
 
                   <TemplateJsonFile isSubmitted={isSubmitted} setJson={setTemplateJson} image={templateJson} />
@@ -367,8 +369,8 @@ const TemplateTables = () => {
 
                   <TemplateTags register={register} tags={tags} setTags={setTags} error={validationError} />
 
-                  <Button type='submit' variant='contained' className='w-full'>
-                    Add Template
+                  <Button type='submit' variant='contained' className='w-full' disabled={addTemplateLoading}>
+                    <Loader loading={addTemplateLoading}>Add Template</Loader>
                   </Button>
                 </div>
               </form>
@@ -383,12 +385,12 @@ const TemplateTables = () => {
         rowsPerPage={table.getState().pagination.pageSize}
         page={table.getState().pagination.pageIndex}
         onPageChange={(_, page) => {
-          table.setPageIndex(page)
+          table.setPageIndex(page);
         }}
         onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
       />
     </Card>
-  )
-}
+  );
+};
 
-export default TemplateTables
+export default TemplateTables;

@@ -10,6 +10,10 @@ const useFontSubmit = () => {
   const [font, setFont] = useState<File | null>(null);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
+  const [name, setName] = useState<string>('');
+  const [error, setError] = useState<string>('');
+  const [tags, setTags] = useState<string[]>([]);
+
   const [addFont, { isLoading: addFontLoading }] = useAddFontMutation();
   const [editFont, { isLoading: editFontLoading }] = useEditFontMutation();
 
@@ -23,11 +27,12 @@ const useFontSubmit = () => {
 
   const router = useRouter();
 
-  const handleSubmitImage = async (data: { font_name: string }) => {
+  const handleSubmitFontFile = async (data: { font_name: string }) => {
     try {
       const font_data = {
         font: font,
-        font_name: data.font_name
+        font_name: data.font_name,
+        font_tags: tags
       };
 
       const formData = new FormData();
@@ -37,6 +42,16 @@ const useFontSubmit = () => {
       if (!!font_data.font_name) {
         formData.append('font_name', font_data.font_name);
       }
+      if (font_data.font_tags.length === 0) {
+        setError('Please add at least one tag.');
+        return;
+      } else {
+        setError('');
+      }
+      if (!!font_data.font_tags) {
+        formData.append('font_tags', font_data.font_tags);
+      }
+      console.log(font_data.font_tags);
 
       const res = await addFont(formData);
       if ('error' in res) {
@@ -47,9 +62,10 @@ const useFontSubmit = () => {
           }
         }
       } else {
-        notifySuccess('Category added successfully');
+        notifySuccess('Font added successfully');
         setIsSubmitted(true);
         reset();
+        setTags([]);
         setFont(null);
       }
     } catch (error) {
@@ -59,11 +75,12 @@ const useFontSubmit = () => {
   };
 
   //handle Submit edit Image
-  const handleSubmitEditFont = async (data: any, id: string) => {
+  const handleSubmitEditFontFile = async (data: any, id: string) => {
     try {
       const font_data = {
         font: font,
-        font_name: data.font_name
+        font_name: data.font_name,
+        font_tags: tags
       };
 
       const formData = new FormData();
@@ -73,6 +90,17 @@ const useFontSubmit = () => {
       if (!!font_data.font_name) {
         formData.append('font_name', font_data.font_name);
       }
+      if (font_data.font_tags.length === 0) {
+        setError('Please add at least one tag.');
+        return;
+      } else {
+        setError('');
+      }
+      if (!!font_data.font_tags) {
+        formData.append('font_tags', font_data.font_tags);
+      }
+
+      console.log(font_data.font_tags);
 
       const res = await editFont({ id, formData });
       if ('error' in res) {
@@ -83,7 +111,7 @@ const useFontSubmit = () => {
           }
         }
       } else {
-        notifySuccess('Category update successfully');
+        notifySuccess('Font update successfully');
         router.push('/en/dashboard/fonts');
         setIsSubmitted(true);
         reset();
@@ -101,10 +129,14 @@ const useFontSubmit = () => {
     handleSubmit,
     addFontLoading,
     register,
-    handleSubmitImage,
+    handleSubmitFontFile,
     isSubmitted,
-    handleSubmitEditFont,
-    editFontLoading
+    handleSubmitEditFontFile,
+    editFontLoading,
+    tags,
+    setTags,
+    error,
+    setError
   };
 };
 
