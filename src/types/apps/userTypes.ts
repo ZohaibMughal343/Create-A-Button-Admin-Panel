@@ -24,6 +24,7 @@ export interface IAdminUpdate {
   phone?: string;
   country?: string;
   address?: string;
+  public_id?: string;
 }
 
 export interface IAdminUpdateRes {
@@ -31,11 +32,12 @@ export interface IAdminUpdateRes {
   _id: string;
   name: string;
   image?: string;
-  address?: string;
-  country?: string;
-  city?: string;
   email: string;
+  city?: string;
   phone?: string;
+  country?: string;
+  address?: string;
+  public_id?: string;
   status?: 'Active' | 'Inactive';
   password?: string;
   role: 'Admin' | 'Super Admin' | 'Manager' | 'CEO';

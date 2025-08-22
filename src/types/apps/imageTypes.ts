@@ -1,7 +1,7 @@
 export interface IImageItem {
   _id: string;
   image: string;
-  imagename: string;
+  image_name: string;
   image_tags: string[];
   // public_id: string;
   createdAt: string;
@@ -15,14 +15,14 @@ export interface ImageResponse {
 
 export interface IAddImage {
   image: string;
-  imagename: string;
+  image_name: string;
   image_tags: string[];
 }
 
 export interface ImageRes {
   _id: string;
   image: string;
-  imagename: string;
+  image_name: string;
   image_tags: string[];
   // public_id: string;
   createdAt: string;

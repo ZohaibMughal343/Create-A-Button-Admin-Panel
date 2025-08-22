@@ -1,47 +1,45 @@
-'use client'
+'use client';
 
 // React Imports
-import { useState } from 'react'
-import type { ChangeEvent } from 'react'
+import { useState } from 'react';
+import type { ChangeEvent } from 'react';
 
 // MUI Imports
-import Grid from '@mui/material/Grid'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Button from '@mui/material/Button'
-import Typography from '@mui/material/Typography'
-import MenuItem from '@mui/material/MenuItem'
-import Chip from '@mui/material/Chip'
-import type { SelectChangeEvent } from '@mui/material/Select'
+import Grid from '@mui/material/Grid';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import MenuItem from '@mui/material/MenuItem';
+import Chip from '@mui/material/Chip';
+import type { SelectChangeEvent } from '@mui/material/Select';
 
 // Component Imports
-import CustomTextField from '@core/components/mui/TextField'
-import dayjs from 'dayjs'
-import { useUpdateAuthMutation } from '@/redux-store/services/auth'
-import { toast } from 'react-toastify'
+import CustomTextField from '@core/components/mui/TextField';
+import dayjs from 'dayjs';
+import { useUpdateAuthMutation } from '@/redux-store/services/auth';
+import { toast } from 'react-toastify';
+import { useRouter } from 'next/navigation';
 
 type UserType = {
-    _id: string
-    name: string
-    phone: string
-    email: string
-    image: string
-    role: string
-    joiningDate: string
-    status: string
-    country: string
-    address?: string
-}
-
-
-
+  _id: string;
+  name: string;
+  phone: string;
+  email: string;
+  image: string;
+  role: string;
+  joiningDate: string;
+  status: string;
+  country: string;
+  address: string;
+};
 
 const AccountDetails = () => {
   // States
-  const userData = JSON.parse(localStorage.getItem('user') || '{}')
-  const { name, phone, email, image, role, joiningDate, status, country, address, _id } = userData
-  
-  const [formData, setFormData] = useState<UserType>({
+  const userData = JSON.parse(localStorage.getItem('user') || '{}');
+  const { _id, name, phone, email, image, role, joiningDate, status, country, address } = userData;
+
+  const [updateFormData, setUpdateFormData] = useState<UserType>({
     _id,
     name,
     phone,
@@ -51,65 +49,74 @@ const AccountDetails = () => {
     joiningDate,
     status,
     country,
-    address,
-  })
-  const [fileInput, setFileInput] = useState<string>('')
-  const [imgSrc, setImgSrc] = useState<string>(formData.image)
-  const [updateAuth] = useUpdateAuthMutation()
+    address
+  });
+  const [fileInput, setFileInput] = useState<string>('');
+  const [imgSrc, setImgSrc] = useState<string>(userData.image);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [updateAuth] = useUpdateAuthMutation();
 
+  const router = useRouter();
 
-  const handleFormChange = async(field: keyof UserType, value: UserType[keyof UserType]) => {
-    setFormData({ ...formData, [field]: value })
-    
-  }
+  const handleFormChange = async (field: keyof UserType, value: UserType[keyof UserType]) => {
+    setUpdateFormData({ ...updateFormData, [field]: value });
+  };
 
-  const handleSaveChanges = async (e) => {
-    e.preventDefault()
-     if (formData?._id && formData) {
-      const res = await updateAuth({
-        id: formData._id,
-        data: {
-          email: formData?.email,
-          image: imgSrc,
-          name: formData.name,
-          phone: formData.phone,
-          country: formData.country,
-          address: formData.address,
+  const handleSaveChanges = async e => {
+    e.preventDefault();
+    try {
+      const formData = new FormData();
 
-        },
-      })
-      if ("error" in res) {
-        if ("data" in res.error) {
-          const errorData = res.error.data as { message?: string };
-          if (typeof errorData.message === "string") {
-            return toast.error(errorData.message);
+      formData.append('email', updateFormData?.email);
+      formData.append('image', selectedFile as Blob);
+      formData.append('name', updateFormData?.name);
+      formData.append('phone', updateFormData?.phone);
+      formData.append('country', updateFormData?.country);
+      formData.append('address', updateFormData?.address);
+
+      if (updateFormData?._id && updateFormData) {
+        const apiResponse = await updateAuth({
+          id: updateFormData._id,
+          formData: formData
+        }).unwrap();
+
+        if (apiResponse) {
+          if (apiResponse?.role === 'Admin') {
+            toast.success('Profile update successfully');
+            router.push('/dashboard');
+            localStorage.setItem('user', JSON.stringify(apiResponse));
           }
         }
-      } else {
-        toast.success("Profile update successfully");
+      }
+    } catch (error: any) {
+      console.log(error);
+      const errorData = error?.data as { message?: string };
+      if (typeof errorData.message === 'string') {
+        return toast.error(errorData.message);
       }
     }
-  }
+  };
 
   const handleFileInputChange = (file: ChangeEvent) => {
-    const reader = new FileReader()
-    const { files } = file.target as HTMLInputElement
+    const reader = new FileReader();
+    const { files } = file.target as HTMLInputElement;
 
     if (files && files.length !== 0) {
-      reader.onload = () => setImgSrc(reader.result as string)
-      reader.readAsDataURL(files[0])
+      reader.onload = () => setImgSrc(reader.result as string);
+      reader.readAsDataURL(files[0]);
+      setSelectedFile(files[0]);
 
       if (reader.result !== null) {
-        setFileInput(reader.result as string)
-        setFormData({ ...formData, image: reader.result as string })
+        setFileInput(reader.result as string);
+        setUpdateFormData({ ...updateFormData, image: reader.result as string });
       }
     }
-  }
+  };
 
   const handleFileInputReset = () => {
-    setFileInput('')
-    setImgSrc(formData.image)
-  }
+    setFileInput('');
+    setImgSrc(updateFormData.image);
+  };
 
   return (
     <Card>
@@ -144,7 +151,7 @@ const AccountDetails = () => {
               <CustomTextField
                 fullWidth
                 label='Full Name'
-                value={formData.name}
+                value={updateFormData.name}
                 placeholder='John'
                 onChange={e => handleFormChange('name', e.target.value)}
               />
@@ -153,7 +160,7 @@ const AccountDetails = () => {
               <CustomTextField
                 fullWidth
                 label='Email'
-                value={formData.email}
+                value={updateFormData.email}
                 placeholder='john.doe@gmail.com'
                 onChange={e => handleFormChange('email', e.target.value)}
               />
@@ -162,53 +169,41 @@ const AccountDetails = () => {
               <CustomTextField
                 fullWidth
                 label='Phone Number'
-                value={formData.phone}
+                value={updateFormData.phone}
                 placeholder='+1 (234) 567-8901'
                 onChange={e => handleFormChange('phone', e.target.value)}
               />
             </Grid>
-          
-             <Grid item xs={12} sm={6}>
+
+            <Grid item xs={12} sm={6}>
               <CustomTextField
                 fullWidth
                 label='Country'
-                value={formData.country}
+                value={updateFormData.country}
                 placeholder='USA'
                 onChange={e => handleFormChange('country', e.target.value)}
               />
             </Grid>
-              <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={6}>
               <CustomTextField
                 fullWidth
                 label='Address'
-                value={formData.address}
+                value={updateFormData.address}
                 placeholder='Address'
                 onChange={e => handleFormChange('address', e.target.value)}
               />
             </Grid>
-              <Grid item xs={12} sm={6}>
-              <CustomTextField
-                fullWidth
-                label='Role'
-                value={formData.role}
-                placeholder='Role'
-                disabled
-              />
+            <Grid item xs={12} sm={6}>
+              <CustomTextField fullWidth label='Role' value={updateFormData.role} placeholder='Role' disabled />
             </Grid>
-              <Grid item xs={12} sm={6}>
-              <CustomTextField
-                fullWidth
-                label='Status'
-                value={formData.status}
-                placeholder='Status'
-                disabled
-              />
+            <Grid item xs={12} sm={6}>
+              <CustomTextField fullWidth label='Status' value={updateFormData.status} placeholder='Status' disabled />
             </Grid>
-              <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={6}>
               <CustomTextField
                 fullWidth
                 label='Joining Date'
-                value={dayjs(formData.joiningDate).format('DD/MM/YYYY')}
+                value={dayjs(updateFormData.joiningDate).format('DD/MM/YYYY')}
                 placeholder='Joining Date'
                 disabled
               />
@@ -217,18 +212,25 @@ const AccountDetails = () => {
               <Button variant='contained' type='submit'>
                 Save Changes
               </Button>
-              <Button variant='tonal' type='reset' color='secondary' onClick={() => setFormData({
-                name,
-                phone,
-                email,
-                image,
-                role,
-                joiningDate,
-                status,
-                country,
-                address,
-                _id
-              })}>
+              <Button
+                variant='tonal'
+                type='reset'
+                color='secondary'
+                onClick={() =>
+                  setUpdateFormData({
+                    _id,
+                    name,
+                    phone,
+                    email,
+                    image,
+                    role,
+                    joiningDate,
+                    status,
+                    country,
+                    address
+                  })
+                }
+              >
                 Reset
               </Button>
             </Grid>
@@ -236,7 +238,7 @@ const AccountDetails = () => {
         </form>
       </CardContent>
     </Card>
-  )
-}
+  );
+};
 
-export default AccountDetails
+export default AccountDetails;

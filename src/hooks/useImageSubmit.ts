@@ -32,7 +32,7 @@ const useImageSubmit = () => {
     try {
       const image_data = {
         image: editorImg,
-        imagename: data.image_name,
+        image_name: data.image_name,
         image_tags: tags
       };
 
@@ -40,8 +40,8 @@ const useImageSubmit = () => {
       if (!!image_data.image) {
         formData.append('image', image_data.image!);
       }
-      if (!!image_data.imagename) {
-        formData.append('imagename', image_data.imagename);
+      if (!!image_data.image_name) {
+        formData.append('image_name', image_data.image_name);
       }
       if (image_data.image_tags.length === 0) {
         setError('Please add at least one tag.');
@@ -79,7 +79,7 @@ const useImageSubmit = () => {
     try {
       const image_data = {
         image: editorImg,
-        imagename: data.image_name,
+        image_name: data.image_name,
         image_tags: tags
       };
 
@@ -87,8 +87,8 @@ const useImageSubmit = () => {
       if (!!image_data.image) {
         formData.append('image', image_data.image!);
       }
-      if (!!image_data.imagename) {
-        formData.append('imagename', image_data.imagename);
+      if (!!image_data.image_name) {
+        formData.append('image_name', image_data.image_name);
       }
       if (image_data.image_tags.length === 0) {
         setError('Please add at least one tag.');

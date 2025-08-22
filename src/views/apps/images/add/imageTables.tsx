@@ -75,13 +75,13 @@ const ImageTables = () => {
         header: 'Image',
         cell: ({ row }) => (
           <div>
-            <Image height={100} width={100} src={row.original.image} alt={row.original.imagename} />
+            <Image height={100} width={100} src={row.original.image} alt={row.original.image_name} />
           </div>
         )
       }),
-      columnHelper.accessor('imagename', {
+      columnHelper.accessor('image_name', {
         header: 'Title',
-        cell: ({ row }) => <Typography>{row.original.imagename}</Typography>
+        cell: ({ row }) => <Typography>{row.original.image_name}</Typography>
       }),
       columnHelper.accessor('action', {
         header: 'Action',

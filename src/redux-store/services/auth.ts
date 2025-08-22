@@ -12,11 +12,16 @@ export interface LoginResponse {
   token: string;
   _id: string;
   name: string;
+  phone?: string;
   email: string;
+  image?: string;
   status?: 'Active' | 'Inactive';
   role: 'Admin' | 'Super Admin' | 'Manager' | 'CEO';
   joiningDate: string;
   isGoogleSignup: boolean;
+  city?: string;
+  country?: string;
+  address?: string;
 }
 
 // Register Request
@@ -98,12 +103,16 @@ export const authService = createApi({
       })
     }),
     // Update Auth
-    updateAuth: builder.mutation<IAdminUpdateRes, { id: string; data: IAdminUpdate }>({
-      query: ({ id, data }) => ({
-        url: `/admin/update-stuff/${id}`,
-        method: 'POST',
-        body: data
-      })
+    updateAuth: builder.mutation<IAdminUpdateRes, { id: string; formData: FormData }>({
+      query: ({ id, formData }) => {
+        const token = localStorage.getItem('token') || 'null';
+        return {
+          url: `/admin/update-stuff/${id}`,
+          method: 'PUT',
+          body: formData,
+          headers: { Authorization: `Bearer ${JSON.parse(token)}` }
+        };
+      }
     })
   })
 });

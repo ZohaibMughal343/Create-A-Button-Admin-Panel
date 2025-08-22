@@ -6,7 +6,7 @@ export const baseQuery = fetchBaseQuery({
   credentials: 'include',
   timeout: 12000,
   prepareHeaders: headers => {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('token') || 'null';
     if (!!token) {
       headers.set('Authorization', `Bearer ${JSON.parse(token)}`);
     }

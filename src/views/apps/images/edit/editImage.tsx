@@ -56,7 +56,7 @@ const EditImage = ({ id }: { id: string }) => {
               type='text'
               name='image_name'
               placeholder='Enter image name'
-              defaultValue={imageData?.imagename}
+              defaultValue={imageData?.image_name}
             />
             <ErrorMsg msg={(errors?.name?.message as string) || ''} />
           </div>
