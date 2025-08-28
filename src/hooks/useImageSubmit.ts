@@ -50,7 +50,7 @@ const useImageSubmit = () => {
         setError('');
       }
       if (!!image_data.image_tags) {
-        formData.append('image_tags', image_data.image_tags);
+        formData.append('image_tags', JSON.stringify(image_data.image_tags));
       }
 
       const res = await addImage(formData);
@@ -97,7 +97,7 @@ const useImageSubmit = () => {
         setError('');
       }
       if (!!image_data.image_tags) {
-        formData.append('image_tags', image_data.image_tags);
+        formData.append('image_tags', JSON.stringify(image_data.image_tags));
       }
 
       const res = await editImage({ id, formData });

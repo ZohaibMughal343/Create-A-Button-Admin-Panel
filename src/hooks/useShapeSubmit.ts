@@ -50,7 +50,7 @@ const useShapeSubmit = () => {
         setError('');
       }
       if (!!shape_data.shape_tags) {
-        formData.append('shape_tags', shape_data.shape_tags);
+        formData.append('shape_tags', JSON.stringify(shape_data.shape_tags));
       }
 
       const res = await addShape(formData);
@@ -97,7 +97,7 @@ const useShapeSubmit = () => {
         setError('');
       }
       if (!!shape_data.shape_tags) {
-        formData.append('shape_tags', shape_data.shape_tags);
+        formData.append('shape_tags', JSON.stringify(shape_data.shape_tags));
       }
 
       const res = await editShape({ id, formData });

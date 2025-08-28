@@ -49,7 +49,7 @@ const useFontSubmit = () => {
         setError('');
       }
       if (!!font_data.font_tags) {
-        formData.append('font_tags', font_data.font_tags);
+        formData.append('font_tags', JSON.stringify(font_data.font_tags));
       }
       console.log(font_data.font_tags);
 
@@ -97,7 +97,7 @@ const useFontSubmit = () => {
         setError('');
       }
       if (!!font_data.font_tags) {
-        formData.append('font_tags', font_data.font_tags);
+        formData.append('font_tags', JSON.stringify(font_data.font_tags));
       }
 
       console.log(font_data.font_tags);
