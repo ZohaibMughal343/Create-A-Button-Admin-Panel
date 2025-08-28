@@ -28,12 +28,12 @@ export const productService = createApi({
       keepUnusedDataFor: 600
     }),
     // Add product
-    addProduct: builder.mutation<IProductResponse, IAddProduct>({
-      query(data: IAddProduct) {
+    addProduct: builder.mutation<IProductResponse, FormData>({
+      query(formData: FormData) {
         return {
           url: `/products/add`,
           method: 'POST',
-          body: data
+          body: formData
         };
       },
       invalidatesTags: ['AllProduct', 'getProduct']
@@ -49,12 +49,12 @@ export const productService = createApi({
       invalidatesTags: ['AllProduct', 'getProduct']
     }),
     // Edit product
-    editProduct: builder.mutation<IProductEditResponse, { id: string; data: Partial<IAddProduct> }>({
-      query({ id, data }) {
+    editProduct: builder.mutation<IProductEditResponse, { id: string; formData: FormData }>({
+      query({ id, formData }) {
         return {
           url: `/products/edit-product/${id}`,
           method: 'PATCH',
-          body: data
+          body: formData
         };
       },
       invalidatesTags: ['AllProduct', 'getProduct']

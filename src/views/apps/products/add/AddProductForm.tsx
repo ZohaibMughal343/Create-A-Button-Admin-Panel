@@ -1,21 +1,21 @@
-'use client'
+'use client';
 
 // React & Next Imports
-import React from 'react'
-import { useParams, useRouter } from 'next/navigation'
+import React from 'react';
+import { useParams, useRouter } from 'next/navigation';
 
 // MUI Imports
-import { Button, Grid, Card, CardContent, Typography, Divider, Box, Paper } from '@mui/material'
+import { Button, Grid, Card, CardContent, Typography, Divider, Box, Paper } from '@mui/material';
 // import { Category, Image, Info, LocalOffer } from '@mui/icons-material'
 
 // Component Imports
-import CustomTextField from '@/@core/components/mui/TextField'
-import ErrorMsg from '@/components/common/error-msg'
-import ProductCategory from '@/views/apps/category/productCategory'
-import ProductImgUpload from '@/views/apps/products/productImgUpload'
+import CustomTextField from '@/@core/components/mui/TextField';
+import ErrorMsg from '@/components/common/error-msg';
+import ProductCategory from '@/views/apps/category/productCategory';
+import ProductImgUpload from '@/views/apps/products/productImgUpload';
 
 // Hook
-import useProductSubmit from '@/hooks/useProductSubmit'
+import useProductSubmit from '@/hooks/useProductSubmit';
 
 const AddProductForm = () => {
   const {
@@ -30,10 +30,10 @@ const AddProductForm = () => {
     img,
     isSubmitted,
     reset
-  } = useProductSubmit()
+  } = useProductSubmit();
 
-  const { lang: locale } = useParams()
-  const router = useRouter()
+  const { lang: locale } = useParams();
+  const router = useRouter();
 
   return (
     <form onSubmit={handleSubmit(handleSubmitProduct)} className='space-y-8'>
@@ -55,7 +55,7 @@ const AddProductForm = () => {
                 {/* <Image color='primary' /> */}
                 <Typography variant='subtitle1'>Product Image</Typography>
               </Box>
-              <ProductImgUpload imgUrl={img} setImgUrl={setImg} isSubmitted={isSubmitted} />
+              <ProductImgUpload isSubmitted={isSubmitted} image={img} setImage={setImg} />
             </CardContent>
           </Card>
 
@@ -172,8 +172,8 @@ const AddProductForm = () => {
           variant='outlined'
           color='secondary'
           onClick={() => {
-            reset()
-            router.push(`/${locale}/dashboard/products/list`)
+            reset();
+            router.push(`/${locale}/dashboard/products/list`);
           }}
         >
           Discard
@@ -183,7 +183,7 @@ const AddProductForm = () => {
         </Button>
       </Paper>
     </form>
-  )
-}
+  );
+};
 
-export default AddProductForm
+export default AddProductForm;

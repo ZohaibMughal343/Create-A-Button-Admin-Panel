@@ -1,77 +1,70 @@
-import React, { useEffect, useState } from "react";
-import useUploadImage from "@/hooks/useUploadImg";
-import UploadImage from "./uploadImage";
-import Loading from "@/components/common/loading";
-import DefaultUploadImg from "./defaultUploadImg";
+'use client';
+import Image from 'next/image';
+import { Button } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import UploadImage from './uploadImage';
+import useUploadImage from '@/hooks/useUploadImg';
+import upload_default from '@/assets/Icons/upload.png';
 
+// prop type
 type IPropType = {
-  imgUrl: string;
-  setImgUrl: React.Dispatch<React.SetStateAction<string>>;
+  setImage: React.Dispatch<React.SetStateAction<File | null>>;
   isSubmitted: boolean;
-  default_img?: string;
+  default_img?: File | null | undefined;
+  image?: File | null;
+  setIsSubmitted?: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const ProductImgUpload = ({
-  imgUrl,
-  setImgUrl,
-  isSubmitted,
-  default_img,
-}: IPropType) => {
-  const [initialLoad, setInitialLoad] = useState(true);
-  const {handleImageUpload,uploadData,isError,error,isLoading} = useUploadImage();
+const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmitted, setValue }: IPropType) => {
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string>('');
+  const { handleImageUpload } = useUploadImage();
+
+  const upload_img = imagePreviewUrl ? (
+    <UploadImage
+      file={{
+        url: imagePreviewUrl
+      }}
+      isCenter={true}
+      setImgUrl={setImagePreviewUrl}
+      setImage={setImage}
+      setValue={setValue}
+    />
+  ) : (
+    <Image src={upload_default} alt='upload-img' width={100} height={91} />
+  );
 
   useEffect(() => {
-    if (uploadData && !isError) {
-      setImgUrl(uploadData.data.url);
+    if (default_img) {
+      setImagePreviewUrl(default_img);
     }
-  }, [uploadData, isError, setImgUrl]);
+  }, [default_img, setImagePreviewUrl]);
 
-  useEffect(() => {
-    if (default_img && initialLoad) {
-      setImgUrl(default_img);
-      setInitialLoad(false);
-    }
-  }, [default_img, initialLoad, setImgUrl]);
+  console.log(isSubmitted);
 
-  // console.log(imgUrl);
   return (
-    <div className="bg-backgroundPaper px-8 py-8 rounded-md mb-6 text-center">
-      <p className="text-base mb-4">Upload Image</p>
-      <div className="text-center flex items-center justify-center">
-        { isLoading ? (
-          <Loading loading={isLoading} spinner="fade" />
-        ) : uploadData && !isError ? (
-          <UploadImage
-            file={{
-              url: uploadData?.data.url ? uploadData?.data.url : imgUrl,
-              id: uploadData?.data.id,
-            }}
-            setImgUrl={setImgUrl}
-          />
-        ) : (
-          <DefaultUploadImg img={default_img} isLoading={isLoading} wh={100} />
-        )}
+    <div className='mb-6'>
+      <div className='text-center'>
+        {isSubmitted ? <Image src={upload_default} alt='upload-img' width={100} height={91} /> : upload_img}
       </div>
-
-      <div className="mt-8">
-        <div>
-          <input
-            onChange={handleImageUpload}
-            type="file"
-            name="image"
-            id="product_img"
-            className="hidden"
-          />
-          <label
-            htmlFor="product_img"
-            className="text-tiny w-full inline-block py-1 px-4 rounded-md border border-gray6 text-center hover:cursor-pointer hover:bg-theme hover:text-white hover:border-theme transition"
-          >
+      <span className='text-tiny text-center w-full inline-block mb-3'>
+        (Only png* jpg* jpeg* webp/ will be accepted)
+      </span>
+      <div className=''>
+        <input
+          onChange={event => handleImageUpload(event, setImage, setImagePreviewUrl)}
+          type='file'
+          name='image'
+          id='categoryImage'
+          className='hidden'
+        />
+        <label htmlFor='categoryImage'>
+          <Button variant='outlined' component='span' className='w-full'>
             Upload Image
-          </label>
-        </div>
+          </Button>
+        </label>
       </div>
     </div>
   );
 };
 
-export default ProductImgUpload;
+export default GlobalImgUpload;

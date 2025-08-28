@@ -18,7 +18,7 @@ import {
 import classnames from 'classnames';
 import Image from 'next/image';
 
-import CategoryImgUpload from '../globalImgUpload';
+// import CategoryImgUpload from '../globalImgUpload';
 import ErrorMsg from '@/components/common/error-msg';
 import tableStyles from '@core/styles/table.module.css';
 import OptionMenu from '@core/components/option-menu';

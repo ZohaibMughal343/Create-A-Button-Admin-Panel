@@ -1,35 +1,38 @@
-'use client'
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { useRouter } from 'next/navigation'
-import { IAddProduct } from '@/types/apps/productTypes'
-import { notifyError, notifySuccess } from '@/utils/toast'
-import { useAddProductMutation, useEditProductMutation } from '@/redux-store/services/product'
+'use client';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useParams, useRouter } from 'next/navigation';
+import { IAddProduct } from '@/types/apps/productTypes';
+import { notifyError, notifySuccess } from '@/utils/toast';
+import { useAddProductMutation, useEditProductMutation } from '@/redux-store/services/product';
 
 type IBCType = {
-  name: string
-  id: string
-}
+  name: string;
+  id: string;
+};
 
 const useProductSubmit = () => {
-  const [img, setImg] = useState<string>('')
-  const [relatedImages, setRelatedImages] = useState<string[]>([])
-  const [backType, setbackType] = useState<{ name: string; price: number; image: string }[]>([])
-  const [sizes, setSizes] = useState<{ name: string; price: number; productSize: string }[]>([])
-  const [brand, setBrand] = useState<IBCType>({ name: '', id: '' })
-  const [category, setCategory] = useState<IBCType>({ name: '', id: '' })
-  const [parent, setParent] = useState<string>('')
-  const [children, setChildren] = useState<string>('')
-  const [tags, setTags] = useState<string[]>([])
-  const [colors, setColors] = useState<string[]>([])
-  const [isSubmitted, setIsSubmitted] = useState<boolean>(true)
+  const [img, setImg] = useState<File | null>(null);
+  const [relatedImages, setRelatedImages] = useState<string[]>([]);
+  const [backType, setbackType] = useState<{ name: string; price: number; image: string }[]>([]);
+  const [sizes, setSizes] = useState<{ name: string; price: number; productSize: string }[]>([]);
+  const [brand, setBrand] = useState<IBCType>({ name: '', id: '' });
+  const [category, setCategory] = useState<IBCType>({ name: '', id: '' });
+  // const [parent, setParent] = useState<string>('');
+  // const [children, setChildren] = useState<string>('');
+  const [tags, setTags] = useState<string[]>([]);
+  const [colors, setColors] = useState<string[]>([]);
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
-  const router = useRouter()
+  const router = useRouter();
+
+  const { lang: locale } = useParams();
 
   // useAddProductMutation
-  const [addProduct, { data: addProductData, isError, isLoading }] = useAddProductMutation()
+  const [addProduct, { data: addProductData, isError, isLoading: addProductLoading }] = useAddProductMutation();
   // useAddProductMutation
-  const [editProduct, { data: editProductData, isError: editErr, isLoading: editLoading }] = useEditProductMutation()
+  const [editProduct, { data: editProductData, isError: editErr, isLoading: editProductLoading }] =
+    useEditProductMutation();
 
   const {
     register,
@@ -38,18 +41,21 @@ const useProductSubmit = () => {
     control,
     formState: { errors },
     reset
-  } = useForm()
+  } = useForm();
   // resetForm
+
+  console.log(category);
 
   // handle submit product
   const handleSubmitProduct = async (data: any) => {
-    console.log('data', data)
+    const formData = new FormData();
+
     // product data
     const productData: IAddProduct = {
       sku: data.sku,
       title: data.title,
-      parent: parent,
-      children: children,
+      // parent: parent,
+      // children: children,
       // tags: tags,
       image: img,
       originalPrice: Number(data.price),
@@ -65,46 +71,70 @@ const useProductSubmit = () => {
       // colors: colors,
       sizes: sizes,
       tags: undefined
+    };
+
+    formData.append('sku', productData.sku);
+    formData.append('title', productData.title);
+    // formData.append('parent', productData.parent);
+    if (productData.image) {
+      formData.append('image', productData.image);
     }
-    console.log('productData-------------------..>', productData)
+    formData.append('originalPrice', productData.originalPrice.toString());
+    formData.append('price', productData.price.toString());
+    formData.append('quantity', productData.quantity.toString());
+    if (productData.discount !== undefined) {
+      formData.append('discount', productData.discount.toString());
+    }
+    formData.append('backType', JSON.stringify(productData.backType));
+    formData.append('description', productData.description);
+    formData.append('category', JSON.stringify(productData.category));
+    formData.append('unit', productData.unit);
+    // formData.append('sizes', JSON.stringify(productData.sizes));
+    if (productData.tags) {
+      formData.append('tags', JSON.stringify(productData.tags));
+    }
+
+    console.log('productData-------------------..>', productData);
     if (!img) {
-      return notifyError('Product image is required')
+      return notifyError('Product image is required');
     }
     if (!category.name) {
-      return notifyError('Category is required')
+      return notifyError('Category is required');
     }
     if (Number(data.discount) > Number(data.price)) {
-      return notifyError('Product price must be gether than discount')
+      return notifyError('Product price must be gether than discount');
     } else {
-      const res = await addProduct(productData)
+      const res = await addProduct(formData);
 
       if ('error' in res) {
         if ('data' in res.error!) {
-          const errorData = res.error.data as { message?: string; errorMessages?: { path: string; message: string }[] }
+          const errorData = res.error.data as { message?: string; errorMessages?: { path: string; message: string }[] };
           if (errorData.errorMessages && Array.isArray(errorData.errorMessages)) {
-            const errorMessage = errorData.errorMessages.map(err => err.message).join(', ')
-            return notifyError(errorMessage)
+            const errorMessage = errorData.errorMessages.map(err => err.message).join(', ');
+            return notifyError(errorMessage);
           }
           if (typeof errorData.message === 'string') {
-            return notifyError(errorData.message)
+            return notifyError(errorData.message);
           }
         }
       } else {
-        notifySuccess('Product created successFully')
-        setIsSubmitted(true)
-        router.push('/product-grid')
+        notifySuccess('Product created successFully');
+        setIsSubmitted(true);
+        router.push(`/${locale}/dashboard/products/list`);
       }
     }
-  }
+  };
   // handle edit product
   const handleEditProduct = async (data: any, id: string) => {
+    const formData = new FormData();
+
     // product data
     const productData: IAddProduct = {
       sku: data.sku,
       title: data.title,
-      parent: parent,
-      children: children,
-      tags: tags,
+      // parent: parent,
+      // children: children,
+      // tags: tags,
       image: img,
       originalPrice: Number(data.price),
       price: Number(data.price),
@@ -117,44 +147,74 @@ const useProductSubmit = () => {
       unit: data.unit,
       quantity: Number(data.quantity),
       // colors: colors,
-      sizes: sizes
+      sizes: sizes,
+      tags: undefined
+    };
+
+    formData.append('sku', productData.sku);
+    formData.append('title', productData.title);
+    // formData.append('parent', productData.parent);
+    if (productData.image) {
+      formData.append('image', productData.image);
+    }
+    formData.append('originalPrice', productData.originalPrice.toString());
+    formData.append('price', productData.price.toString());
+    formData.append('quantity', productData.quantity.toString());
+    if (productData.discount !== undefined) {
+      formData.append('discount', productData.discount.toString());
+    }
+    formData.append('backType', JSON.stringify(productData.backType));
+    formData.append('description', productData.description);
+    formData.append('category', JSON.stringify(productData.category));
+    formData.append('unit', productData.unit);
+    // formData.append('sizes', JSON.stringify(productData.sizes));
+    if (productData.tags) {
+      formData.append('tags', JSON.stringify(productData.tags));
     }
 
-    const res = await editProduct({ id: id, data: productData })
-    if ('error' in res) {
-      if ('data' in res.error!) {
-        const errorData = res.error.data as { message?: string; errorMessages?: { path: string; message: string }[] }
-        if (errorData.errorMessages && Array.isArray(errorData.errorMessages)) {
-          const errorMessage = errorData.errorMessages.map(err => err.message).join(', ')
-          return notifyError(errorMessage)
-        }
-        if (typeof errorData.message === 'string') {
-          return notifyError(errorData.message)
-        }
-      }
+    console.log('productData-------------------..>', productData);
+    if (Number(data.discount) > Number(data.price)) {
+      return notifyError('Product price must be gether than discount');
     } else {
-      notifySuccess('Product edit successFully')
-      setIsSubmitted(true)
-      router.push('/product-grid')
+      const res = await editProduct({ id, formData });
+
+      if ('error' in res) {
+        if ('data' in res.error!) {
+          const errorData = res.error.data as { message?: string; errorMessages?: { path: string; message: string }[] };
+          if (errorData.errorMessages && Array.isArray(errorData.errorMessages)) {
+            const errorMessage = errorData.errorMessages.map(err => err.message).join(', ');
+            return notifyError(errorMessage);
+          }
+          if (typeof errorData.message === 'string') {
+            return notifyError(errorData.message);
+          }
+        }
+      } else {
+        notifySuccess('Product created successFully');
+        setIsSubmitted(true);
+        router.push(`/${locale}/dashboard/products/list`);
+      }
     }
-  }
+  };
 
   return {
     img,
     setImg,
-    parent,
+    // parent,
     brand,
     setBrand,
     category,
     setCategory,
     handleSubmitProduct,
+    addProductLoading,
     handleEditProduct,
+    editProductLoading,
     register,
     handleSubmit,
     errors,
     control,
-    setParent,
-    setChildren,
+    // setParent,
+    // setChildren,
     setTags,
     setColors,
     setSizes,
@@ -166,8 +226,9 @@ const useProductSubmit = () => {
     relatedImages,
     colors,
     sizes,
-    reset
-  }
-}
+    reset,
+    setValue
+  };
+};
 
-export default useProductSubmit
+export default useProductSubmit;

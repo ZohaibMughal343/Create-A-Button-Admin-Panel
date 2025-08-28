@@ -1,56 +1,44 @@
-"use client";
-import Image from 'next/image'
-import { Button } from '@mui/material'
-import React, { useEffect } from 'react'
+'use client';
+import Image from 'next/image';
+import { Button } from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import UploadImage from './uploadImage';
-import useUploadImage from '@/hooks/useUploadImg'
-import Loading from '@/components/common/loading'
-import upload_default from "@/assets/Icons/upload.png";
+import useUploadImage from '@/hooks/useUploadImg';
+import Loading from '@/components/common/loading';
+import upload_default from '@/assets/Icons/upload.png';
 
 // prop type
 type IPropType = {
-  setImage: React.Dispatch<React.SetStateAction<string>>
-  isSubmitted: boolean
-  default_img?: string
-  image?: string
-  setIsSubmitted?: React.Dispatch<React.SetStateAction<boolean>>
-}
+  setImage: React.Dispatch<React.SetStateAction<File | null>>;
+  isSubmitted: boolean;
+  default_img?: string;
+  image?: string;
+  setIsSubmitted?: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
-const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmitted }: IPropType) => {
-  const { handleImageUpload, uploadData, isError, isLoading } = useUploadImage()
-  const showDefaultImage = !uploadData && !isLoading && !isError && default_img
+const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmitted, setValue }: IPropType) => {
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string>('');
+  const { handleImageUpload } = useUploadImage();
 
-  const upload_img = isLoading ? (
-    <Loading loading={isLoading} spinner='scale' />
-  ) : uploadData?.data.url ? (
+  const upload_img = imagePreviewUrl ? (
     <UploadImage
       file={{
-        url: uploadData.data.url,
-        id: uploadData.data.id
+        url: imagePreviewUrl
       }}
       isCenter={true}
-      setImgUrl={setImage}
+      setImgUrl={setImagePreviewUrl}
+      setImage={setImage}
+      setValue={setValue}
     />
-  ) : showDefaultImage ? (
-    <Image src={default_img} alt='upload-img' width={100} height={91} />
   ) : (
     <Image src={upload_default} alt='upload-img' width={100} height={91} />
-  )
-
-  // set upload image
-  useEffect(() => {
-    if (isLoading && setIsSubmitted) {
-      setIsSubmitted(false)
-    }
-  }, [isLoading, setIsSubmitted])
+  );
 
   useEffect(() => {
-    if (uploadData && !isError && !isLoading) {
-      setImage(uploadData.data.url)
-    } else if (default_img) {
-      setImage(default_img)
+    if (default_img) {
+      setImagePreviewUrl(default_img);
     }
-  }, [default_img, uploadData, isError, isLoading, setImage])
+  }, [default_img, setImagePreviewUrl]);
 
   return (
     <div className='mb-6'>
@@ -62,7 +50,13 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
         (Only png* jpg* jpeg* webp/ will be accepted)
       </span>
       <div className=''>
-        <input onChange={handleImageUpload} type='file' name='image' id='categoryImage' className='hidden' />
+        <input
+          onChange={event => handleImageUpload(event, setImage, setImagePreviewUrl)}
+          type='file'
+          name='image'
+          id='categoryImage'
+          className='hidden'
+        />
         <label htmlFor='categoryImage'>
           <Button variant='outlined' component='span' className='w-full'>
             Upload Image
@@ -70,7 +64,7 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
         </label>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default GlobalImgUpload
+export default GlobalImgUpload;

@@ -41,10 +41,10 @@ export interface IAddProduct {
   tags: string[] | undefined;
   sku: string;
   title: string;
-  parent: string;
+  // parent: string;
   // children: string;
   // tags: string[];
-  image: string;
+  image: File | null;
   originalPrice: number;
   price: number;
   discount?: number;
