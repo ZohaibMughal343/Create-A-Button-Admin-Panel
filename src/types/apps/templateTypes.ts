@@ -1,11 +1,18 @@
 export interface ITemplateItem {
   _id: string;
-  img: string;
-  parent: string;
-  children: string[];
-  description: string;
-  products?: string[];
-  status: string;
+  userId: {
+    _id: string;
+    name: string;
+    email: string;
+  };
+  templateCategoryId: string | undefined;
+  templateJson: string | undefined;
+  templateThumbnail: string | undefined;
+  templateName: string | undefined;
+  templateCategory: string | undefined;
+  selectedPlan: string;
+  templateTags: string[] | undefined;
+  public_id: string | undefined;
   createdAt: string;
   updatedAt: string;
 }
@@ -21,21 +28,21 @@ export interface IAddTemplate {
   json_file: string;
   name: string;
   category: string;
+  selected_plan: string;
   tags: any;
 }
 
 export interface TemplateRes {
-  data: any;
+  _id: string;
+  userId: string;
+  templateCategoryId: string | undefined;
   templateJson: string | undefined;
   templateThumbnail: string | undefined;
   templateName: string | undefined;
   templateCategory: string | undefined;
+  selectedPlan: string;
   templateTags: string[] | undefined;
-  _id: string;
-  img: string;
-  json_file: string;
-  name: string;
-  description?: string;
+  public_id: string | undefined;
   createdAt: string;
   updatedAt: string;
 }

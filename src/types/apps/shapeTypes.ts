@@ -28,6 +28,7 @@ export interface ShapeRes {
   public_id: string;
   createdAt: string;
   updatedAt: string;
+  shapeCategoryId: string | undefined;
 }
 
 export interface IAddShapeResponse {

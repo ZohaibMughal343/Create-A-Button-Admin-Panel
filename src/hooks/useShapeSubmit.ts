@@ -28,12 +28,13 @@ const useShapeSubmit = () => {
 
   const router = useRouter();
 
-  const handleSubmitShape = async (data: { shape_name: string }) => {
+  const handleSubmitShape = async (data: any) => {
     try {
       const shape_data = {
         shape: editorShape,
         shape_name: data.shape_name,
-        shape_tags: tags
+        shape_tags: tags,
+        category: data?.category
       };
 
       const formData = new FormData();
@@ -51,6 +52,9 @@ const useShapeSubmit = () => {
       }
       if (!!shape_data.shape_tags) {
         formData.append('shape_tags', JSON.stringify(shape_data.shape_tags));
+      }
+      if (!!shape_data.category) {
+        formData.append('category', shape_data.category);
       }
 
       const res = await addShape(formData);
@@ -80,7 +84,8 @@ const useShapeSubmit = () => {
       const shape_data = {
         shape: editorShape,
         shape_name: data.shape_name,
-        shape_tags: tags
+        shape_tags: tags,
+        category: data?.category
       };
 
       const formData = new FormData();
@@ -99,6 +104,9 @@ const useShapeSubmit = () => {
       if (!!shape_data.shape_tags) {
         formData.append('shape_tags', JSON.stringify(shape_data.shape_tags));
       }
+      if (!!shape_data.category) {
+        formData.append('category', shape_data.category);
+      }
 
       const res = await editShape({ id, formData });
       if ('error' in res) {
@@ -110,7 +118,7 @@ const useShapeSubmit = () => {
         }
       } else {
         notifySuccess('Shape update successfully');
-        router.push('/en/dashboard/shapes');
+        router.push('/en/dashboard/shape/shape-list');
         setIsSubmitted(true);
         reset();
       }

@@ -1,8 +1,8 @@
 'use client';
-import React from 'react';
+import React, { useEffect } from 'react';
 import CustomTextField from '@/@core/components/mui/TextField';
 import ErrorMsg from '@/components/common/error-msg';
-import { Box, Button, Card, CardContent, Skeleton, Typography } from '@mui/material';
+import { Box, Button, Card, CardContent, MenuItem, Skeleton, Typography } from '@mui/material';
 import useTemplateSubmit from '@/hooks/useTemplateSubmit';
 import { useGetTemplateQuery } from '@/redux-store/services/template';
 import TemplateImgUpload from '../../globalImgUpload';
@@ -23,12 +23,21 @@ const EditTemplate = ({ id }: { id: string }) => {
     isSubmitted,
     handleSubmitEditTemplate,
     editTemplateLoading,
+    selectedPlan,
+    setSelectedPlan,
     tags,
     setTags,
     error,
     setTemplateJson,
     templateJson
   } = useTemplateSubmit();
+
+  useEffect(() => {
+    if (templateData?.data?.selectedPlan) {
+      setSelectedPlan(templateData?.data?.selectedPlan);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [templateData?.data?.selectedPlan]);
 
   if (isLoading) {
     return (
@@ -98,6 +107,19 @@ const EditTemplate = ({ id }: { id: string }) => {
               default_json={templateData?.data?.templateJsonUrl}
             />
             <TemplateCategoryList register={register} default_value={templateData?.data?.templateCategoryId} />
+
+            <div className='flex flex-col justify-center gap-2 mb-4'>
+              <Typography className='hidden sm:block'>Select Plan</Typography>
+              <CustomTextField
+                select
+                value={selectedPlan}
+                onChange={e => setSelectedPlan(e.target.value)}
+                className='w-full'
+              >
+                <MenuItem value='standard'>Non Premium Plan</MenuItem>
+                <MenuItem value='premium'>Premium Plan</MenuItem>
+              </CustomTextField>
+            </div>
 
             <TemplateTags
               register={register}

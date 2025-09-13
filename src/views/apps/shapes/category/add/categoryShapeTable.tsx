@@ -12,13 +12,12 @@ import {
   MenuItem,
   Skeleton,
   TablePagination,
+  TextFieldProps,
   Typography
 } from '@mui/material';
 
 import classnames from 'classnames';
-import Image from 'next/image';
 
-import ShapeImgUpload from '../globalImgUpload';
 import ErrorMsg from '@/components/common/error-msg';
 import tableStyles from '@core/styles/table.module.css';
 import OptionMenu from '@core/components/option-menu';
@@ -37,34 +36,63 @@ import {
   useReactTable
 } from '@tanstack/react-table';
 
-import useShapeSubmit from '@/hooks/useShapeSubmit';
-import type { ICategoryItem } from '@/types/apps/categoryTypes';
-import DebouncedInput from '@/components/common/debounced-input';
+import useShapeCategorySubmit from '@/hooks/useShapeCategorySubmit';
+import type { ICategoryItem } from '@/types/apps/shapeCategoryTypes';
 import TablePaginationComponent from '@/components/TablePaginationComponent';
-import { useDeleteShapeMutation, useGetAllShapesQuery } from '@/redux-store/services/shape';
+
+import type { CategoryRes } from '@/types/apps/shapeCategoryTypes';
+import { useParams } from 'next/navigation';
 import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
 import Loader from '@/components/Loader';
-import { IShapeItem } from '@/types/apps/shapeTypes';
-import ShapeTags from '../shapeTags';
+import { useGetAllShapeCategoriesQuery, useDeleteShapeCategoryMutation } from '@/redux-store/services/shapeCategory';
 
-const ShapeTables = () => {
-  const { data: shapes, isLoading, isError, error } = useGetAllShapesQuery();
-  const [deleteShape, {}] = useDeleteShapeMutation();
+const CategoryTables = () => {
+  const { data: shape, isLoading, isError, error } = useGetAllShapeCategoriesQuery();
+  const [deleteCategory, {}] = useDeleteShapeCategoryMutation();
   const { handleQueryError } = useQueryErrorHandler();
 
   const [globalFilter, setGlobalFilter] = useState<string>('');
-  const [data, setData] = useState<IShapeItem[]>([]);
-  const [filteredData, setFilteredData] = useState<IShapeItem[]>([]);
+  const [data, setData] = useState<ICategoryItem[]>([]);
+  const [filteredData, setFilteredData] = useState<ICategoryItem[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  useEffect(() => {
-    if (shapes?.shape) {
-      setData(shapes.shape);
-      setFilteredData(shapes.shape);
-    }
-  }, [shapes]);
+  const { lang: locale } = useParams();
 
-  const columnHelper = createColumnHelper<IShapeItem>();
+  useEffect(() => {
+    if (shape?.result) {
+      setData(shape.result);
+      setFilteredData(shape.result);
+    }
+  }, [shape]);
+
+  const DebouncedInput = ({
+    value: initialValue,
+    onChange,
+    debounce = 500,
+    ...props
+  }: {
+    value: string | number;
+    onChange: (value: string | number) => void;
+    debounce?: number;
+  } & Omit<TextFieldProps, 'onChange'>) => {
+    const [value, setValue] = useState(initialValue);
+
+    useEffect(() => {
+      setValue(initialValue);
+    }, [initialValue]);
+
+    useEffect(() => {
+      const timeout = setTimeout(() => {
+        onChange(value);
+      }, debounce);
+
+      return () => clearTimeout(timeout);
+    }, [value]);
+
+    return <CustomTextField {...props} value={value} onChange={e => setValue(e.target.value)} />;
+  };
+
+  const columnHelper = createColumnHelper<CategoryRes>();
 
   const columns = useMemo(
     () => [
@@ -76,27 +104,20 @@ const ShapeTables = () => {
           </Typography>
         )
       }),
-      columnHelper.accessor('shape_name', {
-        header: 'Shape Name',
+      columnHelper.accessor('name', {
+        header: 'Name',
         cell: ({ row }) => (
-          <div className='flex items-center gap-2'>
-            {/* <Image height={35} width={35} src={row.original.img} alt={row.original.parent} className='rounded-sm' /> */}
-            <div>
-              <Typography className='font-medium' color='text.primary'>
-                {row.original.shape_name}
-              </Typography>
-              {/* <Typography className='font-medium text-sm truncate w-96' color='text.primary'>
-                {row.original?.parent || 'No description'}
-                {'No description'}
-              </Typography> */}
-            </div>
-          </div>
+          <Typography className='font-medium' color='text.primary'>
+            {row.original.name}
+          </Typography>
         )
       }),
-      columnHelper.accessor('shape', {
-        header: 'Shape',
+      columnHelper.accessor('description', {
+        header: 'Description',
         cell: ({ row }) => (
-          <img src={row.original.shape} alt={row.original.shape_name} style={{ width: '100px', height: '100px' }} />
+          <Typography className='font-medium text-sm truncate w-96' color='text.primary'>
+            {row.original.description || 'No description'}
+          </Typography>
         )
       }),
       columnHelper.accessor('action', {
@@ -104,7 +125,7 @@ const ShapeTables = () => {
         enableSorting: false,
         cell: ({ row }) => (
           <div className='flex items-center'>
-            <IconButton onClick={() => deleteShape(row.original._id)}>
+            <IconButton onClick={() => deleteCategory(row.original._id)}>
               <i className='tabler-trash text-textSecondary' />
             </IconButton>
 
@@ -120,7 +141,7 @@ const ShapeTables = () => {
                 {
                   text: 'Edit',
                   icon: 'tabler-pencil',
-                  href: `/en/dashboard/shapes/${row.original._id}`,
+                  href: `/${locale}/dashboard/shape/shape-category/${row.original._id}`,
                   linkProps: {
                     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
                   }
@@ -161,21 +182,9 @@ const ShapeTables = () => {
     }
   }, [error]);
 
-  const {
-    errors,
-    control,
-    editorShape,
-    setEditorShape,
-    register,
-    handleSubmit,
-    handleSubmitShape,
-    addShapeLoading,
-    isSubmitted,
-    tags,
-    setTags,
-    error: validationError,
-    setValue
-  } = useShapeSubmit();
+  const { errors, register, handleSubmit, handleSubmitCategory, addShapeCategoryLoading } = useShapeCategorySubmit();
+
+  let content = null;
 
   if (isLoading) {
     return (
@@ -211,6 +220,71 @@ const ShapeTables = () => {
     );
   }
 
+  if (!isLoading && isError) {
+    content = <ErrorMsg msg='There was an error' />;
+  }
+  if (!isLoading && !isError && shape?.result.length === 0) {
+    content = <ErrorMsg msg='No Shape Category Found' />;
+  }
+
+  if (!isLoading && !isError && shape?.success) {
+    content = (
+      <table className={tableStyles.table}>
+        <thead>
+          {table.getHeaderGroups().map(headerGroup => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map(header => (
+                <th key={header.id}>
+                  {header.isPlaceholder ? null : (
+                    <>
+                      <div
+                        className={classnames({
+                          'flex items-center': header.column.getIsSorted(),
+                          'cursor-pointer select-none': header.column.getCanSort()
+                        })}
+                        onClick={header.column.getToggleSortingHandler()}
+                      >
+                        {flexRender(header.column.columnDef.header, header.getContext())}
+                        {{
+                          asc: <i className='tabler-chevron-up text-xl' />,
+                          desc: <i className='tabler-chevron-down text-xl' />
+                        }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null}
+                      </div>
+                    </>
+                  )}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        {table?.getFilteredRowModel()?.rows?.length === 0 ? (
+          <tbody>
+            <tr>
+              <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
+                No data available
+              </td>
+            </tr>
+          </tbody>
+        ) : (
+          <tbody>
+            {table
+              ?.getRowModel()
+              ?.rows?.slice(0, table.getState().pagination.pageSize)!
+              .map(row => {
+                return (
+                  <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
+                    {row.getVisibleCells().map(cell => (
+                      <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                    ))}
+                  </tr>
+                );
+              })}
+          </tbody>
+        )}
+      </table>
+    );
+  }
+
   return (
     <Card>
       <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4'>
@@ -239,7 +313,7 @@ const ShapeTables = () => {
           </div>
 
           <Button variant='contained' startIcon={<i className='tabler-plus' />} onClick={() => setIsOpen(true)}>
-            Add Shape
+            Add Shape Category
           </Button>
 
           <Drawer
@@ -251,28 +325,39 @@ const ShapeTables = () => {
             }}
           >
             <div className='col-span-12 lg:col-span-4'>
-              <form onSubmit={handleSubmit(handleSubmitShape)}>
+              <form onSubmit={handleSubmit(handleSubmitCategory)}>
                 <div className='mb-6 bg-backgroundPaper px-6 py-8 rounded-md'>
-                  <ShapeImgUpload isSubmitted={isSubmitted} setImage={setEditorShape} image={editorShape} />
-
                   <div className='mb-6'>
-                    <p className='mb-0 text-base'>Shape Name</p>
+                    <p className='mb-0 text-base'>Shape Category Name</p>
                     <CustomTextField
-                      {...register('shape_name', {
-                        required: `Shape name is required!`
+                      {...register('name', {
+                        required: `Category name is required!`
                       })}
                       className='input w-full h-[44px] rounded-md border border-gray6 text-base mt-3'
                       type='text'
-                      name='shape_name'
-                      placeholder='Enter shape name'
+                      name='name'
+                      placeholder='Enter category name'
                     />
-                    <ErrorMsg msg={(errors?.shape_name?.message as string) || ''} />
+                    <ErrorMsg msg={(errors?.name?.message as string) || ''} />
                   </div>
 
-                  <ShapeTags register={register} tags={tags} setTags={setTags} error={validationError} />
+                  {/* <div className='mb-6'>
+                    <p className='mb-0 text-base'>Description</p>
+                    <CustomTextField
+                      {...register('description', {
+                        required: false
+                      })}
+                      className='w-full py-3 resize-none'
+                      multiline
+                      minRows={4}
+                      type='text'
+                      name='description'
+                      placeholder='Description Here'
+                    />
+                  </div> */}
 
                   <Button type='submit' variant='contained' className='w-full'>
-                    <Loader loading={addShapeLoading}>Add Shape</Loader>
+                    <Loader loading={addShapeCategoryLoading}>Add Shape Category</Loader>
                   </Button>
                 </div>
               </form>
@@ -280,61 +365,7 @@ const ShapeTables = () => {
           </Drawer>
         </div>
       </CardContent>
-      <div className='overflow-x-auto'>
-        <table className={tableStyles.table}>
-          <thead>
-            {table.getHeaderGroups().map(headerGroup => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map(header => (
-                  <th key={header.id}>
-                    {header.isPlaceholder ? null : (
-                      <>
-                        <div
-                          className={classnames({
-                            'flex items-center': header.column.getIsSorted(),
-                            'cursor-pointer select-none': header.column.getCanSort()
-                          })}
-                          onClick={header.column.getToggleSortingHandler()}
-                        >
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          {{
-                            asc: <i className='tabler-chevron-up text-xl' />,
-                            desc: <i className='tabler-chevron-down text-xl' />
-                          }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null}
-                        </div>
-                      </>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          {table?.getFilteredRowModel()?.rows?.length === 0 ? (
-            <tbody>
-              <tr>
-                <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
-                  No data available
-                </td>
-              </tr>
-            </tbody>
-          ) : (
-            <tbody>
-              {table
-                ?.getRowModel()
-                ?.rows?.slice(0, table.getState().pagination.pageSize)!
-                .map(row => {
-                  return (
-                    <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
-                      {row.getVisibleCells().map(cell => (
-                        <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                      ))}
-                    </tr>
-                  );
-                })}
-            </tbody>
-          )}
-        </table>
-      </div>
+      <div className='overflow-x-auto'>{content}</div>
       <TablePagination
         component={() => <TablePaginationComponent table={table} />}
         count={table.getFilteredRowModel().rows.length}
@@ -349,4 +380,4 @@ const ShapeTables = () => {
   );
 };
 
-export default ShapeTables;
+export default CategoryTables;

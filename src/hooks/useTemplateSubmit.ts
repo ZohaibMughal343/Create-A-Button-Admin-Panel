@@ -5,13 +5,15 @@ import { useForm } from 'react-hook-form';
 import { useParams, useRouter } from 'next/navigation';
 
 const useTemplateSubmit = () => {
-  const [templateImg, setTemplateImg] = useState<File | null>('');
+  const [templateImg, setTemplateImg] = useState<File | null>(null);
   const [templateJson, setTemplateJson] = useState<string>('');
   const [name, setName] = useState<string>('');
   const [error, setError] = useState<string>('');
   const [templateChildren, setTemplateChildren] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [selectedPlan, setSelectedPlan] = useState<string>('standard');
   const [tags, setTags] = useState<string[]>([]);
+
   const router = useRouter();
   // add
   const [addTemplate, { isLoading: addTemplateLoading }] = useAddTemplateMutation();
@@ -53,6 +55,7 @@ const useTemplateSubmit = () => {
         img: templateImg,
         json_file: templateJson,
         name: data?.template_name,
+        selected_plan: selectedPlan,
         tags: tags,
         category: data?.category
       };
@@ -62,6 +65,7 @@ const useTemplateSubmit = () => {
       formData.append('image', template_data.img);
       formData.append('json_file', template_data.json_file);
       formData.append('name', template_data.name);
+      formData.append('selected_plan', template_data.selected_plan);
       formData.append('tags', template_data.tags);
       formData.append('category', template_data.category);
 
@@ -94,15 +98,17 @@ const useTemplateSubmit = () => {
         img: templateImg,
         json_file: templateJson,
         name: data?.name || '',
+        selected_plan: selectedPlan,
         tags: tags,
         category: data?.category
       };
 
       const formData = new FormData();
 
-      formData.append('image', template_data.img);
+      formData.append('image', template_data.img as Blob);
       formData.append('json_file', template_data.json_file);
       formData.append('name', template_data.name);
+      formData.append('selected_plan', template_data.selected_plan);
       formData.append('tags', template_data.tags);
       formData.append('category', template_data.category);
 
@@ -146,6 +152,8 @@ const useTemplateSubmit = () => {
     isSubmitted,
     handleSubmitEditTemplate,
     editTemplateLoading,
+    selectedPlan,
+    setSelectedPlan,
     tags,
     setTags
   };

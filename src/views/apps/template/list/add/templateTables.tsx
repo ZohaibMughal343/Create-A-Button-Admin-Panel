@@ -201,6 +201,8 @@ const TemplateTables = () => {
     setTemplateImg,
     templateImg,
     isSubmitted,
+    selectedPlan,
+    setSelectedPlan,
     tags,
     setTags,
     error: validationError,
@@ -366,6 +368,19 @@ const TemplateTables = () => {
 
                   <TemplateJsonFile isSubmitted={isSubmitted} setJson={setTemplateJson} image={templateJson} />
                   <TemplateCategoryList register={register} />
+
+                  <div className='flex flex-col justify-center gap-2 mb-4'>
+                    <Typography className='hidden sm:block'>Select Plan</Typography>
+                    <CustomTextField
+                      select
+                      value={selectedPlan}
+                      onChange={e => setSelectedPlan(e.target.value)}
+                      className='w-full'
+                    >
+                      <MenuItem value='standard'>Non Premium Plan</MenuItem>
+                      <MenuItem value='premium'>Premium Plan</MenuItem>
+                    </CustomTextField>
+                  </div>
 
                   <TemplateTags register={register} tags={tags} setTags={setTags} error={validationError} />
 

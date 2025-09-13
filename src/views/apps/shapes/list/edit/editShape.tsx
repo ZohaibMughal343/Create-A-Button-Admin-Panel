@@ -1,13 +1,14 @@
 'use client';
 import React from 'react';
 import useShapeSubmit from '@/hooks/useShapeSubmit';
-import EditorShapeUpload from '../globalImgUpload';
+import ShapeCategoryList from '../../shapeCatagoryList';
+import EditorShapeUpload from '../../globalImgUpload';
 import { useGetShapeQuery } from '@/redux-store/services/shape';
 import CustomTextField from '@/@core/components/mui/TextField';
 import ErrorMsg from '@/components/common/error-msg';
 import { Button } from '@mui/material';
 import Loader from '@/components/Loader';
-import ShapeTags from '../shapeTags';
+import ShapeTags from '../../shapeTags';
 
 const EditShape = ({ id }: { id: string }) => {
   const { data: shapeData, isError, isLoading } = useGetShapeQuery(id);
@@ -60,6 +61,8 @@ const EditShape = ({ id }: { id: string }) => {
             />
             <ErrorMsg msg={(errors?.shape_name?.message as string) || ''} />
           </div>
+
+          <ShapeCategoryList register={register} default_value={shapeData?.shapeCategoryId} />
 
           <ShapeTags
             register={register}

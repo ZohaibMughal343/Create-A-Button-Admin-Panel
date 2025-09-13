@@ -78,6 +78,11 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
             <MenuItem href={`/${locale}/dashboard/template/template-category`}>Template Category</MenuItem>
           </SubMenu>
 
+          <SubMenu label='Shapes' icon={<i className='tabler-sort-descending-shapes' />}>
+            <MenuItem href={`/${locale}/dashboard/shape/shape-list`}>Shape List</MenuItem>
+            <MenuItem href={`/${locale}/dashboard/shape/shape-category`}>Shape Category</MenuItem>
+          </SubMenu>
+
           <MenuItem href={`/${locale}/dashboard/orders`} icon={<i className='tabler-clipboard-data' />}>
             Orders
           </MenuItem>
@@ -88,10 +93,6 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
 
           <MenuItem href={`/${locale}/dashboard/fonts`} icon={<i className='tabler-text-size' />}>
             Fonts
-          </MenuItem>
-
-          <MenuItem href={`/${locale}/dashboard/shapes`} icon={<i className='tabler-sort-descending-shapes' />}>
-            Shapes
           </MenuItem>
 
           {/* <MenuItem href={`/${locale}/dashboard/account-settings`} icon={<i className='tabler-user-circle' />}>
