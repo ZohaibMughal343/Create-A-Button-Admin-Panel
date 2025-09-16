@@ -53,7 +53,7 @@ export const productService = createApi({
       query({ id, formData }) {
         return {
           url: `/products/edit-product/${id}`,
-          method: 'PATCH',
+          method: 'PUT',
           body: formData
         };
       },
