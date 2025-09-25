@@ -18,12 +18,12 @@ export const orderService = createApi({
   endpoints: builder => ({
     // Get weekly sales report
     getSalesReportWeekly: builder.query<ISalesReport, void>({
-      query: () => `/order/count-weekly-sale`,
+      query: () => `/orders/count-weekly-sale`,
       keepUnusedDataFor: 600
     }),
     // Get monthly sales report
     getSalesReportMonthly: builder.query<ISalesReport, void>({
-      query: () => `/order/count-monthly-sale`,
+      query: () => `/orders/count-monthly-sale`,
       keepUnusedDataFor: 600
     }),
     // Get recent orders
@@ -34,30 +34,30 @@ export const orderService = createApi({
     }),
     // Get weekly order details
     getWeeklyOrderCount: builder.query<IOrdersReport, void>({
-      query: () => `/order/count-weekly-order`,
+      query: () => `/orders/count-weekly-order`,
       keepUnusedDataFor: 600
     }),
     // Get monthly order details
     getMonthlyOrderCount: builder.query<IOrdersReport, void>({
-      query: () => `/order/count-monthly-order`,
+      query: () => `/orders/count-monthly-order`,
       keepUnusedDataFor: 600
     }),
     // Get All orders
     getAllOrders: builder.query<IGetAllOrdersRes, void>({
-      query: () => `/order/orders`,
+      query: () => `/orders/orders`,
       providesTags: ['AllOrder'],
       keepUnusedDataFor: 600
     }),
     // Get single order
     getSingleOrder: builder.query<Order, string>({
-      query: id => `/order/${id}`,
+      query: id => `/orders/${id}`,
       providesTags: ['getOrder'],
       keepUnusedDataFor: 600
     }),
     // Update orders status
     updateStatus: builder.mutation<IUpdateStatusOrderRes, { id: string; status: { status: string } }>({
       query: ({ id, status }) => ({
-        url: `/order/update-status/${id}`,
+        url: `/orders/update-status/${id}`,
         method: 'PUT',
         body: status
       }),

@@ -11,14 +11,14 @@ export const imageService = createApi({
   endpoints: builder => ({
     // Get all images
     getAllImages: builder.query<ImageResponse, void>({
-      query: () => `/imagegallary/all-images`,
+      query: () => `/images/all-images`,
       providesTags: ['AllImage'],
       keepUnusedDataFor: 600
     }),
     // Add image
     addImage: builder.mutation<IAddImageResponse, FormData>({
       query: formData => ({
-        url: `/imagegallary/upload-gallary-image`,
+        url: `/images/upload-gallary-image`,
         method: 'POST',
         body: formData
       }),
@@ -27,7 +27,7 @@ export const imageService = createApi({
     // Delete image
     deleteImage: builder.mutation<IImageDeleteRes, string>({
       query: id => ({
-        url: `/imagegallary/delete-image/${id}`,
+        url: `/images/delete-image/${id}`,
         method: 'DELETE'
       }),
       invalidatesTags: ['AllImage', 'getImage']
@@ -35,7 +35,7 @@ export const imageService = createApi({
     // Edit image
     editImage: builder.mutation<IAddImageResponse, { id: string; formData: FormData }>({
       query: ({ id, formData }) => ({
-        url: `/imagegallary/update-image/${id}`,
+        url: `/images/update-image/${id}`,
         method: 'PUT',
         body: formData
       }),
@@ -43,7 +43,7 @@ export const imageService = createApi({
     }),
     // Get single image
     getImage: builder.query<ImageRes, string>({
-      query: id => `/imagegallary/get/${id}`,
+      query: id => `/images/get/${id}`,
       providesTags: ['getImage']
     })
   })

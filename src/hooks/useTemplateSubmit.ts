@@ -56,6 +56,7 @@ const useTemplateSubmit = () => {
         json_file: templateJson,
         name: data?.template_name,
         selected_plan: selectedPlan,
+        template_price: data?.template_price,
         tags: tags,
         category: data?.category
       };
@@ -66,6 +67,7 @@ const useTemplateSubmit = () => {
       formData.append('json_file', template_data.json_file);
       formData.append('name', template_data.name);
       formData.append('selected_plan', template_data.selected_plan);
+      formData.append('template_price', template_data.template_price);
       formData.append('tags', template_data.tags);
       formData.append('category', template_data.category);
 
@@ -99,6 +101,7 @@ const useTemplateSubmit = () => {
         json_file: templateJson,
         name: data?.name || '',
         selected_plan: selectedPlan,
+        template_price: data?.template_price,
         tags: tags,
         category: data?.category
       };
@@ -109,6 +112,7 @@ const useTemplateSubmit = () => {
       formData.append('json_file', template_data.json_file);
       formData.append('name', template_data.name);
       formData.append('selected_plan', template_data.selected_plan);
+      formData.append('template_price', template_data.template_price);
       formData.append('tags', template_data.tags);
       formData.append('category', template_data.category);
 

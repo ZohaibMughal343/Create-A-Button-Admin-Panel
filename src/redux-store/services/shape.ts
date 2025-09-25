@@ -11,14 +11,14 @@ export const shapeService = createApi({
   endpoints: builder => ({
     // Get all shapes
     getAllShapes: builder.query<ShapeResponse, void>({
-      query: () => `/shape/all-shapes`,
+      query: () => `/shapes/all-shapes`,
       providesTags: ['AllShape'],
       keepUnusedDataFor: 600
     }),
     // Add shape
     addShape: builder.mutation<IAddShapeResponse, FormData>({
       query: data => ({
-        url: `/shape/upload-shape`,
+        url: `/shapes/upload-shape`,
         method: 'POST',
         body: data
       }),
@@ -27,7 +27,7 @@ export const shapeService = createApi({
     // Delete shape
     deleteShape: builder.mutation<IShapeDeleteRes, string>({
       query: id => ({
-        url: `/shape/delete-shape/${id}`,
+        url: `/shapes/delete-shape/${id}`,
         method: 'DELETE'
       }),
       invalidatesTags: ['AllShape', 'getShape']
@@ -35,7 +35,7 @@ export const shapeService = createApi({
     // Edit shape
     editShape: builder.mutation<IAddShapeResponse, { id: string; formData: FormData }>({
       query: ({ id, formData }) => ({
-        url: `/shape/update-shape/${id}`,
+        url: `/shapes/update-shape/${id}`,
         method: 'PUT',
         body: formData
       }),
@@ -43,7 +43,7 @@ export const shapeService = createApi({
     }),
     // Get single shape
     getShape: builder.query<ShapeRes, string>({
-      query: id => `/shape/single-shape/${id}`,
+      query: id => `/shapes/single-shape/${id}`,
       providesTags: ['getShape']
     })
   })

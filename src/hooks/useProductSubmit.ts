@@ -14,8 +14,9 @@ type IBCType = {
 const useProductSubmit = () => {
   const [img, setImg] = useState<File | null>(null);
   const [relatedImages, setRelatedImages] = useState<string[]>([]);
-  const [backType, setbackType] = useState<{ name: string; price: number; image: string }[]>([]);
+  const [backType, setbackType] = useState<{ name: string; price: number }[]>([]);
   const [sizes, setSizes] = useState<{ name: string; price: number; productSize: string }[]>([]);
+  const [canvasShape, setCanvasShape] = useState<'circule' | 'rectangle' | 'triangle' | null>(null);
   const [brand, setBrand] = useState<IBCType>({ name: '', id: '' });
   const [category, setCategory] = useState<IBCType>({ name: '', id: '' });
   // const [parent, setParent] = useState<string>('');
@@ -44,8 +45,6 @@ const useProductSubmit = () => {
   } = useForm();
   // resetForm
 
-  console.log(category);
-
   // handle submit product
   const handleSubmitProduct = async (data: any) => {
     const formData = new FormData();
@@ -66,6 +65,7 @@ const useProductSubmit = () => {
       description: data.description,
       // brand: brand,
       category: category,
+      canvas_shape: canvasShape,
       unit: data.unit,
       quantity: Number(data.quantity),
       // colors: colors,
@@ -88,8 +88,15 @@ const useProductSubmit = () => {
     formData.append('backType', JSON.stringify(productData.backType));
     formData.append('description', productData.description);
     formData.append('category', JSON.stringify(productData.category));
+    formData.append('canvas_shape', productData.canvas_shape);
     formData.append('unit', productData.unit);
-    // formData.append('sizes', JSON.stringify(productData.sizes));
+
+    productData.sizes.forEach((item, index) => {
+      formData.append(`sizes[${index}][name]`, `${item.name}`);
+      formData.append(`sizes[${index}][price]`, `${item.price}`);
+      formData.append(`sizes[${index}][productSize]`, `${item.name}`);
+    });
+
     if (productData.tags) {
       formData.append('tags', JSON.stringify(productData.tags));
     }
@@ -126,6 +133,7 @@ const useProductSubmit = () => {
   };
   // handle edit product
   const handleEditProduct = async (data: any, id: string) => {
+    console.log(data);
     const formData = new FormData();
 
     // product data
@@ -144,6 +152,7 @@ const useProductSubmit = () => {
       description: data.description,
       // brand: brand,
       category: category,
+      canvas_shape: canvasShape,
       unit: data.unit,
       quantity: Number(data.quantity),
       // colors: colors,
@@ -166,8 +175,15 @@ const useProductSubmit = () => {
     formData.append('backType', JSON.stringify(productData.backType));
     formData.append('description', productData.description);
     formData.append('category', JSON.stringify(productData.category));
+    formData.append('canvas_shape', productData.canvas_shape);
     formData.append('unit', productData.unit);
-    // formData.append('sizes', JSON.stringify(productData.sizes));
+
+    productData.sizes.forEach((item, index) => {
+      formData.append(`sizes[${index}][name]`, `${item.name}`);
+      formData.append(`sizes[${index}][price]`, `${item.price}`);
+      formData.append(`sizes[${index}][productSize]`, `${item.name}`);
+    });
+
     if (productData.tags) {
       formData.append('tags', JSON.stringify(productData.tags));
     }
@@ -220,6 +236,8 @@ const useProductSubmit = () => {
     setSizes,
     setRelatedImages,
     setbackType,
+    setCanvasShape,
+    canvasShape,
     tags,
     isSubmitted,
     backType,

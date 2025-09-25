@@ -5,7 +5,7 @@ import React, { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 
 // MUI Imports
-import { Button, Grid, Card, CardContent, Typography, Divider, Box, Paper } from '@mui/material';
+import { Button, Grid, Card, CardContent, Typography, Divider, Box, Paper, Select, MenuItem } from '@mui/material';
 // import { Category, Image, Info, LocalOffer } from '@mui/icons-material'
 
 // Component Imports
@@ -17,12 +17,31 @@ import ProductImgUpload from '@/views/apps/products/productImgUpload';
 // Hook
 import useProductSubmit from '@/hooks/useProductSubmit';
 import { useGetProductQuery } from '@/redux-store/services/product';
+import BackType from '../backType';
+import Loader from '@/components/Loader';
 
 const EditProductForm = ({ id }: { id: string }) => {
   const { data: productData, isError, isLoading } = useGetProductQuery(id);
 
-  const { handleSubmit, handleEditProduct, register, errors, setCategory, setImg, img, isSubmitted, reset, setValue } =
-    useProductSubmit();
+  const {
+    handleSubmit,
+    handleEditProduct,
+    editProductLoading,
+    register,
+    errors,
+    setCategory,
+    setbackType,
+    backType,
+    setSizes,
+    setCanvasShape,
+    canvasShape,
+    sizes,
+    setImg,
+    img,
+    isSubmitted,
+    reset,
+    setValue
+  } = useProductSubmit();
 
   const { lang: locale } = useParams();
   const router = useRouter();
@@ -32,6 +51,13 @@ const EditProductForm = ({ id }: { id: string }) => {
       // @ts-ignore
       setValue(key, productData[key]);
     });
+  }, [productData]);
+
+  useEffect(() => {
+    if (productData?.canvas_shape) {
+      setCanvasShape(productData?.canvas_shape);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productData]);
 
   return (
@@ -82,6 +108,23 @@ const EditProductForm = ({ id }: { id: string }) => {
                 defaultValue={productData?.quantity}
               />
               <ErrorMsg msg={errors?.quantity?.message as string} />
+
+              <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
+                <Typography variant='subtitle1'>Product Sizes</Typography>
+              </Box>
+
+              <BackType backType={sizes} setbackType={setSizes} default_value={productData?.sizes} />
+              <ErrorMsg msg={errors?.sizes?.message as string} />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent>
+              <Box display='flex' alignItems='center' gap={1}>
+                <Typography variant='subtitle1'>Back Type Entries</Typography>
+              </Box>
+
+              <BackType backType={backType} setbackType={setbackType} default_value={productData?.backType} />
             </CardContent>
           </Card>
         </Grid>
@@ -159,6 +202,29 @@ const EditProductForm = ({ id }: { id: string }) => {
               </Box>
             </CardContent>
           </Card>
+
+          <Card>
+            <CardContent>
+              <Box display='flex' alignItems='center' gap={1} mb={2}>
+                {/* <LocalOffer color='primary' /> */}
+                <Typography variant='subtitle1'>Canvas Shape</Typography>
+              </Box>
+              <Box mt={3}>
+                <CustomTextField
+                  select
+                  value={canvasShape}
+                  onChange={e => setCanvasShape(e.target.value as 'circule' | 'rectangle' | 'triangle')}
+                  fullWidth
+                >
+                  <MenuItem value={'circule'}>Circule</MenuItem>
+                  <MenuItem value={'rectangle'}>Rectangle</MenuItem>
+                  <MenuItem value={'triangle'}>Triangle</MenuItem>
+                </CustomTextField>
+
+                <ErrorMsg msg={errors?.canvas_shape?.message as string} />
+              </Box>
+            </CardContent>
+          </Card>
         </Grid>
       </Grid>
 
@@ -188,8 +254,8 @@ const EditProductForm = ({ id }: { id: string }) => {
         >
           Discard
         </Button>
-        <Button type='submit' variant='contained' color='primary'>
-          Edit Published Product
+        <Button type='submit' variant='contained' color='primary' className='w-80'>
+          <Loader loading={editProductLoading}>Edit Published Product</Loader>
         </Button>
       </Paper>
     </form>

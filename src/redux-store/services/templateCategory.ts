@@ -17,7 +17,7 @@ export const templateCategoryService = createApi({
   endpoints: builder => ({
     // Get all template categories
     getAllTemplateCategories: builder.query<CategoryResponse, void>({
-      query: () => `/template-categories/`,
+      query: () => `/template-categories`,
       providesTags: ['AllTemplateCategory'],
       keepUnusedDataFor: 600
     }),
@@ -27,7 +27,7 @@ export const templateCategoryService = createApi({
         console.log(data);
 
         return {
-          url: `/template-categories/`,
+          url: `/template-categories`,
           method: 'POST',
           body: data
         };

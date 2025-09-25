@@ -5,7 +5,7 @@ import React from 'react';
 import { useParams, useRouter } from 'next/navigation';
 
 // MUI Imports
-import { Button, Grid, Card, CardContent, Typography, Divider, Box, Paper } from '@mui/material';
+import { Button, Grid, Card, CardContent, Typography, Divider, Box, Paper, Select, MenuItem } from '@mui/material';
 // import { Category, Image, Info, LocalOffer } from '@mui/icons-material'
 
 // Component Imports
@@ -16,16 +16,24 @@ import ProductImgUpload from '@/views/apps/products/productImgUpload';
 
 // Hook
 import useProductSubmit from '@/hooks/useProductSubmit';
+import BackType from '../backType';
+import Loader from '@/components/Loader';
+import OptionMenu from '@/@core/components/option-menu';
 
 const AddProductForm = () => {
   const {
     handleSubmit,
     handleSubmitProduct,
+    addProductLoading,
     register,
     errors,
     setCategory,
-    setParent,
-    setChildren,
+    setbackType,
+    backType,
+    setSizes,
+    setCanvasShape,
+    canvasShape,
+    sizes,
     setImg,
     img,
     isSubmitted,
@@ -34,6 +42,8 @@ const AddProductForm = () => {
 
   const { lang: locale } = useParams();
   const router = useRouter();
+
+  console.log(backType);
 
   return (
     <form onSubmit={handleSubmit(handleSubmitProduct)} className='space-y-8'>
@@ -66,7 +76,7 @@ const AddProductForm = () => {
                 {/* <Category color='primary' /> */}
                 <Typography variant='subtitle1'>Product Category</Typography>
               </Box>
-              <ProductCategory setCategory={setCategory} setParent={setParent} setChildren={setChildren} />
+              <ProductCategory setCategory={setCategory} />
               <ErrorMsg msg={errors?.category?.message as string} />
               <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
                 <Typography variant='subtitle1'>Product Quantity</Typography>
@@ -77,6 +87,22 @@ const AddProductForm = () => {
                 placeholder='e.g. 100'
               />
               <ErrorMsg msg={errors?.quantity?.message as string} />
+              <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
+                <Typography variant='subtitle1'>Product Sizes</Typography>
+              </Box>
+
+              <BackType backType={sizes} setbackType={setSizes} />
+              <ErrorMsg msg={errors?.sizes?.message as string} />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent>
+              <Box display='flex' alignItems='center' gap={1}>
+                <Typography variant='subtitle1'>Back Type Entries</Typography>
+              </Box>
+
+              <BackType backType={backType} setbackType={setbackType} />
             </CardContent>
           </Card>
         </Grid>
@@ -149,6 +175,28 @@ const AddProductForm = () => {
               </Box>
             </CardContent>
           </Card>
+
+          <Card>
+            <CardContent>
+              <Box display='flex' alignItems='center' gap={1} mb={2}>
+                {/* <LocalOffer color='primary' /> */}
+                <Typography variant='subtitle1'>Canvas Shape</Typography>
+              </Box>
+              <Box mt={3}>
+                <CustomTextField
+                  select
+                  value={canvasShape}
+                  onChange={e => setCanvasShape(e.target.value as 'circule' | 'rectangle' | 'triangle')}
+                  fullWidth
+                >
+                  <MenuItem value={'circule'}>Circule</MenuItem>
+                  <MenuItem value={'rectangle'}>Rectangle</MenuItem>
+                  <MenuItem value={'triangle'}>Triangle</MenuItem>
+                </CustomTextField>
+                <ErrorMsg msg={errors?.canvas_shape?.message as string} />
+              </Box>
+            </CardContent>
+          </Card>
         </Grid>
       </Grid>
 
@@ -178,8 +226,8 @@ const AddProductForm = () => {
         >
           Discard
         </Button>
-        <Button type='submit' variant='contained' color='primary'>
-          Publish Product
+        <Button type='submit' variant='contained' color='primary' className='w-80'>
+          <Loader loading={addProductLoading}>Publish Product</Loader>
         </Button>
       </Paper>
     </form>
