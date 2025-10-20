@@ -25,6 +25,8 @@ const EditTemplate = ({ id }: { id: string }) => {
     editTemplateLoading,
     selectedPlan,
     setSelectedPlan,
+    templateType,
+    setTemplateType,
     tags,
     setTags,
     error,
@@ -36,8 +38,14 @@ const EditTemplate = ({ id }: { id: string }) => {
     if (templateData?.data?.selectedPlan) {
       setSelectedPlan(templateData?.data?.selectedPlan);
     }
+    if (templateData?.data?.templateType) {
+      setTemplateType(templateData?.data?.templateType);
+    }
+    if (templateData?.data?.templateTags) {
+      setTags(templateData?.data?.templateTags);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [templateData?.data?.selectedPlan]);
+  }, [templateData]);
 
   if (isLoading) {
     return (
@@ -119,6 +127,35 @@ const EditTemplate = ({ id }: { id: string }) => {
                 <MenuItem value='standard'>Non Premium Plan</MenuItem>
                 <MenuItem value='premium'>Premium Plan</MenuItem>
               </CustomTextField>
+            </div>
+
+            <div className='flex flex-col justify-center gap-2 mb-4'>
+              <Typography className='hidden sm:block'>Template Type</Typography>
+              <CustomTextField
+                select
+                value={templateType}
+                onChange={e => setTemplateType(e.target.value)}
+                className='w-full'
+              >
+                <MenuItem value='circle'>Circle</MenuItem>
+                <MenuItem value='rect'>Rectangle</MenuItem>
+                <MenuItem value='triangle'>Triangle</MenuItem>
+              </CustomTextField>
+            </div>
+
+            <div className='mb-6'>
+              <p className='mb-0 text-base'>Price</p>
+              <CustomTextField
+                {...register('template_price', {
+                  required: `Price is required!`
+                })}
+                className='input w-full h-[44px] rounded-md border border-gray6 text-base mt-3'
+                type='text'
+                name='template_price'
+                placeholder='Enter Price Here'
+                defaultValue={templateData?.data?.templatePrice}
+              />
+              <ErrorMsg msg={(errors?.template_price?.message as string) || ''} />
             </div>
 
             <TemplateTags

@@ -203,6 +203,8 @@ const TemplateTables = () => {
     isSubmitted,
     selectedPlan,
     setSelectedPlan,
+    templateType,
+    setTemplateType,
     tags,
     setTags,
     error: validationError,
@@ -379,6 +381,20 @@ const TemplateTables = () => {
                     >
                       <MenuItem value='standard'>Non Premium Plan</MenuItem>
                       <MenuItem value='premium'>Premium Plan</MenuItem>
+                    </CustomTextField>
+                  </div>
+
+                  <div className='flex flex-col justify-center gap-2 mb-4'>
+                    <Typography className='hidden sm:block'>Template Type</Typography>
+                    <CustomTextField
+                      select
+                      value={templateType}
+                      onChange={e => setTemplateType(e.target.value)}
+                      className='w-full'
+                    >
+                      <MenuItem value='circle'>Circle</MenuItem>
+                      <MenuItem value='rect'>Rectangle</MenuItem>
+                      <MenuItem value='triangle'>Triangle</MenuItem>
                     </CustomTextField>
                   </div>
 

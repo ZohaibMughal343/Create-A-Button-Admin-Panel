@@ -19,6 +19,7 @@ import useProductSubmit from '@/hooks/useProductSubmit';
 import { useGetProductQuery } from '@/redux-store/services/product';
 import BackType from '../backType';
 import Loader from '@/components/Loader';
+import SizeType from '../sizeType';
 
 const EditProductForm = ({ id }: { id: string }) => {
   const { data: productData, isError, isLoading } = useGetProductQuery(id);
@@ -113,7 +114,7 @@ const EditProductForm = ({ id }: { id: string }) => {
                 <Typography variant='subtitle1'>Product Sizes</Typography>
               </Box>
 
-              <BackType backType={sizes} setbackType={setSizes} default_value={productData?.sizes} />
+              <SizeType sizeType={sizes} setSizeType={setSizes} default_value={productData?.sizes} />
               <ErrorMsg msg={errors?.sizes?.message as string} />
             </CardContent>
           </Card>
@@ -213,11 +214,11 @@ const EditProductForm = ({ id }: { id: string }) => {
                 <CustomTextField
                   select
                   value={canvasShape}
-                  onChange={e => setCanvasShape(e.target.value as 'circule' | 'rectangle' | 'triangle')}
+                  onChange={e => setCanvasShape(e.target.value as 'circle' | 'rect' | 'triangle')}
                   fullWidth
                 >
-                  <MenuItem value={'circule'}>Circule</MenuItem>
-                  <MenuItem value={'rectangle'}>Rectangle</MenuItem>
+                  <MenuItem value={'circle'}>Circule</MenuItem>
+                  <MenuItem value={'rect'}>Rectangle</MenuItem>
                   <MenuItem value={'triangle'}>Triangle</MenuItem>
                 </CustomTextField>
 

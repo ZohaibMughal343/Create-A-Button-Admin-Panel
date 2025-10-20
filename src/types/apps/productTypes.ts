@@ -10,7 +10,11 @@ export interface IProduct {
   price: number;
   discount?: number;
   // relatedImages: string[];
-  backType: { name: string; price: number }[];
+  backType: {
+    _id?: string;
+    name: string;
+    price: number;
+  }[];
   description: string;
   // brand: {
   //   name:string;
@@ -23,7 +27,12 @@ export interface IProduct {
   unit: string;
   quantity: number;
   // colors: string[];
-  sizes: { name: string; price: number; productSize: string }[];
+  sizes: {
+    _id?: string;
+    name: string;
+    price: number;
+    productSize: number;
+  }[];
   type?: string;
   itemInfo?: string;
   status?: string;
@@ -35,7 +44,7 @@ export interface ProductResponse {
 }
 
 // IAddProduct
-export interface IAddProduct {
+export interface IAddProduct extends IProduct {
   tags: string[] | undefined;
   sku: string;
   title: string;
@@ -47,7 +56,10 @@ export interface IAddProduct {
   price: number;
   discount?: number;
   // relatedImages: string[];
-  backType: { name: string; price: number }[];
+  backType: {
+    name: string;
+    price: number;
+  }[];
   description: string;
   // brand: {
   //   name:string;
@@ -57,11 +69,15 @@ export interface IAddProduct {
     name: string;
     id: string;
   };
-  canvas_shape: 'circule' | 'rectangle' | 'triangle';
+  canvas_shape: 'circle' | 'rect' | 'triangle';
   unit: string;
   quantity: number;
   // colors: string[];
-  sizes: { name: string; price: number; productSize: string }[];
+  sizes: {
+    name: string;
+    price: number;
+    productSize: number;
+  }[];
   type?: string;
   itemInfo?: string;
   status?: string;

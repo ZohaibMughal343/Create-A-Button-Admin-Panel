@@ -12,6 +12,7 @@ const useTemplateSubmit = () => {
   const [templateChildren, setTemplateChildren] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [selectedPlan, setSelectedPlan] = useState<string>('standard');
+  const [templateType, setTemplateType] = useState<string>('rect');
   const [tags, setTags] = useState<string[]>([]);
 
   const router = useRouter();
@@ -56,6 +57,7 @@ const useTemplateSubmit = () => {
         json_file: templateJson,
         name: data?.template_name,
         selected_plan: selectedPlan,
+        template_type: templateType,
         template_price: data?.template_price,
         tags: tags,
         category: data?.category
@@ -67,8 +69,11 @@ const useTemplateSubmit = () => {
       formData.append('json_file', template_data.json_file);
       formData.append('name', template_data.name);
       formData.append('selected_plan', template_data.selected_plan);
+      formData.append('template_type', template_data.template_type);
       formData.append('template_price', template_data.template_price);
-      formData.append('tags', template_data.tags);
+      template_data.tags.forEach(tag => {
+        formData.append('tags[]', tag); // Use 'tags[]' to indicate array (common convention)
+      });
       formData.append('category', template_data.category);
 
       const res = await addTemplate(formData);
@@ -101,6 +106,7 @@ const useTemplateSubmit = () => {
         json_file: templateJson,
         name: data?.name || '',
         selected_plan: selectedPlan,
+        template_type: templateType,
         template_price: data?.template_price,
         tags: tags,
         category: data?.category
@@ -112,8 +118,11 @@ const useTemplateSubmit = () => {
       formData.append('json_file', template_data.json_file);
       formData.append('name', template_data.name);
       formData.append('selected_plan', template_data.selected_plan);
+      formData.append('template_type', template_data.template_type);
       formData.append('template_price', template_data.template_price);
-      formData.append('tags', template_data.tags);
+      template_data.tags.forEach(tag => {
+        formData.append('tags[]', tag); // Use 'tags[]' to indicate array (common convention)
+      });
       formData.append('category', template_data.category);
 
       const res = await editTemplate({ id, formData });
@@ -158,6 +167,8 @@ const useTemplateSubmit = () => {
     editTemplateLoading,
     selectedPlan,
     setSelectedPlan,
+    templateType,
+    setTemplateType,
     tags,
     setTags
   };

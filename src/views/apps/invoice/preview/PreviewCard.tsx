@@ -1,21 +1,21 @@
 // MUI Imports
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Typography from '@mui/material/Typography'
-import Grid from '@mui/material/Grid'
-import Divider from '@mui/material/Divider'
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
+import Divider from '@mui/material/Divider';
 
 // Type Imports
-import type { InvoiceType } from '@/types/apps/invoiceTypes'
+import type { InvoiceType } from '@/types/apps/invoiceTypes';
 
 // Component Imports
-import Logo from '@components/layout/shared/Logo'
+import Logo from '@components/layout/shared/Logo';
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
-import './print.css'
-import Image from 'next/image'
-import { Order } from '@/types/apps/orderTypes'
+import tableStyles from '@core/styles/table.module.css';
+import './print.css';
+import Image from 'next/image';
+import { Order } from '@/types/apps/orderTypes';
 
 const PreviewCard = ({ invoiceData }: { invoiceData: Order | undefined }) => {
   return (
@@ -34,7 +34,7 @@ const PreviewCard = ({ invoiceData }: { invoiceData: Order | undefined }) => {
                   </div>
                 </div>
                 <div className='flex flex-col items-start sm:items-end gap-4'>
-                  <Typography variant='h5'>{`Invoice #${invoiceData?.invoice}`}</Typography>
+                  <Typography variant='h5'>{`Invoice #${invoiceData?.orderId}`}</Typography>
                   <Typography>{`Order ID: ${invoiceData?._id}`}</Typography>
                   <Typography>{`Payment: ${invoiceData?.paymentMethod} (${invoiceData?.paymentStatus})`}</Typography>
                   <Typography>{`Status: ${invoiceData?.status}`}</Typography>
@@ -94,11 +94,11 @@ const PreviewCard = ({ invoiceData }: { invoiceData: Order | undefined }) => {
                   {invoiceData?.cart.map((item, index) => (
                     <tr key={index} className='border-t'>
                       <td className='p-3'>{item.title}</td>
-                      <td className='p-3'>{item.size}</td>
+                      {/* <td className='p-3'>{item.size}</td> */}
                       <td className='p-3'>{item.backType}</td>
-                      <td className='p-3'>{item.orderQuantity}</td>
-                      <td className='p-3'>${item.price.toFixed(2)}</td>
-                      <td className='p-3'>${(item.price * item.orderQuantity).toFixed(2)}</td>
+                      <td className='p-3'>{item.quantity}</td>
+                      <td className='p-3'>${(+item.price).toFixed(2)}</td>
+                      <td className='p-3'>${(item.price * item.quantity).toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -151,7 +151,7 @@ const PreviewCard = ({ invoiceData }: { invoiceData: Order | undefined }) => {
         </Grid>
       </CardContent>
     </Card>
-  )
-}
+  );
+};
 
-export default PreviewCard
+export default PreviewCard;

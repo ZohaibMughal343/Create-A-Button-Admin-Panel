@@ -19,6 +19,7 @@ import useProductSubmit from '@/hooks/useProductSubmit';
 import BackType from '../backType';
 import Loader from '@/components/Loader';
 import OptionMenu from '@/@core/components/option-menu';
+import SizeType from '../sizeType';
 
 const AddProductForm = () => {
   const {
@@ -91,7 +92,7 @@ const AddProductForm = () => {
                 <Typography variant='subtitle1'>Product Sizes</Typography>
               </Box>
 
-              <BackType backType={sizes} setbackType={setSizes} />
+              <SizeType sizeType={sizes} setSizeType={setSizes} />
               <ErrorMsg msg={errors?.sizes?.message as string} />
             </CardContent>
           </Card>
@@ -186,11 +187,11 @@ const AddProductForm = () => {
                 <CustomTextField
                   select
                   value={canvasShape}
-                  onChange={e => setCanvasShape(e.target.value as 'circule' | 'rectangle' | 'triangle')}
+                  onChange={e => setCanvasShape(e.target.value as 'circule' | 'rect' | 'triangle')}
                   fullWidth
                 >
                   <MenuItem value={'circule'}>Circule</MenuItem>
-                  <MenuItem value={'rectangle'}>Rectangle</MenuItem>
+                  <MenuItem value={'rect'}>Rectangle</MenuItem>
                   <MenuItem value={'triangle'}>Triangle</MenuItem>
                 </CustomTextField>
                 <ErrorMsg msg={errors?.canvas_shape?.message as string} />

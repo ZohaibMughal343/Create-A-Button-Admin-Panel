@@ -18,7 +18,16 @@ export interface Order {
   size: string;
   _id: string;
   user: IUser;
-  cart: IProduct[];
+  cart: {
+    _id?: string;
+    title: string;
+    quantity: number;
+    price: number;
+    originalPrice: number;
+    backType: string;
+    size: string;
+    productSize: number;
+  }[];
   name: string;
   address: string;
   email: string;
