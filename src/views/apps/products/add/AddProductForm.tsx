@@ -187,10 +187,10 @@ const AddProductForm = () => {
                 <CustomTextField
                   select
                   value={canvasShape}
-                  onChange={e => setCanvasShape(e.target.value as 'circule' | 'rect' | 'triangle')}
+                  onChange={e => setCanvasShape(e.target.value as 'circle' | 'rect' | 'triangle')}
                   fullWidth
                 >
-                  <MenuItem value={'circule'}>Circule</MenuItem>
+                  <MenuItem value={'circle'}>Circule</MenuItem>
                   <MenuItem value={'rect'}>Rectangle</MenuItem>
                   <MenuItem value={'triangle'}>Triangle</MenuItem>
                 </CustomTextField>

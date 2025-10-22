@@ -31,7 +31,8 @@ export interface IProduct {
     _id?: string;
     name: string;
     price: number;
-    productSize: number;
+    productWidth: number;
+    productHeight: number;
   }[];
   type?: string;
   itemInfo?: string;
@@ -76,7 +77,8 @@ export interface IAddProduct extends IProduct {
   sizes: {
     name: string;
     price: number;
-    productSize: number;
+    productWidth: number;
+    productHeight: number;
   }[];
   type?: string;
   itemInfo?: string;

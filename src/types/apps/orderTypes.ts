@@ -17,16 +17,18 @@ interface IUser {
 export interface Order {
   size: string;
   _id: string;
+  orderId: string;
   user: IUser;
   cart: {
     _id?: string;
     title: string;
-    quantity: number;
+    orderQuantity: number;
     price: number;
     originalPrice: number;
     backType: string;
     size: string;
-    productSize: number;
+    productWidth: number;
+    productHeight: number;
   }[];
   name: string;
   address: string;

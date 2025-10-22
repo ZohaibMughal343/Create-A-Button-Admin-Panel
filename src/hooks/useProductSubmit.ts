@@ -15,7 +15,9 @@ const useProductSubmit = () => {
   const [img, setImg] = useState<File | null>(null);
   const [relatedImages, setRelatedImages] = useState<string[]>([]);
   const [backType, setbackType] = useState<{ name: string; price: number }[]>([]);
-  const [sizes, setSizes] = useState<{ name: string; price: number; productSize: number }[]>([]);
+  const [sizes, setSizes] = useState<{ name: string; price: number; productWidth: number; productHeight: number }[]>(
+    []
+  );
   const [canvasShape, setCanvasShape] = useState<'circle' | 'rect' | 'triangle'>('circle');
   const [brand, setBrand] = useState<IBCType>({ name: '', id: '' });
   const [category, setCategory] = useState<IBCType>({ name: '', id: '' });
@@ -73,6 +75,8 @@ const useProductSubmit = () => {
       sizes: sizes
     };
 
+    console.log(productData);
+
     formData.append('sku', productData.sku);
     formData.append('title', productData.title);
     // formData.append('parent', productData.parent);
@@ -94,7 +98,8 @@ const useProductSubmit = () => {
     productData.sizes.forEach((item, index) => {
       formData.append(`sizes[${index}][name]`, `${item.name}`);
       formData.append(`sizes[${index}][price]`, `${item.price}`);
-      formData.append(`sizes[${index}][productSize]`, `${item.productSize}`);
+      formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
+      formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
     });
 
     if (productData.tags) {
@@ -160,6 +165,8 @@ const useProductSubmit = () => {
       tags: undefined
     };
 
+    console.log(productData);
+
     formData.append('sku', productData.sku);
     formData.append('title', productData.title);
     // formData.append('parent', productData.parent);
@@ -181,7 +188,8 @@ const useProductSubmit = () => {
     productData.sizes.forEach((item, index) => {
       formData.append(`sizes[${index}][name]`, `${item.name}`);
       formData.append(`sizes[${index}][price]`, `${item.price}`);
-      formData.append(`sizes[${index}][productSize]`, `${item.productSize}`);
+      formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
+      formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
     });
 
     if (productData.tags) {

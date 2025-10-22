@@ -19,15 +19,24 @@ const Preview = ({ id }: { id: string }) => {
 
   // Handle Print Button Click
   const handleButtonClick = () => {
-    const downloadPdf = (imageUrl: string, numberOfDuplicates: number, imageWidthPx: number) => {
-      const margin = 0.5; // Define margin for top, bottom, left, and right
+    window.print();
+  };
+
+  const handleImageClick = () => {
+    const downloadPdf = (
+      imageUrl: string,
+      numberOfDuplicates: number,
+      imageWidthInch: number,
+      imageHeightInch: number
+    ) => {
+      const margin = 0.65; // Define margin for top, bottom, left, and right
       const customWidth = 794; // Set your custom width
       const customHeight = 1123; // Set your custom height
-      const doc = new JavascriptPDF({ orientation: 'portrait', unit: 'in', format: [8.27, 11.69] });
+      const doc = new JavascriptPDF({ orientation: 'portrait', unit: 'in', format: [8.5, 11] });
       const img = new Image();
       img.crossOrigin = 'Anonymous';
       img.onload = () => {
-        const imgHeight = (img.height * imageWidthPx) / img.width;
+        const imgHeight = (img.height * imageWidthInch) / img.width;
         const pageWidth = doc.internal.pageSize.getWidth() - 2 * margin; // Adjust for left and right margins
         const pageHeight = doc.internal.pageSize.getHeight() - 2 * margin; // Adjust for top and bottom margins
         let x = margin; // Start x position with left margin
@@ -36,7 +45,7 @@ const Preview = ({ id }: { id: string }) => {
         // Add the image dynamically based on the number of duplicates
         for (let i = 0; i < numberOfDuplicates; i++) {
           // If the current x position plus image width exceeds page width, move to the next line
-          if (x + imageWidthPx > pageWidth + margin) {
+          if (x + imageWidthInch > pageWidth + margin) {
             x = margin; // Reset x position to left margin
             y += imgHeight + gap; // Move down to the next line with gap
           }
@@ -45,8 +54,8 @@ const Preview = ({ id }: { id: string }) => {
             doc.addPage(); // Add a new page
             y = margin; // Reset y position for the new page
           }
-          doc.addImage(img, 'JPEG', x, y, imageWidthPx, imgHeight);
-          x += imageWidthPx + gap; // Move x position for the next image with gap
+          doc.addImage(img, 'JPEG', x, y, imageWidthInch, imageHeightInch);
+          x += imageWidthInch + gap; // Move x position for the next image with gap
         }
         doc.save('image.pdf');
       };
@@ -54,7 +63,7 @@ const Preview = ({ id }: { id: string }) => {
     };
 
     invoiceData?.cart.map(item => {
-      downloadPdf(invoiceData.image!.url, item.quantity, item.productSize);
+      downloadPdf(invoiceData.image!.url, item.orderQuantity, item.productWidth, item.productHeight);
     });
   };
 
@@ -67,7 +76,7 @@ const Preview = ({ id }: { id: string }) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12} md={9}>
-        <PreviewCard invoiceData={invoiceData} />
+        <PreviewCard invoiceData={invoiceData} onImageClick={handleImageClick} />
       </Grid>
       <Grid item xs={12} md={3}>
         <PreviewActions id={id} onButtonClick={handleButtonClick} />

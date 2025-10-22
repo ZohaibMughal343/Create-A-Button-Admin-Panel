@@ -45,11 +45,9 @@ const PreviewActions = ({ id, onButtonClick }: { id: string; onButtonClick: () =
             Download
           </Button>
           <div className='flex items-center gap-4'>
-            <a download={`order-image-${id}.jpg`} onClick={onButtonClick}>
-              <Button fullWidth color='secondary' variant='tonal' className='capitalize' onClick={onButtonClick}>
-                Print
-              </Button>
-            </a>
+            <Button fullWidth color='secondary' variant='tonal' className='capitalize' onClick={onButtonClick}>
+              Print
+            </Button>
             <Button
               fullWidth
               component={Link}

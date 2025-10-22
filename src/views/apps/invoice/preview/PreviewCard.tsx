@@ -17,7 +17,7 @@ import './print.css';
 import Image from 'next/image';
 import { Order } from '@/types/apps/orderTypes';
 
-const PreviewCard = ({ invoiceData }: { invoiceData: Order | undefined }) => {
+const PreviewCard = ({ invoiceData, onImageClick }: { invoiceData: Order | undefined; onImageClick: () => void }) => {
   return (
     <Card className='previewCard'>
       <CardContent className='sm:!p-12'>
@@ -34,8 +34,8 @@ const PreviewCard = ({ invoiceData }: { invoiceData: Order | undefined }) => {
                   </div>
                 </div>
                 <div className='flex flex-col items-start sm:items-end gap-4'>
-                  <Typography variant='h5'>{`Invoice #${invoiceData?.orderId}`}</Typography>
-                  <Typography>{`Order ID: ${invoiceData?._id}`}</Typography>
+                  <Typography variant='h5'>{`Invoice #${invoiceData?._id.slice(0, 8)}`}</Typography>
+                  <Typography>{`Order ID: ${invoiceData?.orderId}`}</Typography>
                   <Typography>{`Payment: ${invoiceData?.paymentMethod} (${invoiceData?.paymentStatus})`}</Typography>
                   <Typography>{`Status: ${invoiceData?.status}`}</Typography>
                 </div>
@@ -69,7 +69,9 @@ const PreviewCard = ({ invoiceData }: { invoiceData: Order | undefined }) => {
                       Product Image:
                     </Typography>
                     <div className='w-32 h-32 border rounded overflow-hidden'>
-                      <Image src={invoiceData.image.url!} alt='Product Image' width={128} height={128} />
+                      <a download={`order-image-${invoiceData._id}.jpg`} onClick={onImageClick}>
+                        <Image src={invoiceData.image.url!} alt='Product Image' width={128} height={128} />
+                      </a>
                     </div>
                   </div>
                 )}
@@ -94,11 +96,11 @@ const PreviewCard = ({ invoiceData }: { invoiceData: Order | undefined }) => {
                   {invoiceData?.cart.map((item, index) => (
                     <tr key={index} className='border-t'>
                       <td className='p-3'>{item.title}</td>
-                      {/* <td className='p-3'>{item.size}</td> */}
+                      <td className='p-3'>{item.size}</td>
                       <td className='p-3'>{item.backType}</td>
-                      <td className='p-3'>{item.quantity}</td>
+                      <td className='p-3'>{item.orderQuantity}</td>
                       <td className='p-3'>${(+item.price).toFixed(2)}</td>
-                      <td className='p-3'>${(item.price * item.quantity).toFixed(2)}</td>
+                      <td className='p-3'>${(item.price * item.orderQuantity).toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>

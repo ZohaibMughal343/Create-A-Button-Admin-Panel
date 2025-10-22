@@ -1,26 +1,26 @@
-'use client'
+'use client';
 
 // React Imports
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react';
 
 // Next Imports
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 // MUI Imports
-import Button from '@mui/material/Button'
-import Box from '@mui/material/Box'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import MenuItem from '@mui/material/MenuItem'
-import TablePagination from '@mui/material/TablePagination'
-import Typography from '@mui/material/Typography'
-import dayjs from 'dayjs'
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import MenuItem from '@mui/material/MenuItem';
+import TablePagination from '@mui/material/TablePagination';
+import Typography from '@mui/material/Typography';
+import dayjs from 'dayjs';
 
 // Third-party Imports
-import type { RankingInfo } from '@tanstack/match-sorter-utils'
-import { rankItem } from '@tanstack/match-sorter-utils'
-import type { ColumnDef, FilterFn } from '@tanstack/react-table'
+import type { RankingInfo } from '@tanstack/match-sorter-utils';
+import { rankItem } from '@tanstack/match-sorter-utils';
+import type { ColumnDef, FilterFn } from '@tanstack/react-table';
 import {
   createColumnHelper,
   flexRender,
@@ -32,59 +32,59 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable
-} from '@tanstack/react-table'
-import classnames from 'classnames'
+} from '@tanstack/react-table';
+import classnames from 'classnames';
 
 // Type Imports
-import type { InvoiceType } from '@/types/apps/invoiceTypes'
-import type { ThemeColor } from '@core/types'
-import type { Order } from '@/types/apps/orderTypes'
+import type { InvoiceType } from '@/types/apps/invoiceTypes';
+import type { ThemeColor } from '@core/types';
+import type { Order } from '@/types/apps/orderTypes';
 
 // Component Imports
-import TablePaginationComponent from '@components/TablePaginationComponent'
-import CustomTextField from '@core/components/mui/TextField'
+import TablePaginationComponent from '@components/TablePaginationComponent';
+import CustomTextField from '@core/components/mui/TextField';
 
 // Style Imports
-import { useGetAllOrdersQuery, useUpdateStatusMutation } from '@/redux-store/services/order'
+import { useGetAllOrdersQuery, useUpdateStatusMutation } from '@/redux-store/services/order';
 
-import tableStyles from '@core/styles/table.module.css'
-import DebouncedInput from '@/components/common/debounced-input'
-import { Row } from '@tanstack/react-table'
-import { Chip, Skeleton } from '@mui/material'
-import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler'
+import tableStyles from '@core/styles/table.module.css';
+import DebouncedInput from '@/components/common/debounced-input';
+import { Row } from '@tanstack/react-table';
+import { Chip, Skeleton } from '@mui/material';
+import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
 
 declare module '@tanstack/table-core' {
   interface FilterFns {
-    fuzzy: FilterFn<unknown>
+    fuzzy: FilterFn<unknown>;
   }
   interface FilterMeta {
-    itemRank: RankingInfo
+    itemRank: RankingInfo;
   }
 }
 
 type InvoiceTypeWithAction = Order & {
-  action?: string
-}
+  action?: string;
+};
 
 type InvoiceStatusObj = {
   [key: string]: {
-    icon: string
-    color: ThemeColor
-  }
-}
+    icon: string;
+    color: ThemeColor;
+  };
+};
 
 const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
   // Rank the item
-  const itemRank = rankItem(row.getValue(columnId), value)
+  const itemRank = rankItem(row.getValue(columnId), value);
 
   // Store the itemRank info
   addMeta({
     itemRank
-  })
+  });
 
   // Return if the item should be filtered in/out
-  return itemRank.passed
-}
+  return itemRank.passed;
+};
 
 // Vars
 const invoiceStatusObj: InvoiceStatusObj = {
@@ -94,36 +94,36 @@ const invoiceStatusObj: InvoiceStatusObj = {
   'Partial Payment': { color: 'warning', icon: 'tabler-chart-pie-2' },
   'Past Due': { color: 'error', icon: 'tabler-alert-circle' },
   Downloaded: { color: 'info', icon: 'tabler-arrow-down' }
-}
+};
 
 // Column Definitions
-const columnHelper = createColumnHelper<InvoiceTypeWithAction>()
+const columnHelper = createColumnHelper<InvoiceTypeWithAction>();
 
 interface IStatusType {
-  pending: string
-  delivered: string
-  processing: string
-  cancel: string
+  pending: string;
+  delivered: string;
+  processing: string;
+  cancel: string;
 }
 
 type StatusColor = {
-  text: string
-  color: ThemeColor
-}
+  text: string;
+  color: ThemeColor;
+};
 
 const statusMap: Record<keyof IStatusType, StatusColor> = {
   delivered: { text: 'Delivered', color: 'success' },
   pending: { text: 'Pending', color: 'warning' },
   processing: { text: 'Processing', color: 'default' },
   cancel: { text: 'Cancelled', color: 'error' }
-}
+};
 
 const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
-  const [updateStatus, { isLoading }] = useUpdateStatusMutation()
+  const [updateStatus, { isLoading }] = useUpdateStatusMutation();
 
   const handleStatusChange = (id: string, status: keyof IStatusType) => {
-    updateStatus({ id, status: { status } })
-  }
+    updateStatus({ id, status: { status } });
+  };
 
   return (
     <CustomTextField
@@ -142,30 +142,30 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
       <MenuItem value='pending'>{isLoading ? 'Loading...' : 'Pending'}</MenuItem>
       <MenuItem value='cancel'>{isLoading ? 'Loading...' : 'Cancelled'}</MenuItem>
     </CustomTextField>
-  )
-}
+  );
+};
 const InvoiceListTable = () => {
   // States
-  const [status, setStatus] = useState<InvoiceType['invoiceStatus']>('')
-  const [rowSelection, setRowSelection] = useState({})
-  const [globalFilter, setGlobalFilter] = useState('')
-  const [data, setData] = useState<Order[]>([])
-  const [filteredData, setFilteredData] = useState<Order[]>([])
+  const [status, setStatus] = useState<InvoiceType['invoiceStatus']>('');
+  const [rowSelection, setRowSelection] = useState({});
+  const [globalFilter, setGlobalFilter] = useState('');
+  const [data, setData] = useState<Order[]>([]);
+  const [filteredData, setFilteredData] = useState<Order[]>([]);
 
-  const { data: orders, isLoading, isError, error } = useGetAllOrdersQuery()
-  const { handleQueryError } = useQueryErrorHandler()
+  const { data: orders, isLoading, isError, error } = useGetAllOrdersQuery();
+  const { handleQueryError } = useQueryErrorHandler();
 
   // Hooks
-  const { lang: locale } = useParams()
+  const { lang: locale } = useParams();
 
-  const handlePrint = () => window.print()
+  const handlePrint = () => window.print();
 
   useEffect(() => {
     if (orders?.data) {
-      setData(orders?.data!)
-      setFilteredData(orders?.data!)
+      setData(orders?.data!);
+      setFilteredData(orders?.data!);
     }
-  }, [orders])
+  }, [orders]);
 
   const columns = useMemo<ColumnDef<InvoiceTypeWithAction, any>[]>(
     () => [
@@ -235,7 +235,7 @@ const InvoiceListTable = () => {
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, filteredData]
-  )
+  );
 
   const table = useReactTable({
     data: filteredData || [],
@@ -264,23 +264,23 @@ const InvoiceListTable = () => {
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues()
-  })
+  });
 
   useEffect(() => {
     const filteredData = data?.filter(order => {
-      if (status && order.status.toLowerCase().replace(/\s+/g, '-') !== status) return false
+      if (status && order.status.toLowerCase().replace(/\s+/g, '-') !== status) return false;
 
-      return true
-    })
+      return true;
+    });
 
-    setFilteredData(filteredData!)
-  }, [status, data, setFilteredData])
+    setFilteredData(filteredData!);
+  }, [status, data, setFilteredData]);
 
   useEffect(() => {
     if (!!error) {
-      handleQueryError(error)
+      handleQueryError(error);
     }
-  }, [error])
+  }, [error]);
 
   if (isLoading) {
     return (
@@ -292,7 +292,7 @@ const InvoiceListTable = () => {
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
       </Card>
-    )
+    );
   }
 
   if (isError) {
@@ -313,7 +313,7 @@ const InvoiceListTable = () => {
           </Box>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   return (
@@ -416,7 +416,7 @@ const InvoiceListTable = () => {
                         <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                       ))}
                     </tr>
-                  )
+                  );
                 })}
             </tbody>
           )}
@@ -428,12 +428,12 @@ const InvoiceListTable = () => {
         rowsPerPage={table.getState().pagination.pageSize}
         page={table.getState().pagination.pageIndex}
         onPageChange={(_, page) => {
-          table.setPageIndex(page)
+          table.setPageIndex(page);
         }}
         onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
       />
     </Card>
-  )
-}
+  );
+};
 
-export default InvoiceListTable
+export default InvoiceListTable;

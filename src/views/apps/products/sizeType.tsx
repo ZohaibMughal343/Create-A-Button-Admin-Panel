@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Box, Typography, Button, Grid } from '@mui/material';
 import CustomTextField from '@/@core/components/mui/TextField';
 
-type SizeItem = { name: string; price: number; productSize: number };
+type SizeItem = { name: string; price: number; productWidth: number; productHeight: number };
 
 type IPropType = {
   sizeType: SizeItem[];
@@ -27,7 +27,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
   };
 
   const addNewItem = () => {
-    setSizeType([...sizeType, { name: '', price: 0, productSize: 0 }]);
+    setSizeType([...sizeType, { name: '', price: 0, productWidth: 0, productHeight: 0 }]);
   };
 
   return (
@@ -55,13 +55,23 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
               />
             </Grid>
             <Grid item xs={12} md={6}>
-              <Typography variant='subtitle2'>Product Size</Typography>
+              <Typography variant='subtitle2'>Product Width</Typography>
               <CustomTextField
                 fullWidth
                 placeholder='e.g. 20.99'
                 type='number'
-                value={item.productSize}
-                onChange={e => handleChange(index, 'productSize', e.target.value)}
+                value={item.productWidth}
+                onChange={e => handleChange(index, 'productWidth', e.target.value)}
+              />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant='subtitle2'>Product Height</Typography>
+              <CustomTextField
+                fullWidth
+                placeholder='e.g. 20.99'
+                type='number'
+                value={item.productHeight}
+                onChange={e => handleChange(index, 'productHeight', e.target.value)}
               />
             </Grid>
           </Grid>
