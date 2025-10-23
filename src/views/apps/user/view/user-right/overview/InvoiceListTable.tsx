@@ -1,27 +1,27 @@
-'use client'
+'use client';
 
 // React Imports
-import { useState, useMemo } from 'react'
-import type { MouseEvent } from 'react'
+import { useState, useMemo } from 'react';
+import type { MouseEvent } from 'react';
 
 // Next Imports
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 // MUI Imports
-import Card from '@mui/material/Card'
-import CardHeader from '@mui/material/CardHeader'
-import Button from '@mui/material/Button'
-import Typography from '@mui/material/Typography'
-import IconButton from '@mui/material/IconButton'
-import Menu from '@mui/material/Menu'
-import MenuItem from '@mui/material/MenuItem'
-import Tooltip from '@mui/material/Tooltip'
-import TablePagination from '@mui/material/TablePagination'
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Tooltip from '@mui/material/Tooltip';
+import TablePagination from '@mui/material/TablePagination';
 
 // Third-party Imports
-import classnames from 'classnames'
-import { rankItem } from '@tanstack/match-sorter-utils'
+import classnames from 'classnames';
+import { rankItem } from '@tanstack/match-sorter-utils';
 import {
   createColumnHelper,
   flexRender,
@@ -33,59 +33,59 @@ import {
   getFacetedMinMaxValues,
   getPaginationRowModel,
   getSortedRowModel
-} from '@tanstack/react-table'
-import type { ColumnDef, FilterFn } from '@tanstack/react-table'
-import type { RankingInfo } from '@tanstack/match-sorter-utils'
+} from '@tanstack/react-table';
+import type { ColumnDef, FilterFn } from '@tanstack/react-table';
+import type { RankingInfo } from '@tanstack/match-sorter-utils';
 
 // Type Imports
-import type { ThemeColor } from '@core/types'
-import type { InvoiceType } from '@/types/apps/invoiceTypes'
-import type { Locale } from '@configs/i18n'
+import type { ThemeColor } from '@core/types';
+import type { InvoiceType } from '@/types/apps/invoiceTypes';
+import type { Locale } from '@configs/i18n';
 
 // Component Imports
-import OptionMenu from '@core/components/option-menu'
-import CustomAvatar from '@core/components/mui/Avatar'
-import CustomTextField from '@core/components/mui/TextField'
-import TablePaginationComponent from '@components/TablePaginationComponent'
+import OptionMenu from '@core/components/option-menu';
+import CustomAvatar from '@core/components/mui/Avatar';
+import CustomTextField from '@core/components/mui/TextField';
+import TablePaginationComponent from '@components/TablePaginationComponent';
 
 // Util Imports
-import { getLocalizedUrl } from '@/utils/i18n'
+import { getLocalizedUrl } from '@/utils/i18n';
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
+import tableStyles from '@core/styles/table.module.css';
 
 declare module '@tanstack/table-core' {
   interface FilterFns {
-    fuzzy: FilterFn<unknown>
+    fuzzy: FilterFn<unknown>;
   }
   interface FilterMeta {
-    itemRank: RankingInfo
+    itemRank: RankingInfo;
   }
 }
 
 type InvoiceTypeWithAction = InvoiceType & {
-  action?: string
-}
+  action?: string;
+};
 
 type InvoiceStatusObj = {
   [key: string]: {
-    icon: string
-    color: ThemeColor
-  }
-}
+    icon: string;
+    color: ThemeColor;
+  };
+};
 
 const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
   // Rank the item
-  const itemRank = rankItem(row.getValue(columnId), value)
+  const itemRank = rankItem(row.getValue(columnId), value);
 
   // Store the itemRank info
   addMeta({
     itemRank
-  })
+  });
 
   // Return if the item should be filtered in/out
-  return itemRank.passed
-}
+  return itemRank.passed;
+};
 
 // Vars
 const invoiceStatusObj: InvoiceStatusObj = {
@@ -95,23 +95,23 @@ const invoiceStatusObj: InvoiceStatusObj = {
   'Partial Payment': { color: 'warning', icon: 'tabler-chart-pie-2' },
   'Past Due': { color: 'error', icon: 'tabler-alert-circle' },
   Downloaded: { color: 'info', icon: 'tabler-arrow-down' }
-}
+};
 
 // Column Definitions
-const columnHelper = createColumnHelper<InvoiceTypeWithAction>()
+const columnHelper = createColumnHelper<InvoiceTypeWithAction>();
 
 const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
   // States
-  const [rowSelection, setRowSelection] = useState({})
-  const [data, setData] = useState(...[invoiceData])
-  const [globalFilter, setGlobalFilter] = useState('')
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+  const [rowSelection, setRowSelection] = useState({});
+  const [data, setData] = useState(...[invoiceData]);
+  const [globalFilter, setGlobalFilter] = useState('');
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   // Vars
-  const open = Boolean(anchorEl)
+  const open = Boolean(anchorEl);
 
   // Hooks
-  const { lang: locale } = useParams()
+  const { lang: locale } = useParams();
 
   const columns = useMemo<ColumnDef<InvoiceTypeWithAction, any>[]>(
     () => [
@@ -180,11 +180,11 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
               iconButtonProps={{ size: 'medium' }}
               iconClassName='text-textSecondary'
               options={[
-                {
-                  text: 'Download',
-                  icon: 'tabler-download',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                },
+                // {
+                //   text: 'Download',
+                //   icon: 'tabler-download',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // },
                 {
                   text: 'Edit',
                   icon: 'tabler-edit',
@@ -192,12 +192,12 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                   linkProps: {
                     className: classnames('flex items-center bs-[40px] plb-2 pli-4 is-full gap-2 text-textSecondary')
                   }
-                },
-                {
-                  text: 'Duplicate',
-                  icon: 'tabler-copy',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
                 }
+                // {
+                //   text: 'Duplicate',
+                //   icon: 'tabler-copy',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // }
               ]}
             />
           </div>
@@ -207,7 +207,7 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []
-  )
+  );
 
   const table = useReactTable({
     data: data as InvoiceType[],
@@ -236,15 +236,15 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues()
-  })
+  });
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(event.currentTarget)
-  }
+    setAnchorEl(event.currentTarget);
+  };
 
   const handleClose = () => {
-    setAnchorEl(null)
-  }
+    setAnchorEl(null);
+  };
 
   return (
     <Card>
@@ -334,7 +334,7 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                       </td>
                     ))}
                   </tr>
-                )
+                );
               })}
           </tbody>
         </table>
@@ -345,11 +345,11 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
         rowsPerPage={table.getState().pagination.pageSize}
         page={table.getState().pagination.pageIndex}
         onPageChange={(_, page) => {
-          table.setPageIndex(page)
+          table.setPageIndex(page);
         }}
       />
     </Card>
-  )
-}
+  );
+};
 
-export default InvoiceListTable
+export default InvoiceListTable;

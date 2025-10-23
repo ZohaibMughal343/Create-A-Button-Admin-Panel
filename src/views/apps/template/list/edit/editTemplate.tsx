@@ -138,7 +138,7 @@ const EditTemplate = ({ id }: { id: string }) => {
                 className='w-full'
               >
                 <MenuItem value='circle'>Circle</MenuItem>
-                <MenuItem value='rect'>Rectangle</MenuItem>
+                <MenuItem value='square'>Square</MenuItem>
                 <MenuItem value='triangle'>Triangle</MenuItem>
               </CustomTextField>
             </div>

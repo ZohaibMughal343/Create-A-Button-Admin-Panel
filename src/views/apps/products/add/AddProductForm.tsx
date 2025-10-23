@@ -44,8 +44,6 @@ const AddProductForm = () => {
   const { lang: locale } = useParams();
   const router = useRouter();
 
-  console.log(backType);
-
   return (
     <form onSubmit={handleSubmit(handleSubmitProduct)} className='space-y-8'>
       {/* Page Header */}
@@ -88,12 +86,6 @@ const AddProductForm = () => {
                 placeholder='e.g. 100'
               />
               <ErrorMsg msg={errors?.quantity?.message as string} />
-              <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
-                <Typography variant='subtitle1'>Product Sizes</Typography>
-              </Box>
-
-              <SizeType sizeType={sizes} setSizeType={setSizes} />
-              <ErrorMsg msg={errors?.sizes?.message as string} />
             </CardContent>
           </Card>
 
@@ -122,7 +114,8 @@ const AddProductForm = () => {
                 {...register('title', { required: 'Product name is required!' })}
                 label='Product Name'
                 fullWidth
-                placeholder='e.g. iPhone 14 Pro Max'
+                // placeholder='e.g. iPhone 14 Pro Max'
+                placeholder='e.g. button'
               />
               <ErrorMsg msg={errors?.title?.message as string} />
 
@@ -187,15 +180,25 @@ const AddProductForm = () => {
                 <CustomTextField
                   select
                   value={canvasShape}
-                  onChange={e => setCanvasShape(e.target.value as 'circle' | 'rect' | 'triangle')}
+                  onChange={e => setCanvasShape(e.target.value as 'circle' | 'square' | 'triangle')}
                   fullWidth
                 >
                   <MenuItem value={'circle'}>Circule</MenuItem>
-                  <MenuItem value={'rect'}>Rectangle</MenuItem>
+                  <MenuItem value={'square'}>Square</MenuItem>
                   <MenuItem value={'triangle'}>Triangle</MenuItem>
                 </CustomTextField>
                 <ErrorMsg msg={errors?.canvas_shape?.message as string} />
               </Box>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent>
+              <Box display='flex' alignItems='center' gap={1} mb={2}>
+                {/* <LocalOffer color='primary' /> */}
+                <Typography variant='subtitle1'>Product Sizes</Typography>
+              </Box>
+              <SizeType sizeType={sizes} setSizeType={setSizes} />
+              <ErrorMsg msg={errors?.sizes?.message as string} />
             </CardContent>
           </Card>
         </Grid>

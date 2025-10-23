@@ -144,7 +144,8 @@ const EditProductForm = ({ id }: { id: string }) => {
                 {...register('title', { required: 'Product name is required!' })}
                 label='Product Name'
                 fullWidth
-                placeholder='e.g. iPhone 14 Pro Max'
+                // placeholder='e.g. iPhone 14 Pro Max'
+                placeholder='e.g. button'
                 defaultValue={productData?.title}
               />
               <ErrorMsg msg={errors?.title?.message as string} />
@@ -214,11 +215,11 @@ const EditProductForm = ({ id }: { id: string }) => {
                 <CustomTextField
                   select
                   value={canvasShape}
-                  onChange={e => setCanvasShape(e.target.value as 'circle' | 'rect' | 'triangle')}
+                  onChange={e => setCanvasShape(e.target.value as 'circle' | 'square' | 'triangle')}
                   fullWidth
                 >
                   <MenuItem value={'circle'}>Circule</MenuItem>
-                  <MenuItem value={'rect'}>Rectangle</MenuItem>
+                  <MenuItem value={'square'}>Square</MenuItem>
                   <MenuItem value={'triangle'}>Triangle</MenuItem>
                 </CustomTextField>
 

@@ -69,11 +69,16 @@ const CategoryTables = () => {
     () => [
       columnHelper.accessor('_id', {
         header: 'ID',
-        cell: ({ row }) => (
-          <Typography className='font-medium' color='text.primary'>
-            #{row.original._id}
-          </Typography>
-        )
+        cell: ({ row }) => {
+          const pageIndex = table.getState().pagination.pageIndex;
+          const pageSize = table.getState().pagination.pageSize;
+          const rowIndex = row.index + 1 + pageIndex * pageSize;
+          return (
+            <Typography className='font-medium' color='text.primary'>
+              {/* #{row.original._id} */}#{rowIndex}
+            </Typography>
+          );
+        }
       }),
       columnHelper.accessor('name', {
         header: 'Categories',
@@ -121,12 +126,12 @@ const CategoryTables = () => {
                   linkProps: {
                     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
                   }
-                },
-                {
-                  text: 'Duplicate',
-                  icon: 'tabler-copy',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
                 }
+                // {
+                //   text: 'Duplicate',
+                //   icon: 'tabler-copy',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // }
               ]}
             />
           </div>

@@ -1,6 +1,6 @@
-'use client'
+'use client';
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react';
 
 import {
   Box,
@@ -14,14 +14,14 @@ import {
   TablePagination,
   TextFieldProps,
   Typography
-} from '@mui/material'
+} from '@mui/material';
 
-import classnames from 'classnames'
+import classnames from 'classnames';
 
-import ErrorMsg from '@/components/common/error-msg'
-import tableStyles from '@core/styles/table.module.css'
-import OptionMenu from '@core/components/option-menu'
-import CustomTextField from '@core/components/mui/TextField'
+import ErrorMsg from '@/components/common/error-msg';
+import tableStyles from '@core/styles/table.module.css';
+import OptionMenu from '@core/components/option-menu';
+import CustomTextField from '@core/components/mui/TextField';
 
 import {
   createColumnHelper,
@@ -34,39 +34,39 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable
-} from '@tanstack/react-table'
+} from '@tanstack/react-table';
 
-import useTemplateCategorySubmit from '@/hooks/useTemplateCategorySubmit'
-import type { ICategoryItem } from '@/types/apps/templateCategoryTypes'
-import TablePaginationComponent from '@/components/TablePaginationComponent'
+import useTemplateCategorySubmit from '@/hooks/useTemplateCategorySubmit';
+import type { ICategoryItem } from '@/types/apps/templateCategoryTypes';
+import TablePaginationComponent from '@/components/TablePaginationComponent';
 
 import {
   useDeleteTemplateCategoryMutation,
   useGetAllTemplateCategoriesQuery
-} from '@/redux-store/services/templateCategory'
-import type { CategoryRes } from '@/types/apps/templateCategoryTypes'
-import { useParams } from 'next/navigation'
-import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler'
-import Loader from '@/components/Loader'
+} from '@/redux-store/services/templateCategory';
+import type { CategoryRes } from '@/types/apps/templateCategoryTypes';
+import { useParams } from 'next/navigation';
+import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
+import Loader from '@/components/Loader';
 
 const CategoryTables = () => {
-  const { data: categories, isLoading, isError, error } = useGetAllTemplateCategoriesQuery()
-  const [deleteCategory, {}] = useDeleteTemplateCategoryMutation()
-  const { handleQueryError } = useQueryErrorHandler()
+  const { data: categories, isLoading, isError, error } = useGetAllTemplateCategoriesQuery();
+  const [deleteCategory, {}] = useDeleteTemplateCategoryMutation();
+  const { handleQueryError } = useQueryErrorHandler();
 
-  const [globalFilter, setGlobalFilter] = useState<string>('')
-  const [data, setData] = useState<ICategoryItem[]>([])
-  const [filteredData, setFilteredData] = useState<ICategoryItem[]>([])
-  const [isOpen, setIsOpen] = useState<boolean>(false)
+  const [globalFilter, setGlobalFilter] = useState<string>('');
+  const [data, setData] = useState<ICategoryItem[]>([]);
+  const [filteredData, setFilteredData] = useState<ICategoryItem[]>([]);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const { lang: locale } = useParams()
+  const { lang: locale } = useParams();
 
   useEffect(() => {
     if (categories?.result) {
-      setData(categories.result)
-      setFilteredData(categories.result)
+      setData(categories.result);
+      setFilteredData(categories.result);
     }
-  }, [categories])
+  }, [categories]);
 
   const DebouncedInput = ({
     value: initialValue,
@@ -74,38 +74,43 @@ const CategoryTables = () => {
     debounce = 500,
     ...props
   }: {
-    value: string | number
-    onChange: (value: string | number) => void
-    debounce?: number
+    value: string | number;
+    onChange: (value: string | number) => void;
+    debounce?: number;
   } & Omit<TextFieldProps, 'onChange'>) => {
-    const [value, setValue] = useState(initialValue)
+    const [value, setValue] = useState(initialValue);
 
     useEffect(() => {
-      setValue(initialValue)
-    }, [initialValue])
+      setValue(initialValue);
+    }, [initialValue]);
 
     useEffect(() => {
       const timeout = setTimeout(() => {
-        onChange(value)
-      }, debounce)
+        onChange(value);
+      }, debounce);
 
-      return () => clearTimeout(timeout)
-    }, [value])
+      return () => clearTimeout(timeout);
+    }, [value]);
 
-    return <CustomTextField {...props} value={value} onChange={e => setValue(e.target.value)} />
-  }
+    return <CustomTextField {...props} value={value} onChange={e => setValue(e.target.value)} />;
+  };
 
-  const columnHelper = createColumnHelper<CategoryRes>()
+  const columnHelper = createColumnHelper<CategoryRes>();
 
   const columns = useMemo(
     () => [
       columnHelper.accessor('_id', {
         header: 'ID',
-        cell: ({ row }) => (
-          <Typography className='font-medium' color='text.primary'>
-            #{row.original._id}
-          </Typography>
-        )
+        cell: ({ row }) => {
+          const pageIndex = table.getState().pagination.pageIndex;
+          const pageSize = table.getState().pagination.pageSize;
+          const rowIndex = row.index + 1 + pageIndex * pageSize;
+          return (
+            <Typography className='font-medium' color='text.primary'>
+              {/* #{row.original._id} */}#{rowIndex}
+            </Typography>
+          );
+        }
       }),
       columnHelper.accessor('name', {
         header: 'Name',
@@ -136,11 +141,11 @@ const CategoryTables = () => {
               iconButtonProps={{ size: 'medium' }}
               iconClassName='text-textSecondary'
               options={[
-                {
-                  text: 'Download',
-                  icon: 'tabler-download',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                },
+                // {
+                //   text: 'Download',
+                //   icon: 'tabler-download',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // },
                 {
                   text: 'Edit',
                   icon: 'tabler-pencil',
@@ -148,12 +153,12 @@ const CategoryTables = () => {
                   linkProps: {
                     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
                   }
-                },
-                {
-                  text: 'Duplicate',
-                  icon: 'tabler-copy',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
                 }
+                // {
+                //   text: 'Duplicate',
+                //   icon: 'tabler-copy',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // }
               ]}
             />
           </div>
@@ -161,7 +166,7 @@ const CategoryTables = () => {
       })
     ],
     [data]
-  )
+  );
 
   const table = useReactTable({
     data: filteredData || [],
@@ -177,18 +182,18 @@ const CategoryTables = () => {
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues(),
     onGlobalFilterChange: setGlobalFilter
-  })
+  });
 
   useEffect(() => {
     if (!!error) {
-      handleQueryError(error)
+      handleQueryError(error);
     }
-  }, [error])
+  }, [error]);
 
   const { errors, register, handleSubmit, handleSubmitCategory, addTemplateCategoryLoading } =
-    useTemplateCategorySubmit()
+    useTemplateCategorySubmit();
 
-  let content = null
+  let content = null;
 
   if (isLoading) {
     return (
@@ -200,7 +205,7 @@ const CategoryTables = () => {
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
       </Card>
-    )
+    );
   }
 
   if (isError) {
@@ -221,14 +226,14 @@ const CategoryTables = () => {
           </Box>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   if (!isLoading && isError) {
-    content = <ErrorMsg msg='There was an error' />
+    content = <ErrorMsg msg='There was an error' />;
   }
   if (!isLoading && !isError && categories?.result.length === 0) {
-    content = <ErrorMsg msg='No Template Category Found' />
+    content = <ErrorMsg msg='No Template Category Found' />;
   }
 
   if (!isLoading && !isError && categories?.success) {
@@ -281,12 +286,12 @@ const CategoryTables = () => {
                       <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                     ))}
                   </tr>
-                )
+                );
               })}
           </tbody>
         )}
       </table>
-    )
+    );
   }
 
   return (
@@ -376,12 +381,12 @@ const CategoryTables = () => {
         rowsPerPage={table.getState().pagination.pageSize}
         page={table.getState().pagination.pageIndex}
         onPageChange={(_, page) => {
-          table.setPageIndex(page)
+          table.setPageIndex(page);
         }}
         onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
       />
     </Card>
-  )
-}
+  );
+};
 
-export default CategoryTables
+export default CategoryTables;

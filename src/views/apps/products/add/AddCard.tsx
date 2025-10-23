@@ -1,62 +1,62 @@
-'use client'
+'use client';
 
 // React Imports
-import { useState } from 'react'
-import type { SyntheticEvent } from 'react'
+import { useState } from 'react';
+import type { SyntheticEvent } from 'react';
 
 // MUI Imports
-import Grid from '@mui/material/Grid'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Typography from '@mui/material/Typography'
-import InputAdornment from '@mui/material/InputAdornment'
-import Divider from '@mui/material/Divider'
-import Button from '@mui/material/Button'
-import IconButton from '@mui/material/IconButton'
-import MenuItem from '@mui/material/MenuItem'
-import Tooltip from '@mui/material/Tooltip'
-import InputLabel from '@mui/material/InputLabel'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import type { Theme } from '@mui/material/styles'
+import Grid from '@mui/material/Grid';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import InputAdornment from '@mui/material/InputAdornment';
+import Divider from '@mui/material/Divider';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import MenuItem from '@mui/material/MenuItem';
+import Tooltip from '@mui/material/Tooltip';
+import InputLabel from '@mui/material/InputLabel';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import type { Theme } from '@mui/material/styles';
 
 // Third-party Imports
-import classnames from 'classnames'
+import classnames from 'classnames';
 
 // Type Imports
-import type { InvoiceType } from '@/types/apps/invoiceTypes'
-import type { FormDataType } from './AddCustomerDrawer'
+import type { InvoiceType } from '@/types/apps/invoiceTypes';
+import type { FormDataType } from './AddCustomerDrawer';
 
 // Component Imports
-import AddCustomerDrawer, { initialFormData } from './AddCustomerDrawer'
-import Logo from '@components/layout/shared/Logo'
-import CustomTextField from '@core/components/mui/TextField'
+import AddCustomerDrawer, { initialFormData } from './AddCustomerDrawer';
+import Logo from '@components/layout/shared/Logo';
+import CustomTextField from '@core/components/mui/TextField';
 
 // Styled Component Imports
-import AppReactDatepicker from '@/libs/styles/AppReactDatepicker'
+import AppReactDatepicker from '@/libs/styles/AppReactDatepicker';
 
 const AddAction = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
   // States
-  const [open, setOpen] = useState(false)
-  const [count, setCount] = useState(1)
-  const [selectData, setSelectData] = useState<InvoiceType | null>(null)
-  const [issuedDate, setIssuedDate] = useState<Date | null | undefined>(null)
-  const [dueDate, setDueDate] = useState<Date | null | undefined>(null)
-  const [formData, setFormData] = useState<FormDataType>(initialFormData)
+  const [open, setOpen] = useState(false);
+  const [count, setCount] = useState(1);
+  const [selectData, setSelectData] = useState<InvoiceType | null>(null);
+  const [issuedDate, setIssuedDate] = useState<Date | null | undefined>(null);
+  const [dueDate, setDueDate] = useState<Date | null | undefined>(null);
+  const [formData, setFormData] = useState<FormDataType>(initialFormData);
 
   // Hooks
-  const isBelowMdScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'))
-  const isBelowSmScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'))
+  const isBelowMdScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'));
+  const isBelowSmScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'));
 
   const onFormSubmit = (data: FormDataType) => {
-    setFormData(data)
-  }
+    setFormData(data);
+  };
 
   const deleteForm = (e: SyntheticEvent) => {
-    e.preventDefault()
+    e.preventDefault();
 
     // @ts-ignore
-    e.target.closest('.repeater-item').remove()
-  }
+    e.target.closest('.repeater-item').remove();
+  };
 
   return (
     <>
@@ -132,16 +132,16 @@ const AddAction = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                     className={classnames('min-is-[220px]', { 'is-1/2': isBelowSmScreen })}
                     value={selectData?.id || ''}
                     onChange={e => {
-                      setFormData({} as FormDataType)
-                      setSelectData(invoiceData?.slice(0, 5).filter(item => item.id === e.target.value)[0] || null)
+                      setFormData({} as FormDataType);
+                      setSelectData(invoiceData?.slice(0, 5).filter(item => item.id === e.target.value)[0] || null);
                     }}
                   >
                     <MenuItem
                       className='flex items-center gap-2 !text-success !bg-transparent hover:text-success hover:!bg-[var(--mui-palette-success-lightOpacity)]'
                       value=''
                       onClick={() => {
-                        setSelectData(null)
-                        setOpen(true)
+                        setSelectData(null);
+                        setOpen(true);
                       }}
                     >
                       <i className='tabler-plus text-base' />
@@ -297,12 +297,12 @@ const AddAction = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
             <Grid item xs={12}>
               <div className='flex justify-between flex-col gap-4 sm:flex-row'>
                 <div className='flex flex-col gap-4 order-2 sm:order-[unset]'>
-                  <div className='flex items-center gap-2'>
+                  {/* <div className='flex items-center gap-2'>
                     <Typography className='font-medium' color='text.primary'>
                       Salesperson:
                     </Typography>
                     <CustomTextField defaultValue='Tommy Shelby' />
-                  </div>
+                  </div> */}
                   <CustomTextField placeholder='Thanks for your business' />
                 </div>
                 <div className='min-is-[200px]'>
@@ -356,7 +356,7 @@ const AddAction = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
       </Card>
       <AddCustomerDrawer open={open} setOpen={setOpen} onFormSubmit={onFormSubmit} />
     </>
-  )
-}
+  );
+};
 
-export default AddAction
+export default AddAction;

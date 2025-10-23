@@ -65,11 +65,16 @@ const FontTable = () => {
     () => [
       columnHelper.accessor('_id', {
         header: 'ID',
-        cell: ({ row }) => (
-          <Typography className='font-medium' color='text.primary'>
-            #{row.original._id}
-          </Typography>
-        )
+        cell: ({ row }) => {
+          const pageIndex = table.getState().pagination.pageIndex;
+          const pageSize = table.getState().pagination.pageSize;
+          const rowIndex = row.index + 1 + pageIndex * pageSize;
+          return (
+            <Typography className='font-medium' color='text.primary'>
+              {/* #{row.original._id} */}#{rowIndex}
+            </Typography>
+          );
+        }
       }),
       columnHelper.accessor('font_name', {
         header: 'Font Name',
@@ -112,11 +117,11 @@ const FontTable = () => {
               iconButtonProps={{ size: 'medium' }}
               iconClassName='text-textSecondary'
               options={[
-                {
-                  text: 'Download',
-                  icon: 'tabler-download',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                },
+                // {
+                //   text: 'Download',
+                //   icon: 'tabler-download',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // },
                 {
                   text: 'Edit',
                   icon: 'tabler-pencil',
@@ -124,12 +129,12 @@ const FontTable = () => {
                   linkProps: {
                     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
                   }
-                },
-                {
-                  text: 'Duplicate',
-                  icon: 'tabler-copy',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
                 }
+                // {
+                //   text: 'Duplicate',
+                //   icon: 'tabler-copy',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // }
               ]}
             />
           </div>

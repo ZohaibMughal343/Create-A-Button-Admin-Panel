@@ -1,53 +1,53 @@
-'use client'
+'use client';
 
 // React Imports
-import { useState } from 'react'
-import type { SyntheticEvent } from 'react'
+import { useState } from 'react';
+import type { SyntheticEvent } from 'react';
 
 // MUI Imports
-import Grid from '@mui/material/Grid'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Typography from '@mui/material/Typography'
-import InputAdornment from '@mui/material/InputAdornment'
-import MenuItem from '@mui/material/MenuItem'
-import IconButton from '@mui/material/IconButton'
-import Button from '@mui/material/Button'
-import Tooltip from '@mui/material/Tooltip'
-import Divider from '@mui/material/Divider'
-import InputLabel from '@mui/material/InputLabel'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import type { Theme } from '@mui/material/styles'
+import Grid from '@mui/material/Grid';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import InputAdornment from '@mui/material/InputAdornment';
+import MenuItem from '@mui/material/MenuItem';
+import IconButton from '@mui/material/IconButton';
+import Button from '@mui/material/Button';
+import Tooltip from '@mui/material/Tooltip';
+import Divider from '@mui/material/Divider';
+import InputLabel from '@mui/material/InputLabel';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import type { Theme } from '@mui/material/styles';
 
 // Third-party Imports
-import classnames from 'classnames'
+import classnames from 'classnames';
 
 // Type Imports
-import type { InvoiceType } from '@/types/apps/invoiceTypes'
+import type { InvoiceType } from '@/types/apps/invoiceTypes';
 
 // Component Imports
-import Logo from '@components/layout/shared/Logo'
-import CustomTextField from '@core/components/mui/TextField'
+import Logo from '@components/layout/shared/Logo';
+import CustomTextField from '@core/components/mui/TextField';
 
 // Styled Component Imports
-import AppReactDatepicker from '@/libs/styles/AppReactDatepicker'
+import AppReactDatepicker from '@/libs/styles/AppReactDatepicker';
 
 const EditCard = ({ invoiceData, id, data }: { invoiceData?: InvoiceType; id: string; data?: InvoiceType[] }) => {
   // States
-  const [selectData, setSelectData] = useState<InvoiceType | null>(data?.[0] || null)
-  const [count, setCount] = useState(1)
-  const [issueDate, setIssueDate] = useState(new Date(invoiceData?.issuedDate ?? ''))
-  const [dueDate, setDueDate] = useState(new Date(invoiceData?.dueDate ?? ''))
+  const [selectData, setSelectData] = useState<InvoiceType | null>(data?.[0] || null);
+  const [count, setCount] = useState(1);
+  const [issueDate, setIssueDate] = useState(new Date(invoiceData?.issuedDate ?? ''));
+  const [dueDate, setDueDate] = useState(new Date(invoiceData?.dueDate ?? ''));
 
   // Hooks
-  const isBelowMdScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'))
+  const isBelowMdScreen = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'));
 
   const deleteForm = (e: SyntheticEvent) => {
-    e.preventDefault()
+    e.preventDefault();
 
     // @ts-ignore
-    e.target.closest('.repeater-item').remove()
-  }
+    e.target.closest('.repeater-item').remove();
+  };
 
   return (
     <>
@@ -120,7 +120,7 @@ const EditCard = ({ invoiceData, id, data }: { invoiceData?: InvoiceType; id: st
                     className='is-1/2 min-is-[220px] sm:is-auto'
                     value={selectData?.id}
                     onChange={e => {
-                      setSelectData(data?.slice(0, 5).filter(item => item.id === e.target.value)[0] || null)
+                      setSelectData(data?.slice(0, 5).filter(item => item.id === e.target.value)[0] || null);
                     }}
                   >
                     {data?.slice(0, 5).map((invoice: InvoiceType, index) => (
@@ -268,12 +268,12 @@ const EditCard = ({ invoiceData, id, data }: { invoiceData?: InvoiceType; id: st
             <Grid item xs={12}>
               <div className='flex justify-between flex-col gap-4 sm:flex-row'>
                 <div className='flex flex-col gap-4 order-2 sm:order-[unset]'>
-                  <div className='flex items-center gap-2'>
+                  {/* <div className='flex items-center gap-2'>
                     <Typography className='font-medium' color='text.primary'>
                       Salesperson:
                     </Typography>
                     <CustomTextField defaultValue='Tommy Shelby' />
-                  </div>
+                  </div> */}
                   <CustomTextField defaultValue='Thanks for your business' />
                 </div>
                 <div className='min-is-[200px]'>
@@ -326,7 +326,7 @@ const EditCard = ({ invoiceData, id, data }: { invoiceData?: InvoiceType; id: st
         </CardContent>
       </Card>
     </>
-  )
-}
+  );
+};
 
-export default EditCard
+export default EditCard;

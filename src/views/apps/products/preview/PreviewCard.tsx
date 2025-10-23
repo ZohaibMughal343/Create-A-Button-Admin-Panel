@@ -1,19 +1,19 @@
 // MUI Imports
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Typography from '@mui/material/Typography'
-import Grid from '@mui/material/Grid'
-import Divider from '@mui/material/Divider'
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
+import Divider from '@mui/material/Divider';
 
 // Type Imports
-import type { InvoiceType } from '@/types/apps/invoiceTypes'
+import type { InvoiceType } from '@/types/apps/invoiceTypes';
 
 // Component Imports
-import Logo from '@components/layout/shared/Logo'
+import Logo from '@components/layout/shared/Logo';
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
-import './print.css'
+import tableStyles from '@core/styles/table.module.css';
+import './print.css';
 
 // Vars
 const data = [
@@ -45,7 +45,7 @@ const data = [
     Qty: 1,
     Total: '$22'
   }
-]
+];
 
 const PreviewCard = ({ invoiceData, id }: { invoiceData?: InvoiceType; id: string }) => {
   return (
@@ -161,12 +161,12 @@ const PreviewCard = ({ invoiceData, id }: { invoiceData?: InvoiceType; id: strin
           <Grid item xs={12}>
             <div className='flex justify-between flex-col gap-y-4 sm:flex-row'>
               <div className='flex flex-col gap-1 order-2 sm:order-[unset]'>
-                <div className='flex items-center gap-2'>
+                {/* <div className='flex items-center gap-2'>
                   <Typography className='font-medium' color='text.primary'>
                     Salesperson:
                   </Typography>
                   <Typography>Tommy Shelby</Typography>
-                </div>
+                </div> */}
                 <Typography>Thanks for your business</Typography>
               </div>
               <div className='min-is-[200px]'>
@@ -213,7 +213,7 @@ const PreviewCard = ({ invoiceData, id }: { invoiceData?: InvoiceType; id: strin
         </Grid>
       </CardContent>
     </Card>
-  )
-}
+  );
+};
 
-export default PreviewCard
+export default PreviewCard;

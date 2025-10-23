@@ -12,7 +12,7 @@ const useTemplateSubmit = () => {
   const [templateChildren, setTemplateChildren] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [selectedPlan, setSelectedPlan] = useState<string>('standard');
-  const [templateType, setTemplateType] = useState<string>('rect');
+  const [templateType, setTemplateType] = useState<string>('square');
   const [tags, setTags] = useState<string[]>([]);
 
   const router = useRouter();

@@ -1,28 +1,28 @@
-'use client'
+'use client';
 
 // React Imports
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react';
 
 // Next Imports
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 // MUI Imports
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Button from '@mui/material/Button'
-import Typography from '@mui/material/Typography'
-import Checkbox from '@mui/material/Checkbox'
-import Chip from '@mui/material/Chip'
-import IconButton from '@mui/material/IconButton'
-import MenuItem from '@mui/material/MenuItem'
-import Tooltip from '@mui/material/Tooltip'
-import TablePagination from '@mui/material/TablePagination'
-import type { TextFieldProps } from '@mui/material/TextField'
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Checkbox from '@mui/material/Checkbox';
+import Chip from '@mui/material/Chip';
+import IconButton from '@mui/material/IconButton';
+import MenuItem from '@mui/material/MenuItem';
+import Tooltip from '@mui/material/Tooltip';
+import TablePagination from '@mui/material/TablePagination';
+import type { TextFieldProps } from '@mui/material/TextField';
 
 // Third-party Imports
-import classnames from 'classnames'
-import { rankItem } from '@tanstack/match-sorter-utils'
+import classnames from 'classnames';
+import { rankItem } from '@tanstack/match-sorter-utils';
 import {
   createColumnHelper,
   flexRender,
@@ -34,61 +34,61 @@ import {
   getFacetedMinMaxValues,
   getPaginationRowModel,
   getSortedRowModel
-} from '@tanstack/react-table'
-import type { ColumnDef, FilterFn } from '@tanstack/react-table'
-import type { RankingInfo } from '@tanstack/match-sorter-utils'
+} from '@tanstack/react-table';
+import type { ColumnDef, FilterFn } from '@tanstack/react-table';
+import type { RankingInfo } from '@tanstack/match-sorter-utils';
 
 // Type Imports
-import type { ThemeColor } from '@core/types'
-import type { InvoiceType } from '@/types/apps/invoiceTypes'
-import type { Locale } from '@configs/i18n'
+import type { ThemeColor } from '@core/types';
+import type { InvoiceType } from '@/types/apps/invoiceTypes';
+import type { Locale } from '@configs/i18n';
 
 // Component Imports
-import OptionMenu from '@core/components/option-menu'
-import CustomAvatar from '@core/components/mui/Avatar'
-import TablePaginationComponent from '@components/TablePaginationComponent'
-import CustomTextField from '@core/components/mui/TextField'
+import OptionMenu from '@core/components/option-menu';
+import CustomAvatar from '@core/components/mui/Avatar';
+import TablePaginationComponent from '@components/TablePaginationComponent';
+import CustomTextField from '@core/components/mui/TextField';
 
 // Util Imports
-import { getInitials } from '@/utils/getInitials'
-import { getLocalizedUrl } from '@/utils/i18n'
+import { getInitials } from '@/utils/getInitials';
+import { getLocalizedUrl } from '@/utils/i18n';
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
-import DebouncedInput from '@/components/common/debounced-input'
+import tableStyles from '@core/styles/table.module.css';
+import DebouncedInput from '@/components/common/debounced-input';
 
 declare module '@tanstack/table-core' {
   interface FilterFns {
-    fuzzy: FilterFn<unknown>
+    fuzzy: FilterFn<unknown>;
   }
   interface FilterMeta {
-    itemRank: RankingInfo
+    itemRank: RankingInfo;
   }
 }
 
 type InvoiceTypeWithAction = InvoiceType & {
-  action?: string
-}
+  action?: string;
+};
 
 type InvoiceStatusObj = {
   [key: string]: {
-    icon: string
-    color: ThemeColor
-  }
-}
+    icon: string;
+    color: ThemeColor;
+  };
+};
 
 const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
   // Rank the item
-  const itemRank = rankItem(row.getValue(columnId), value)
+  const itemRank = rankItem(row.getValue(columnId), value);
 
   // Store the itemRank info
   addMeta({
     itemRank
-  })
+  });
 
   // Return if the item should be filtered in/out
-  return itemRank.passed
-}
+  return itemRank.passed;
+};
 
 // Vars
 const invoiceStatusObj: InvoiceStatusObj = {
@@ -98,21 +98,21 @@ const invoiceStatusObj: InvoiceStatusObj = {
   'Partial Payment': { color: 'warning', icon: 'tabler-chart-pie-2' },
   'Past Due': { color: 'error', icon: 'tabler-alert-circle' },
   Downloaded: { color: 'info', icon: 'tabler-arrow-down' }
-}
+};
 
 // Column Definitions
-const columnHelper = createColumnHelper<InvoiceTypeWithAction>()
+const columnHelper = createColumnHelper<InvoiceTypeWithAction>();
 
 const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
   // States
-  const [status, setStatus] = useState<InvoiceType['invoiceStatus']>('')
-  const [rowSelection, setRowSelection] = useState({})
-  const [data, setData] = useState(...[invoiceData])
-  const [filteredData, setFilteredData] = useState(data)
-  const [globalFilter, setGlobalFilter] = useState('')
+  const [status, setStatus] = useState<InvoiceType['invoiceStatus']>('');
+  const [rowSelection, setRowSelection] = useState({});
+  const [data, setData] = useState(...[invoiceData]);
+  const [filteredData, setFilteredData] = useState(data);
+  const [globalFilter, setGlobalFilter] = useState('');
 
   // Hooks
-  const { lang: locale } = useParams()
+  const { lang: locale } = useParams();
 
   const columns = useMemo<ColumnDef<InvoiceTypeWithAction, any>[]>(
     () => [
@@ -205,7 +205,7 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
             <Chip label='Paid' color='success' size='small' variant='tonal' />
           ) : (
             <Typography color='text.primary'>{row.original.balance}</Typography>
-          )
+          );
         }
       }),
       columnHelper.accessor('action', {
@@ -227,11 +227,11 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
               iconButtonProps={{ size: 'medium' }}
               iconClassName='text-textSecondary'
               options={[
-                {
-                  text: 'Download',
-                  icon: 'tabler-download',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                },
+                // {
+                //   text: 'Download',
+                //   icon: 'tabler-download',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // },
                 {
                   text: 'Edit',
                   icon: 'tabler-pencil',
@@ -239,12 +239,12 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                   linkProps: {
                     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
                   }
-                },
-                {
-                  text: 'Duplicate',
-                  icon: 'tabler-copy',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
                 }
+                // {
+                //   text: 'Duplicate',
+                //   icon: 'tabler-copy',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // }
               ]}
             />
           </div>
@@ -254,7 +254,7 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, filteredData]
-  )
+  );
 
   const table = useReactTable({
     data: filteredData as InvoiceType[],
@@ -283,31 +283,31 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues()
-  })
+  });
 
   const getAvatar = (params: Pick<InvoiceType, 'avatar' | 'name'>) => {
-    const { avatar, name } = params
+    const { avatar, name } = params;
 
     if (avatar) {
-      return <CustomAvatar src={avatar} skin='light' size={34} />
+      return <CustomAvatar src={avatar} skin='light' size={34} />;
     } else {
       return (
         <CustomAvatar skin='light' size={34}>
           {getInitials(name as string)}
         </CustomAvatar>
-      )
+      );
     }
-  }
+  };
 
   useEffect(() => {
     const filteredData = data?.filter(invoice => {
-      if (status && invoice.invoiceStatus.toLowerCase().replace(/\s+/g, '-') !== status) return false
+      if (status && invoice.invoiceStatus.toLowerCase().replace(/\s+/g, '-') !== status) return false;
 
-      return true
-    })
+      return true;
+    });
 
-    setFilteredData(filteredData)
-  }, [status, data])
+    setFilteredData(filteredData);
+  }, [status, data]);
 
   return (
     <Card>
@@ -410,7 +410,7 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                         <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                       ))}
                     </tr>
-                  )
+                  );
                 })}
             </tbody>
           )}
@@ -422,12 +422,12 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
         rowsPerPage={table.getState().pagination.pageSize}
         page={table.getState().pagination.pageIndex}
         onPageChange={(_, page) => {
-          table.setPageIndex(page)
+          table.setPageIndex(page);
         }}
         onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
       />
     </Card>
-  )
-}
+  );
+};
 
-export default InvoiceListTable
+export default InvoiceListTable;

@@ -32,7 +32,7 @@ const PreviewActions = ({ id, onButtonClick }: { id: string; onButtonClick: () =
     <>
       <Card>
         <CardContent className='flex flex-col gap-4'>
-          <Button
+          {/* <Button
             fullWidth
             variant='contained'
             className='capitalize'
@@ -40,11 +40,20 @@ const PreviewActions = ({ id, onButtonClick }: { id: string; onButtonClick: () =
             onClick={() => setSendDrawerOpen(true)}
           >
             Send Invoice
+          </Button> */}
+          <Button
+            fullWidth
+            variant='contained'
+            className='capitalize'
+            startIcon={<i className='tabler-printer' />}
+            onClick={onButtonClick}
+          >
+            Print
           </Button>
-          <Button fullWidth color='secondary' variant='tonal' className='capitalize'>
+          {/* <Button fullWidth color='secondary' variant='tonal' className='capitalize'>
             Download
-          </Button>
-          <div className='flex items-center gap-4'>
+          </Button> */}
+          {/* <div className='flex items-center gap-4'>
             <Button fullWidth color='secondary' variant='tonal' className='capitalize' onClick={onButtonClick}>
               Print
             </Button>
@@ -58,8 +67,8 @@ const PreviewActions = ({ id, onButtonClick }: { id: string; onButtonClick: () =
             >
               Edit
             </Button>
-          </div>
-          <Button
+          </div> */}
+          {/* <Button
             fullWidth
             color='success'
             variant='contained'
@@ -68,7 +77,7 @@ const PreviewActions = ({ id, onButtonClick }: { id: string; onButtonClick: () =
             startIcon={<i className='tabler-currency-dollar' />}
           >
             Add Payment
-          </Button>
+          </Button> */}
         </CardContent>
       </Card>
       <AddPaymentDrawer open={paymentDrawerOpen} handleClose={() => setPaymentDrawerOpen(false)} />

@@ -18,7 +18,7 @@ export interface Order {
   size: string;
   _id: string;
   orderId: string;
-  user: IUser;
+  user?: IUser;
   cart: {
     _id?: string;
     title: string;

@@ -70,7 +70,7 @@ export interface IAddProduct extends IProduct {
     name: string;
     id: string;
   };
-  canvas_shape: 'circle' | 'rect' | 'triangle';
+  canvas_shape: 'circle' | 'square' | 'triangle';
   unit: string;
   quantity: number;
   // colors: string[];

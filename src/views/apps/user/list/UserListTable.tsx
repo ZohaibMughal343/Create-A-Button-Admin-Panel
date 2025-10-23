@@ -1,28 +1,28 @@
-'use client'
+'use client';
 
 // React Imports
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo } from 'react';
 
 // Next Imports
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 // MUI Imports
-import Card from '@mui/material/Card'
-import CardHeader from '@mui/material/CardHeader'
-import Button from '@mui/material/Button'
-import Typography from '@mui/material/Typography'
-import Chip from '@mui/material/Chip'
-import Checkbox from '@mui/material/Checkbox'
-import IconButton from '@mui/material/IconButton'
-import { styled } from '@mui/material/styles'
-import TablePagination from '@mui/material/TablePagination'
-import type { TextFieldProps } from '@mui/material/TextField'
-import MenuItem from '@mui/material/MenuItem'
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Chip from '@mui/material/Chip';
+import Checkbox from '@mui/material/Checkbox';
+import IconButton from '@mui/material/IconButton';
+import { styled } from '@mui/material/styles';
+import TablePagination from '@mui/material/TablePagination';
+import type { TextFieldProps } from '@mui/material/TextField';
+import MenuItem from '@mui/material/MenuItem';
 
 // Third-party Imports
-import classnames from 'classnames'
-import { rankItem } from '@tanstack/match-sorter-utils'
+import classnames from 'classnames';
+import { rankItem } from '@tanstack/match-sorter-utils';
 import {
   createColumnHelper,
   flexRender,
@@ -34,67 +34,67 @@ import {
   getFacetedMinMaxValues,
   getPaginationRowModel,
   getSortedRowModel
-} from '@tanstack/react-table'
-import type { ColumnDef, FilterFn } from '@tanstack/react-table'
-import type { RankingInfo } from '@tanstack/match-sorter-utils'
+} from '@tanstack/react-table';
+import type { ColumnDef, FilterFn } from '@tanstack/react-table';
+import type { RankingInfo } from '@tanstack/match-sorter-utils';
 
 // Type Imports
-import type { ThemeColor } from '@core/types'
-import type { UsersType } from '@/types/apps/userTypes'
-import type { Locale } from '@configs/i18n'
+import type { ThemeColor } from '@core/types';
+import type { UsersType } from '@/types/apps/userTypes';
+import type { Locale } from '@configs/i18n';
 
 // Component Imports
-import TableFilters from './TableFilters'
-import AddUserDrawer from './AddUserDrawer'
-import OptionMenu from '@core/components/option-menu'
-import TablePaginationComponent from '@components/TablePaginationComponent'
-import CustomTextField from '@core/components/mui/TextField'
-import CustomAvatar from '@core/components/mui/Avatar'
+import TableFilters from './TableFilters';
+import AddUserDrawer from './AddUserDrawer';
+import OptionMenu from '@core/components/option-menu';
+import TablePaginationComponent from '@components/TablePaginationComponent';
+import CustomTextField from '@core/components/mui/TextField';
+import CustomAvatar from '@core/components/mui/Avatar';
 
 // Util Imports
-import { getInitials } from '@/utils/getInitials'
-import { getLocalizedUrl } from '@/utils/i18n'
+import { getInitials } from '@/utils/getInitials';
+import { getLocalizedUrl } from '@/utils/i18n';
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
-import DebouncedInput from '@/components/common/debounced-input'
+import tableStyles from '@core/styles/table.module.css';
+import DebouncedInput from '@/components/common/debounced-input';
 
 declare module '@tanstack/table-core' {
   interface FilterFns {
-    fuzzy: FilterFn<unknown>
+    fuzzy: FilterFn<unknown>;
   }
   interface FilterMeta {
-    itemRank: RankingInfo
+    itemRank: RankingInfo;
   }
 }
 
 type UsersTypeWithAction = UsersType & {
-  action?: string
-}
+  action?: string;
+};
 
 type UserRoleType = {
-  [key: string]: { icon: string; color: string }
-}
+  [key: string]: { icon: string; color: string };
+};
 
 type UserStatusType = {
-  [key: string]: ThemeColor
-}
+  [key: string]: ThemeColor;
+};
 
 // Styled Components
-const Icon = styled('i')({})
+const Icon = styled('i')({});
 
 const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
   // Rank the item
-  const itemRank = rankItem(row.getValue(columnId), value)
+  const itemRank = rankItem(row.getValue(columnId), value);
 
   // Store the itemRank info
   addMeta({
     itemRank
-  })
+  });
 
   // Return if the item should be filtered in/out
-  return itemRank.passed
-}
+  return itemRank.passed;
+};
 
 // Vars
 const userRoleObj: UserRoleType = {
@@ -103,27 +103,27 @@ const userRoleObj: UserRoleType = {
   editor: { icon: 'tabler-edit', color: 'info' },
   maintainer: { icon: 'tabler-chart-pie', color: 'success' },
   subscriber: { icon: 'tabler-user', color: 'primary' }
-}
+};
 
 const userStatusObj: UserStatusType = {
   active: 'success',
   pending: 'warning',
   inactive: 'secondary'
-}
+};
 
 // Column Definitions
-const columnHelper = createColumnHelper<UsersTypeWithAction>()
+const columnHelper = createColumnHelper<UsersTypeWithAction>();
 
 const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
   // States
-  const [addUserOpen, setAddUserOpen] = useState(false)
-  const [rowSelection, setRowSelection] = useState({})
-  const [data, setData] = useState(...[tableData])
-  const [filteredData, setFilteredData] = useState(data)
-  const [globalFilter, setGlobalFilter] = useState('')
+  const [addUserOpen, setAddUserOpen] = useState(false);
+  const [rowSelection, setRowSelection] = useState({});
+  const [data, setData] = useState(...[tableData]);
+  const [filteredData, setFilteredData] = useState(data);
+  const [globalFilter, setGlobalFilter] = useState('');
 
   // Hooks
-  const { lang: locale } = useParams()
+  const { lang: locale } = useParams();
 
   const columns = useMemo<ColumnDef<UsersTypeWithAction, any>[]>(
     () => [
@@ -219,11 +219,11 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
               iconButtonProps={{ size: 'medium' }}
               iconClassName='text-textSecondary'
               options={[
-                {
-                  text: 'Download',
-                  icon: 'tabler-download',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                },
+                // {
+                //   text: 'Download',
+                //   icon: 'tabler-download',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // },
                 {
                   text: 'Edit',
                   icon: 'tabler-edit',
@@ -238,7 +238,7 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, filteredData]
-  )
+  );
 
   const table = useReactTable({
     data: filteredData as UsersType[],
@@ -267,17 +267,17 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues()
-  })
+  });
 
   const getAvatar = (params: Pick<UsersType, 'avatar' | 'fullName'>) => {
-    const { avatar, fullName } = params
+    const { avatar, fullName } = params;
 
     if (avatar) {
-      return <CustomAvatar src={avatar} size={34} />
+      return <CustomAvatar src={avatar} size={34} />;
     } else {
-      return <CustomAvatar size={34}>{getInitials(fullName as string)}</CustomAvatar>
+      return <CustomAvatar size={34}>{getInitials(fullName as string)}</CustomAvatar>;
     }
-  }
+  };
 
   return (
     <>
@@ -369,7 +369,7 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
                           <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
                         ))}
                       </tr>
-                    )
+                    );
                   })}
               </tbody>
             )}
@@ -381,7 +381,7 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
           rowsPerPage={table.getState().pagination.pageSize}
           page={table.getState().pagination.pageIndex}
           onPageChange={(_, page) => {
-            table.setPageIndex(page)
+            table.setPageIndex(page);
           }}
         />
       </Card>
@@ -392,7 +392,7 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
         setData={setData}
       />
     </>
-  )
-}
+  );
+};
 
-export default UserListTable
+export default UserListTable;

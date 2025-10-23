@@ -89,7 +89,7 @@ const PreviewCard = ({ invoiceData, onImageClick }: { invoiceData: Order | undef
                     <th className='p-3 text-left'>Back Type</th>
                     <th className='p-3 text-left'>Qty</th>
                     <th className='p-3 text-left'>Price</th>
-                    <th className='p-3 text-left'>Total</th>
+                    {/* <th className='p-3 text-left'>Total</th> */}
                   </tr>
                 </thead>
                 <tbody>
@@ -100,7 +100,7 @@ const PreviewCard = ({ invoiceData, onImageClick }: { invoiceData: Order | undef
                       <td className='p-3'>{item.backType}</td>
                       <td className='p-3'>{item.orderQuantity}</td>
                       <td className='p-3'>${(+item.price).toFixed(2)}</td>
-                      <td className='p-3'>${(item.price * item.orderQuantity).toFixed(2)}</td>
+                      {/* <td className='p-3'>${(item.price * item.orderQuantity).toFixed(2)}</td> */}
                     </tr>
                   ))}
                 </tbody>
@@ -111,10 +111,10 @@ const PreviewCard = ({ invoiceData, onImageClick }: { invoiceData: Order | undef
           <Grid item xs={12}>
             <div className='flex justify-between flex-col sm:flex-row gap-4'>
               <div className='flex flex-col gap-1'>
-                <Typography className='font-medium' color='text.primary'>
+                {/* <Typography className='font-medium' color='text.primary'>
                   Salesperson:
                 </Typography>
-                <Typography>Tommy Shelby</Typography>
+                <Typography>Tommy Shelby</Typography> */}
                 <Typography>Thanks for your business</Typography>
               </div>
               <div className='min-w-[200px]'>
