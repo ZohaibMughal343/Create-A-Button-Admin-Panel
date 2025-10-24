@@ -109,13 +109,6 @@ const EditProductForm = ({ id }: { id: string }) => {
                 defaultValue={productData?.quantity}
               />
               <ErrorMsg msg={errors?.quantity?.message as string} />
-
-              <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
-                <Typography variant='subtitle1'>Product Sizes</Typography>
-              </Box>
-
-              <SizeType sizeType={sizes} setSizeType={setSizes} default_value={productData?.sizes} />
-              <ErrorMsg msg={errors?.sizes?.message as string} />
             </CardContent>
           </Card>
 
@@ -225,6 +218,16 @@ const EditProductForm = ({ id }: { id: string }) => {
 
                 <ErrorMsg msg={errors?.canvas_shape?.message as string} />
               </Box>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent>
+              <Box display='flex' alignItems='center' gap={1} mb={2}>
+                {/* <LocalOffer color='primary' /> */}
+                <Typography variant='subtitle1'>Product Sizes</Typography>
+              </Box>
+              <SizeType sizeType={sizes} setSizeType={setSizes} default_value={productData?.sizes} />
+              <ErrorMsg msg={errors?.sizes?.message as string} />
             </CardContent>
           </Card>
         </Grid>
