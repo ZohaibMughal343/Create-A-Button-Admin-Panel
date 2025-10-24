@@ -38,7 +38,7 @@ const RootLayout = ({ children, params }: ChildrenType & { params: { lang: Local
     <TranslationWrapper headersList={headersList} lang={params.lang}>
       <html id='__next' lang={params.lang} dir={direction}>
         <head>
-          <link href='/favicon.png' rel='icon' type='image/png' />
+          <link rel='icon' type='image/x-icon' href='/favicon.ico' />
         </head>
         <body className='flex is-full min-bs-full flex-auto flex-col'>
           <NextTopLoader color='#675DD8' showSpinner={false} />
