@@ -2,7 +2,14 @@ import React, { useEffect } from 'react';
 import { Box, Typography, Button, Grid } from '@mui/material';
 import CustomTextField from '@/@core/components/mui/TextField';
 
-type SizeItem = { name: string; price: number; productWidth: number; productHeight: number };
+type SizeItem = {
+  name: string;
+  price: number;
+  productWidth: number;
+  productHeight: number;
+  outerScaleFactorInches: number;
+  innerScaleFactorInches: number;
+};
 
 type IPropType = {
   sizeType: SizeItem[];
@@ -27,7 +34,10 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
   };
 
   const addNewItem = () => {
-    setSizeType([...sizeType, { name: '', price: 0, productWidth: 0, productHeight: 0 }]);
+    setSizeType([
+      ...sizeType,
+      { name: '', price: 0, productWidth: 0, productHeight: 0, innerScaleFactorInches: 0, outerScaleFactorInches: 0 }
+    ]);
   };
 
   return (
@@ -72,6 +82,26 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
                 type='number'
                 value={item.productHeight}
                 onChange={e => handleChange(index, 'productHeight', e.target.value)}
+              />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant='subtitle2'>Outer Boundary</Typography>
+              <CustomTextField
+                fullWidth
+                placeholder='e.g. 20.99'
+                type='number'
+                value={item.outerScaleFactorInches}
+                onChange={e => handleChange(index, 'outerScaleFactorInches', e.target.value)}
+              />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant='subtitle2'>Inner Boundary</Typography>
+              <CustomTextField
+                fullWidth
+                placeholder='e.g. 20.99'
+                type='number'
+                value={item.innerScaleFactorInches}
+                onChange={e => handleChange(index, 'innerScaleFactorInches', e.target.value)}
               />
             </Grid>
           </Grid>

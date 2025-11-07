@@ -33,6 +33,8 @@ export interface IProduct {
     price: number;
     productWidth: number;
     productHeight: number;
+    outerScaleFactorInches: number;
+    innerScaleFactorInches: number;
   }[];
   type?: string;
   itemInfo?: string;
@@ -79,6 +81,8 @@ export interface IAddProduct extends IProduct {
     price: number;
     productWidth: number;
     productHeight: number;
+    outerScaleFactorInches: number;
+    innerScaleFactorInches: number;
   }[];
   type?: string;
   itemInfo?: string;

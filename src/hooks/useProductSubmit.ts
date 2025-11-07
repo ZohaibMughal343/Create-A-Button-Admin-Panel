@@ -15,8 +15,24 @@ const useProductSubmit = () => {
   const [img, setImg] = useState<File | null>(null);
   const [relatedImages, setRelatedImages] = useState<string[]>([]);
   const [backType, setbackType] = useState<{ name: string; price: number }[]>([{ name: '', price: 0 }]);
-  const [sizes, setSizes] = useState<{ name: string; price: number; productWidth: number; productHeight: number }[]>([
-    { name: '', price: 0, productWidth: 0, productHeight: 0 }
+  const [sizes, setSizes] = useState<
+    {
+      name: string;
+      price: number;
+      productWidth: number;
+      productHeight: number;
+      outerScaleFactorInches: number;
+      innerScaleFactorInches: number;
+    }[]
+  >([
+    {
+      name: '',
+      price: 0,
+      productWidth: 0,
+      productHeight: 0,
+      outerScaleFactorInches: 0,
+      innerScaleFactorInches: 0
+    }
   ]);
   const [canvasShape, setCanvasShape] = useState<'circle' | 'square' | 'triangle'>('circle');
   const [brand, setBrand] = useState<IBCType>({ name: '', id: '' });
@@ -100,6 +116,8 @@ const useProductSubmit = () => {
       formData.append(`sizes[${index}][price]`, `${item.price}`);
       formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
       formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
+      formData.append(`sizes[${index}][outerScaleFactorInches]`, `${item.outerScaleFactorInches}`);
+      formData.append(`sizes[${index}][innerScaleFactorInches]`, `${item.innerScaleFactorInches}`);
     });
 
     if (productData.tags) {
@@ -190,6 +208,8 @@ const useProductSubmit = () => {
       formData.append(`sizes[${index}][price]`, `${item.price}`);
       formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
       formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
+      formData.append(`sizes[${index}][outerScaleFactorInches]`, `${item.outerScaleFactorInches}`);
+      formData.append(`sizes[${index}][innerScaleFactorInches]`, `${item.innerScaleFactorInches}`);
     });
 
     if (productData.tags) {
