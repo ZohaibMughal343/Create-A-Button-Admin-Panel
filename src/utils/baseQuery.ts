@@ -22,7 +22,7 @@ export const baseQueryWithAuthRedirect: typeof baseQuery = async (args, api, ext
     if (typeof window !== 'undefined') {
       localStorage.removeItem('token');
       localStorage.removeItem('userInfo');
-      window.location.href = '/login';
+      window.location.href = '/en/login';
     }
   }
   return result;

@@ -22,7 +22,7 @@ import Loader from '@/components/Loader';
 import SizeType from '../sizeType';
 
 const EditProductForm = ({ id }: { id: string }) => {
-  const { data: productData, isError, isLoading } = useGetProductQuery(id);
+  const { data: productData, isLoading, isError, error } = useGetProductQuery(id);
 
   const {
     handleSubmit,

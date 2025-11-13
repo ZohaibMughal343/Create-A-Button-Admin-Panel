@@ -44,7 +44,7 @@ import GlobalFontUpload from '../globalFontUpload';
 import FontTags from '../fontTags';
 
 const FontTable = () => {
-  const { data: fonts, isError, isLoading } = useGetAllFontsQuery();
+  const { data: fonts, isLoading, isError, error } = useGetAllFontsQuery();
   const [deleteFont, {}] = useDeleteFontMutation();
 
   const [globalFilter, setGlobalFilter] = useState<string>('');

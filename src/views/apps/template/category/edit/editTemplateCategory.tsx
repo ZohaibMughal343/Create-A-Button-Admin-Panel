@@ -1,17 +1,17 @@
-'use client'
-import React from 'react'
-import CustomTextField from '@/@core/components/mui/TextField'
-import ErrorMsg from '@/components/common/error-msg'
-import { Box, Button, Card, CardContent, Skeleton, Typography } from '@mui/material'
-import useTemplateCategorySubmit from '@/hooks/useTemplateCategorySubmit'
-import { useGetTemplateCategoryQuery } from '@/redux-store/services/templateCategory'
-import Loader from '@/components/Loader'
+'use client';
+import React from 'react';
+import CustomTextField from '@/@core/components/mui/TextField';
+import ErrorMsg from '@/components/common/error-msg';
+import { Box, Button, Card, CardContent, Skeleton, Typography } from '@mui/material';
+import useTemplateCategorySubmit from '@/hooks/useTemplateCategorySubmit';
+import { useGetTemplateCategoryQuery } from '@/redux-store/services/templateCategory';
+import Loader from '@/components/Loader';
 
 const EditTemplateCategory = ({ id }: { id: string }) => {
-  const { data: categoryData, isError, isLoading } = useGetTemplateCategoryQuery(id)
+  const { data: categoryData, isLoading, isError, error } = useGetTemplateCategoryQuery(id);
 
   const { errors, register, handleSubmit, handleSubmitEditCategory, editTemplateCategoryLoading } =
-    useTemplateCategorySubmit()
+    useTemplateCategorySubmit();
 
   if (isLoading) {
     return (
@@ -23,7 +23,7 @@ const EditTemplateCategory = ({ id }: { id: string }) => {
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
       </Card>
-    )
+    );
   }
 
   if (isError) {
@@ -38,13 +38,15 @@ const EditTemplateCategory = ({ id }: { id: string }) => {
         <CardContent className='flex items-center h-[50px]'>
           <Box>
             <Typography variant='h6' color='error.main'>
-              Network error — Please check your internet connection.
+              {error && typeof error === 'object' && 'status' in error
+                ? ((error.data as any)?.message ?? (error.data as any)?.error ?? 'An unexpected error occurred.')
+                : 'Network error — Please check your internet connection.'}
             </Typography>
             <Typography variant='body2' color='text.secondary'></Typography>
           </Box>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   return (
@@ -88,7 +90,7 @@ const EditTemplateCategory = ({ id }: { id: string }) => {
         </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default EditTemplateCategory
+export default EditTemplateCategory;

@@ -44,7 +44,7 @@ import Loader from '@/components/Loader';
 import ImageTags from '../imageTags';
 
 const ImageTables = () => {
-  const { data: images, isError, isLoading } = useGetAllImagesQuery();
+  const { data: images, isLoading, isError, error } = useGetAllImagesQuery();
   const [deleteImage, {}] = useDeleteImageMutation();
 
   const [globalFilter, setGlobalFilter] = useState<string>('');

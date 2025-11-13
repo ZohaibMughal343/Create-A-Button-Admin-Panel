@@ -10,7 +10,7 @@ import ErrorMsg from '@/components/common/error-msg';
 import FontTags from '../fontTags';
 
 const EditFont = ({ id }: { id: string }) => {
-  const { data: fontData, isError, isLoading } = useGetFontQuery(id);
+  const { data: fontData, isLoading, isError, error } = useGetFontQuery(id);
 
   const {
     errors,

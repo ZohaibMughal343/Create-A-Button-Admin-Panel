@@ -12,7 +12,7 @@ import TemplateJsonFile from '../../globalJsonUpload';
 import Loader from '@/components/Loader';
 
 const EditTemplate = ({ id }: { id: string }) => {
-  const { data: templateData, isError, isLoading } = useGetTemplateQuery(id);
+  const { data: templateData, isLoading, isError, error } = useGetTemplateQuery(id);
 
   const {
     errors,
@@ -72,7 +72,9 @@ const EditTemplate = ({ id }: { id: string }) => {
         <CardContent className='flex items-center h-[50px]'>
           <Box>
             <Typography variant='h6' color='error.main'>
-              Network error — Please check your internet connection.
+              {error && typeof error === 'object' && 'status' in error
+                ? ((error.data as any)?.message ?? (error.data as any)?.error ?? 'An unexpected error occurred.')
+                : 'Network error — Please check your internet connection.'}
             </Typography>
             <Typography variant='body2' color='text.secondary'></Typography>
           </Box>

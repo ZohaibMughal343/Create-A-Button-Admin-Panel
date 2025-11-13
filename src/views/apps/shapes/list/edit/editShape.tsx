@@ -11,7 +11,7 @@ import Loader from '@/components/Loader';
 import ShapeTags from '../../shapeTags';
 
 const EditShape = ({ id }: { id: string }) => {
-  const { data: shapeData, isError, isLoading } = useGetShapeQuery(id);
+  const { data: shapeData, isLoading, isError, error } = useGetShapeQuery(id);
 
   const {
     errors,

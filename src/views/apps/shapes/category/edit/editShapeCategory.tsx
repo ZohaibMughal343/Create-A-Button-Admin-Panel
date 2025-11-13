@@ -8,7 +8,7 @@ import { useGetShapeCategoryQuery } from '@/redux-store/services/shapeCategory';
 import Loader from '@/components/Loader';
 
 const EditShapeCategory = ({ id }: { id: string }) => {
-  const { data: categoryData, isError, isLoading } = useGetShapeCategoryQuery(id);
+  const { data: categoryData, isLoading, isError, error } = useGetShapeCategoryQuery(id);
 
   const { errors, register, handleSubmit, handleSubmitEditCategory, editShapeCategoryLoading } =
     useShapeCategorySubmit();
@@ -38,7 +38,9 @@ const EditShapeCategory = ({ id }: { id: string }) => {
         <CardContent className='flex items-center h-[50px]'>
           <Box>
             <Typography variant='h6' color='error.main'>
-              Network error — Please check your internet connection.
+              {error && typeof error === 'object' && 'status' in error
+                ? ((error.data as any)?.message ?? (error.data as any)?.error ?? 'An unexpected error occurred.')
+                : 'Network error — Please check your internet connection.'}
             </Typography>
             <Typography variant='body2' color='text.secondary'></Typography>
           </Box>

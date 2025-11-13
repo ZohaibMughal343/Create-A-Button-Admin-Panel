@@ -10,7 +10,7 @@ import Loader from '@/components/Loader';
 import ImageTags from '../imageTags';
 
 const EditImage = ({ id }: { id: string }) => {
-  const { data: imageData, isError, isLoading } = useGetImageQuery(id);
+  const { data: imageData, isLoading, isError, error } = useGetImageQuery(id);
 
   const {
     errors,

@@ -1,17 +1,17 @@
-'use client'
-import React from 'react'
-import useCategorySubmit from '@/hooks/useCategorySubmit'
-import CategoryTables from '../add/categoryTables'
-import CategoryImgUpload from '../globalImgUpload'
-import CategoryChildren from '../categoryChildren'
-import { useGetCategoryQuery } from '@/redux-store/services/category'
-import CustomTextField from '@/@core/components/mui/TextField'
-import ErrorMsg from '@/components/common/error-msg'
-import { Box, Button, Card, CardContent, Skeleton, Typography } from '@mui/material'
-import Loader from '@/components/Loader'
+'use client';
+import React from 'react';
+import useCategorySubmit from '@/hooks/useCategorySubmit';
+import CategoryTables from '../add/categoryTables';
+import CategoryImgUpload from '../globalImgUpload';
+import CategoryChildren from '../categoryChildren';
+import { useGetCategoryQuery } from '@/redux-store/services/category';
+import CustomTextField from '@/@core/components/mui/TextField';
+import ErrorMsg from '@/components/common/error-msg';
+import { Box, Button, Card, CardContent, Skeleton, Typography } from '@mui/material';
+import Loader from '@/components/Loader';
 
 const EditCategory = ({ id }: { id: string }) => {
-  const { data: categoryData, isError, isLoading } = useGetCategoryQuery(id)
+  const { data: categoryData, isLoading, isError, error } = useGetCategoryQuery(id);
 
   const {
     errors,
@@ -26,7 +26,7 @@ const EditCategory = ({ id }: { id: string }) => {
     isSubmitted,
     handleSubmitEditCategory,
     editCategoryLoading
-  } = useCategorySubmit()
+  } = useCategorySubmit();
 
   if (isLoading) {
     return (
@@ -38,7 +38,7 @@ const EditCategory = ({ id }: { id: string }) => {
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
         <Skeleton variant='rounded' className='w-full mt-4' height={35} />
       </Card>
-    )
+    );
   }
 
   if (isError) {
@@ -53,13 +53,15 @@ const EditCategory = ({ id }: { id: string }) => {
         <CardContent className='flex items-center h-[50px]'>
           <Box>
             <Typography variant='h6' color='error.main'>
-              Network error — Please check your internet connection.
+              {error && typeof error === 'object' && 'status' in error
+                ? ((error.data as any)?.message ?? (error.data as any)?.error ?? 'An unexpected error occurred.')
+                : 'Network error — Please check your internet connection.'}
             </Typography>
             <Typography variant='body2' color='text.secondary'></Typography>
           </Box>
         </CardContent>
       </Card>
-    )
+    );
   }
 
   return (
@@ -117,7 +119,7 @@ const EditCategory = ({ id }: { id: string }) => {
         </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default EditCategory
+export default EditCategory;
