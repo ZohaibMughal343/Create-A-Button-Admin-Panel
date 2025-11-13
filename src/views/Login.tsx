@@ -1,57 +1,57 @@
-'use client'
+'use client';
 
 // React Imports
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
 
 // Next Imports
-import Link from 'next/link'
-import { useParams, useRouter, useSearchParams } from 'next/navigation'
+import Link from 'next/link';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 
 // MUI Imports
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { styled, useTheme } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
-import IconButton from '@mui/material/IconButton'
-import InputAdornment from '@mui/material/InputAdornment'
-import Checkbox from '@mui/material/Checkbox'
-import Button from '@mui/material/Button'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Divider from '@mui/material/Divider'
-import Alert from '@mui/material/Alert'
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { styled, useTheme } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
+import Checkbox from '@mui/material/Checkbox';
+import Button from '@mui/material/Button';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Divider from '@mui/material/Divider';
+import Alert from '@mui/material/Alert';
 
 // Third-party Imports
-import { signIn } from 'next-auth/react'
-import { Controller, useForm } from 'react-hook-form'
-import { valibotResolver } from '@hookform/resolvers/valibot'
-import { email, object, minLength, string, pipe, nonEmpty } from 'valibot'
-import type { SubmitHandler } from 'react-hook-form'
-import type { InferInput } from 'valibot'
-import classnames from 'classnames'
+import { signIn } from 'next-auth/react';
+import { Controller, useForm } from 'react-hook-form';
+import { valibotResolver } from '@hookform/resolvers/valibot';
+import { email, object, minLength, string, pipe, nonEmpty } from 'valibot';
+import type { SubmitHandler } from 'react-hook-form';
+import type { InferInput } from 'valibot';
+import classnames from 'classnames';
 
 // Type Imports
-import type { SystemMode } from '@core/types'
-import type { Locale } from '@/configs/i18n'
+import type { SystemMode } from '@core/types';
+import type { Locale } from '@/configs/i18n';
 
 // Component Imports
-import Logo from '@components/layout/shared/Logo'
-import CustomTextField from '@core/components/mui/TextField'
+import Logo from '@components/layout/shared/Logo';
+import CustomTextField from '@core/components/mui/TextField';
 
 // Config Imports
-import themeConfig from '@configs/themeConfig'
+import themeConfig from '@configs/themeConfig';
 
 // Hook Imports
-import { useImageVariant } from '@core/hooks/useImageVariant'
-import { useSettings } from '@core/hooks/useSettings'
+import { useImageVariant } from '@core/hooks/useImageVariant';
+import { useSettings } from '@core/hooks/useSettings';
 
 // Util Imports
-import { getLocalizedUrl } from '@/utils/i18n'
-import { useLoginMutation, useSignupWithGoogleMutation } from '@/redux-store/services/auth'
+import { getLocalizedUrl } from '@/utils/i18n';
+import { useLoginMutation, useSignupWithGoogleMutation } from '@/redux-store/services/auth';
 
-import { toast } from 'react-toastify'
-import { signInWithPopup } from 'firebase/auth'
-import { auth, provider } from '@/utils/firebase'
-import Loader from '@/components/Loader'
-import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler'
+import { toast } from 'react-toastify';
+import { signInWithPopup } from 'firebase/auth';
+import { auth, provider } from '@/utils/firebase';
+import Loader from '@/components/Loader';
+import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
 
 // Styled Custom Components
 const LoginIllustration = styled('img')(({ theme }) => ({
@@ -66,7 +66,7 @@ const LoginIllustration = styled('img')(({ theme }) => ({
   [theme.breakpoints.down('lg')]: {
     maxBlockSize: 450
   }
-}))
+}));
 
 const MaskImg = styled('img')({
   blockSize: 'auto',
@@ -75,14 +75,14 @@ const MaskImg = styled('img')({
   position: 'absolute',
   insetBlockEnd: 0,
   zIndex: -1
-})
+});
 
 type ErrorType = {
-  message: string[]
-}
-type ApiError = { data: { message: string } } | { data: string }
+  message: string[];
+};
+type ApiError = { data: { message: string } } | { data: string };
 
-type FormData = InferInput<typeof schema>
+type FormData = InferInput<typeof schema>;
 
 const schema = object({
   email: pipe(string(), minLength(1, 'This field is required'), email('Email is invalid')),
@@ -91,31 +91,31 @@ const schema = object({
     nonEmpty('This field is required'),
     minLength(5, 'Password must be at least 5 characters long')
   )
-})
+});
 
 const Login = ({ mode }: { mode: SystemMode }) => {
   // States
-  const [isPasswordShown, setIsPasswordShown] = useState(false)
-  const [errorState, setErrorState] = useState<ErrorType | null>(null)
+  const [isPasswordShown, setIsPasswordShown] = useState(false);
+  const [errorState, setErrorState] = useState<ErrorType | null>(null);
 
   // Vars
-  const darkImg = '/images/pages/auth-mask-dark.png'
-  const lightImg = '/images/pages/auth-mask-light.png'
-  const darkIllustration = '/images/illustrations/auth/v2-login-dark.png'
-  const lightIllustration = '/images/illustrations/auth/v2-login-light.png'
-  const borderedDarkIllustration = '/images/illustrations/auth/v2-login-dark-border.png'
-  const borderedLightIllustration = '/images/illustrations/auth/v2-login-light-border.png'
+  const darkImg = '/images/pages/auth-mask-dark.png';
+  const lightImg = '/images/pages/auth-mask-light.png';
+  const darkIllustration = '/images/illustrations/auth/v2-login-dark.png';
+  const lightIllustration = '/images/illustrations/auth/v2-login-light.png';
+  const borderedDarkIllustration = '/images/illustrations/auth/v2-login-dark-border.png';
+  const borderedLightIllustration = '/images/illustrations/auth/v2-login-light-border.png';
 
   // Hooks
-  const router = useRouter()
-  const { lang: locale } = useParams()
-  const { settings } = useSettings()
-  const theme = useTheme()
-  const hidden = useMediaQuery(theme.breakpoints.down('md'))
-  const authBackground = useImageVariant(mode, lightImg, darkImg)
-  const [Login, { isLoading, error }] = useLoginMutation()
-  const { handleQueryError } = useQueryErrorHandler()
-  const [signupWithGoogle] = useSignupWithGoogleMutation()
+  const router = useRouter();
+  const { lang: locale } = useParams();
+  const { settings } = useSettings();
+  const theme = useTheme();
+  const hidden = useMediaQuery(theme.breakpoints.down('md'));
+  const authBackground = useImageVariant(mode, lightImg, darkImg);
+  const [Login, { isLoading, error }] = useLoginMutation();
+  const { handleQueryError } = useQueryErrorHandler();
+  const [signupWithGoogle] = useSignupWithGoogleMutation();
 
   const {
     control,
@@ -127,7 +127,7 @@ const Login = ({ mode }: { mode: SystemMode }) => {
       email: '',
       password: ''
     }
-  })
+  });
 
   const characterIllustration = useImageVariant(
     mode,
@@ -135,67 +135,67 @@ const Login = ({ mode }: { mode: SystemMode }) => {
     darkIllustration,
     borderedLightIllustration,
     borderedDarkIllustration
-  )
+  );
 
-  const handleClickShowPassword = () => setIsPasswordShown(show => !show)
+  const handleClickShowPassword = () => setIsPasswordShown(show => !show);
 
   const onSubmit: SubmitHandler<FormData> = async (data: FormData) => {
     try {
-      const apiResponse = await Login(data).unwrap()
+      const apiResponse = await Login(data).unwrap();
 
       if (apiResponse) {
         if (apiResponse?.role === 'Admin') {
-          toast.success('LoggedIn successfully')
-          router.push('/dashboard')
-          localStorage.setItem('user', JSON.stringify(apiResponse))
+          toast.success('LoggedIn successfully');
+          router.push('/dashboard');
+          localStorage.setItem('userInfo', JSON.stringify(apiResponse));
         }
       }
     } catch (err: any) {
-      const error: ApiError = err as ApiError
+      const error: ApiError = err as ApiError;
       if (typeof error.data === 'string') {
         setErrorState({
           message: error.data ? [error.data] : ['Login failed, please try again.']
-        })
+        });
       } else {
         setErrorState({
           message: error.data?.message ? [error.data.message] : ['Login failed, please try again.']
-        })
+        });
       }
     }
-  }
+  };
 
   const loginWithGoogle = async () => {
     try {
-      const result = await signInWithPopup(auth, provider)
-      const user = result.user
-      console.log('User signed in with Google:', user)
-      const idToken = await user.getIdToken()
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      console.log('User signed in with Google:', user);
+      const idToken = await user.getIdToken();
 
-      const res = await signupWithGoogle({ idToken })
+      const res = await signupWithGoogle({ idToken });
 
       if ('error' in res) {
         if ('data' in res?.error!) {
-          const errorData = res.error.data as { message?: string }
+          const errorData = res.error.data as { message?: string };
           if (typeof errorData.message === 'string') {
-            toast.error(errorData.message)
+            toast.error(errorData.message);
           }
         }
       } else {
-        toast.success('Successfully Authenticated with Google')
-        router.push('/dashboard')
-        localStorage.setItem('user', JSON.stringify(res.data))
+        toast.success('Successfully Authenticated with Google');
+        router.push('/dashboard');
+        localStorage.setItem('userInfo', JSON.stringify(res.data));
       }
     } catch (err) {
-      toast.error('Google login failed')
-      console.error(err)
+      toast.error('Google login failed');
+      console.error(err);
     }
-  }
+  };
 
   useEffect(() => {
     if (!!error) {
-      handleQueryError(error)
+      handleQueryError(error);
     }
-  }, [error])
+  }, [error]);
 
   return (
     <div className='flex bs-full justify-center'>
@@ -245,8 +245,8 @@ const Login = ({ mode }: { mode: SystemMode }) => {
                   label='Email'
                   placeholder='Enter your email'
                   onChange={e => {
-                    field.onChange(e.target.value)
-                    errorState !== null && setErrorState(null)
+                    field.onChange(e.target.value);
+                    errorState !== null && setErrorState(null);
                   }}
                   {...((errors.email || errorState !== null) && {
                     error: true,
@@ -268,8 +268,8 @@ const Login = ({ mode }: { mode: SystemMode }) => {
                   id='login-password'
                   type={isPasswordShown ? 'text' : 'password'}
                   onChange={e => {
-                    field.onChange(e.target.value)
-                    errorState !== null && setErrorState(null)
+                    field.onChange(e.target.value);
+                    errorState !== null && setErrorState(null);
                   }}
                   InputProps={{
                     endAdornment: (
@@ -318,7 +318,7 @@ const Login = ({ mode }: { mode: SystemMode }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

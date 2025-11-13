@@ -19,7 +19,7 @@ const GuestOnlyRoute = ({ children, lang }: ChildrenType & { lang: Locale }) => 
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const user = localStorage.getItem('user');
+    const user = localStorage.getItem('userInfo');
 
     if (user) {
       router.replace(getLocalizedUrl(themeConfig.homePageUrl, lang));

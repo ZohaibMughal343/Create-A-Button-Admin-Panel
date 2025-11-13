@@ -36,7 +36,7 @@ type UserType = {
 
 const AccountDetails = () => {
   // States
-  const userData = JSON.parse(localStorage.getItem('user') || '{}');
+  const userData = JSON.parse(localStorage.getItem('userInfo') || '{}');
   const { _id, name, phone, email, image, role, joiningDate, status, country, address } = userData;
 
   const [updateFormData, setUpdateFormData] = useState<UserType>({
@@ -84,7 +84,7 @@ const AccountDetails = () => {
           if (apiResponse?.role === 'Admin') {
             toast.success('Profile update successfully');
             router.push('/dashboard');
-            localStorage.setItem('user', JSON.stringify(apiResponse));
+            localStorage.setItem('userInfo', JSON.stringify(apiResponse));
           }
         }
       }

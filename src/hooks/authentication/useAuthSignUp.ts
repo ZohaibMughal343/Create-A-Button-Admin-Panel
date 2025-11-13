@@ -1,16 +1,16 @@
 // hooks/authentication/useAuthSignUp.ts
-import { SubmitHandler, useForm } from 'react-hook-form'
-import { useRegisterMutation, useSignupWithGoogleMutation } from '@/redux-store/services/auth'
-import { notifySuccess, notifyError } from '@/utils/toast'
-import { useRouter } from 'next/navigation'
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { useRegisterMutation, useSignupWithGoogleMutation } from '@/redux-store/services/auth';
+import { notifySuccess, notifyError } from '@/utils/toast';
+import { useRouter } from 'next/navigation';
 
-import { valibotResolver } from '@hookform/resolvers/valibot'
-import { object, string, minLength, email, pipe, nonEmpty, InferInput } from 'valibot'
-import { useEffect, useState } from 'react'
-import { toast } from 'react-toastify'
-import { signInWithPopup } from 'firebase/auth'
-import { auth, provider } from '@/utils/firebase'
-import { useQueryErrorHandler } from '../useQueryErrorHandler'
+import { valibotResolver } from '@hookform/resolvers/valibot';
+import { object, string, minLength, email, pipe, nonEmpty, InferInput } from 'valibot';
+import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import { signInWithPopup } from 'firebase/auth';
+import { auth, provider } from '@/utils/firebase';
+import { useQueryErrorHandler } from '../useQueryErrorHandler';
 
 const schema = object({
   name: pipe(string(), minLength(1, 'This field is required')),
@@ -20,25 +20,25 @@ const schema = object({
     nonEmpty('This field is required'),
     minLength(5, 'Password must be at least 5 characters long')
   )
-})
+});
 
 type ErrorType = {
-  message: string[]
-}
+  message: string[];
+};
 
-type ApiError = { data: { message: string } } | { data: string }
+type ApiError = { data: { message: string } } | { data: string };
 
-type FormData = InferInput<typeof schema>
+type FormData = InferInput<typeof schema>;
 
 const useAuthSignUp = () => {
-  const [register, { isLoading, isError, error }] = useRegisterMutation()
-  const [signupWithGoogle] = useSignupWithGoogleMutation()
-  const { handleQueryError } = useQueryErrorHandler()
+  const [register, { isLoading, isError, error }] = useRegisterMutation();
+  const [signupWithGoogle] = useSignupWithGoogleMutation();
+  const { handleQueryError } = useQueryErrorHandler();
 
-  const [errorState, setErrorState] = useState<ErrorType | null>(null)
+  const [errorState, setErrorState] = useState<ErrorType | null>(null);
 
   // Hooks
-  const router = useRouter()
+  const router = useRouter();
 
   const {
     control,
@@ -51,63 +51,63 @@ const useAuthSignUp = () => {
       email: '',
       password: ''
     }
-  })
+  });
 
   const onSubmit: SubmitHandler<FormData> = async (values: FormData) => {
     try {
-      const apiResponse = await register(values).unwrap()
+      const apiResponse = await register(values).unwrap();
 
       if (apiResponse) {
-        notifySuccess('Account created successfully')
-        router.push('/login')
+        notifySuccess('Account created successfully');
+        router.push('/login');
       }
     } catch (err: any) {
-      const error: ApiError = err as ApiError
+      const error: ApiError = err as ApiError;
 
       if (typeof error.data === 'string') {
         setErrorState({
           message: error.data ? [error.data] : ['Registeration failed, please try again.']
-        })
+        });
       } else {
         setErrorState({
           message: error.data?.message ? [error.data.message] : ['Registeration failed, please try again.']
-        })
+        });
       }
     }
-  }
+  };
 
   const registerWithGoogle = async () => {
     try {
-      const result = await signInWithPopup(auth, provider)
-      const user = result.user
-      console.log('User signed up with Google:', user)
-      const idToken = await user.getIdToken()
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      console.log('User signed up with Google:', user);
+      const idToken = await user.getIdToken();
 
-      const res = await signupWithGoogle({ idToken })
+      const res = await signupWithGoogle({ idToken });
 
       if ('error' in res) {
         if ('data' in res?.error!) {
-          const errorData = res.error.data as { message?: string }
+          const errorData = res.error.data as { message?: string };
           if (typeof errorData.message === 'string') {
-            toast.error(errorData.message)
+            toast.error(errorData.message);
           }
         }
       } else {
-        toast.success('Successfully Authenticated with Google')
-        router.push('/dashboard')
-        localStorage.setItem('user', JSON.stringify(res.data))
+        toast.success('Successfully Authenticated with Google');
+        router.push('/dashboard');
+        localStorage.setItem('userInfo', JSON.stringify(res.data));
       }
     } catch (err) {
-      toast.error('Google registeration failed')
-      console.error(err)
+      toast.error('Google registeration failed');
+      console.error(err);
     }
-  }
+  };
 
   useEffect(() => {
     if (!!error) {
-      handleQueryError(error)
+      handleQueryError(error);
     }
-  }, [error])
+  }, [error]);
 
   return {
     errorState,
@@ -120,7 +120,7 @@ const useAuthSignUp = () => {
     onSubmit,
     register,
     errors
-  }
-}
+  };
+};
 
-export default useAuthSignUp
+export default useAuthSignUp;

@@ -10,7 +10,7 @@ export default function AuthGuard({ children, locale }: ChildrenType & { locale:
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
 
   useEffect(() => {
-    setAuthenticated(!!(localStorage.getItem('user') || localStorage.getItem('token')));
+    setAuthenticated(!!(localStorage.getItem('userInfo') || localStorage.getItem('token')));
   }, []);
 
   if (authenticated === null) return null;
