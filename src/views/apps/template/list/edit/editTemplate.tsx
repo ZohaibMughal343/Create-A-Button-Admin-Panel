@@ -29,7 +29,7 @@ const EditTemplate = ({ id }: { id: string }) => {
     setTemplateType,
     tags,
     setTags,
-    error,
+    error: errorTags,
     setTemplateJson,
     templateJson
   } = useTemplateSubmit();
@@ -164,7 +164,7 @@ const EditTemplate = ({ id }: { id: string }) => {
               register={register}
               tags={tags}
               setTags={setTags}
-              error={error}
+              error={errorTags}
               default_value={templateData?.data?.templateTags}
             />
 
