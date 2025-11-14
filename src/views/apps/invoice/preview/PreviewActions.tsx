@@ -20,7 +20,15 @@ import SendInvoiceDrawer from '@views/apps/invoice/shared/SendInvoiceDrawer';
 // Util Imports
 import { getLocalizedUrl } from '@/utils/i18n';
 
-const PreviewActions = ({ id, onButtonClick }: { id: string; onButtonClick: () => void }) => {
+const PreviewActions = ({
+  id,
+  onButtonClick,
+  onImageClick
+}: {
+  id: string;
+  onButtonClick: () => void;
+  onImageClick: () => void;
+}) => {
   // States
   const [paymentDrawerOpen, setPaymentDrawerOpen] = useState(false);
   const [sendDrawerOpen, setSendDrawerOpen] = useState(false);
@@ -50,9 +58,9 @@ const PreviewActions = ({ id, onButtonClick }: { id: string; onButtonClick: () =
           >
             Print
           </Button>
-          {/* <Button fullWidth color='secondary' variant='tonal' className='capitalize'>
+          <Button fullWidth color='success' variant='tonal' className='capitalize' onClick={onImageClick}>
             Download
-          </Button> */}
+          </Button>
           {/* <div className='flex items-center gap-4'>
             <Button fullWidth color='secondary' variant='tonal' className='capitalize' onClick={onButtonClick}>
               Print

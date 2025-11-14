@@ -76,10 +76,10 @@ const Preview = ({ id }: { id: string }) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12} md={9}>
-        <PreviewCard invoiceData={invoiceData} onImageClick={handleImageClick} />
+        <PreviewCard invoiceData={invoiceData} onImageClick={() => {}} />
       </Grid>
       <Grid item xs={12} md={3}>
-        <PreviewActions id={id} onButtonClick={handleButtonClick} />
+        <PreviewActions id={id} onButtonClick={handleButtonClick} onImageClick={handleImageClick} />
       </Grid>
     </Grid>
   );
