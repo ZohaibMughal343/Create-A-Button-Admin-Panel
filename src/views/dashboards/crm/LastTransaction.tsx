@@ -164,9 +164,9 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
                       >
                         View
                       </Button>
-                      <Button size='small' color='secondary' variant='tonal' onClick={handlePrint}>
+                      {/* <Button size='small' color='secondary' variant='tonal' onClick={handlePrint}>
                         Print
-                      </Button>
+                      </Button> */}
                     </div>
                   </td>
                 </tr>
