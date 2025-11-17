@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Box, Typography, Button, Grid } from '@mui/material';
+import { Box, Typography, Button, Grid, Divider } from '@mui/material';
 import CustomTextField from '@/@core/components/mui/TextField';
 
 type SizeItem = {
@@ -105,6 +105,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
               />
             </Grid>
           </Grid>
+          {sizeType.length - 1 > index && <Divider sx={{ my: 4, borderBottomStyle: 'dashed', borderBottomWidth: 2 }} />}
         </Box>
       ))}
 

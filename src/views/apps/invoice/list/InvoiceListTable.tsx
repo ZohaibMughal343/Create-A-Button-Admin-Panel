@@ -226,9 +226,9 @@ const InvoiceListTable = () => {
             <Button variant='outlined' size='small' className='text-primary border-primary hover:bg-actionHover'>
               <Link href={`/${locale}/dashboard/orders/${row.original._id}`}>View</Link>
             </Button>
-            <Button size='small' color='secondary' variant='tonal' className='capitalize' onClick={handlePrint}>
+            {/* <Button size='small' color='secondary' variant='tonal' className='capitalize' onClick={handlePrint}>
               Print
-            </Button>
+            </Button> */}
           </div>
         )
       })

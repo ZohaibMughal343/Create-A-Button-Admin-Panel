@@ -56,7 +56,7 @@ const PreviewActions = ({
             startIcon={<i className='tabler-printer' />}
             onClick={onButtonClick}
           >
-            Print
+            Print Invoice
           </Button>
           <Button fullWidth color='success' variant='tonal' className='capitalize' onClick={onImageClick}>
             Download
