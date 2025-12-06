@@ -9,13 +9,32 @@ import PreviewCard from './PreviewCard';
 
 import { useGetSingleOrderQuery } from '@/redux-store/services/order';
 import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import JavascriptPDF from 'jspdf';
 
 const Preview = ({ id }: { id: string }) => {
   const { data: invoiceData, error } = useGetSingleOrderQuery(id);
   const { handleQueryError } = useQueryErrorHandler();
   console.log(invoiceData);
+
+  const [shipment, setShipment] = useState(null);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!invoiceData) return;
+    (async () => {
+      setIsLoading(true)
+      try {
+        let apiResponse: any = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${invoiceData._id}`)
+        apiResponse = await apiResponse.json()
+        setShipment(apiResponse.data);
+      } catch (err) {
+        console.error('Failed to fetch shipments:', err);
+      } finally {
+        setIsLoading(false)
+      }
+    })()
+  }, [invoiceData])
 
   // Handle Print Button Click
   const handleButtonClick = () => {
@@ -76,7 +95,7 @@ const Preview = ({ id }: { id: string }) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12} md={9}>
-        <PreviewCard invoiceData={invoiceData} onImageClick={() => {}} />
+        <PreviewCard invoiceData={invoiceData} shipmentData={shipment} onImageClick={() => { }} />
       </Grid>
       <Grid item xs={12} md={3}>
         <PreviewActions id={id} onButtonClick={handleButtonClick} onImageClick={handleImageClick} />

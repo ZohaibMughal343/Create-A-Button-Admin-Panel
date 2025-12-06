@@ -18,7 +18,7 @@ export const baseQuery = fetchBaseQuery({
 export const baseQueryWithAuthRedirect: typeof baseQuery = async (args, api, extraOptions) => {
   const result = await baseQuery(args, api, extraOptions);
 
-  if (result.error && [401, 403, 500].includes(result.error.status as number)) {
+  if (result.error && [401, 403].includes(result.error.status as number)) {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('token');
       localStorage.removeItem('userInfo');

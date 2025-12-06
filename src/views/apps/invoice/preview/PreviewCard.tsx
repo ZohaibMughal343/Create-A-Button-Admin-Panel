@@ -1,3 +1,5 @@
+"use client";
+
 // MUI Imports
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -15,9 +17,52 @@ import Logo from '@components/layout/shared/Logo';
 import tableStyles from '@core/styles/table.module.css';
 import './print.css';
 import Image from 'next/image';
-import { Order } from '@/types/apps/orderTypes';
 
-const PreviewCard = ({ invoiceData, onImageClick }: { invoiceData: Order | undefined; onImageClick: () => void }) => {
+import { Order } from '@/types/apps/orderTypes';
+import { Shipment } from '@/types/apps/shipmentTypes';
+import { Button } from '@mui/material';
+
+export const onDownloadLabel = (labelUrl: string, fileName = "purchased-label.pdf") => {
+  // try {
+  // const response = await fetch(labelUrl);
+  // window.open(labelUrl, "_blank"); // open PDF in new tab
+  // if (!response.ok) throw new Error("Failed to fetch label");
+
+  // const blob = await response.blob();
+  // const blobUrl = window.URL.createObjectURL(blob);
+
+  // const link = document.createElement("a");
+  // link.href = blobUrl;
+  // link.download = fileName;
+  // document.body.appendChild(link);
+  // link.click();
+  // link.remove();
+  // URL.revokeObjectURL(blobUrl);
+  // } catch (err) {
+  //   console.error("Label download failed:", err);
+  // }
+  const link = document.createElement("a");
+  link.href = labelUrl;
+  link.download = fileName; // <--- this only works if the server allows cross-origin downloads
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+};
+
+const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData: Order | undefined; shipmentData: Shipment | undefined; onImageClick: () => void }) => {
+  const onPurchaseLabel = async () => {
+    try {
+      const response = await fetch(`http://localhost:5000/api/v1/shipments/${shipmentData?.easypost_shipment_id}/purchase/${shipmentData?.selected_rate?.rate_id}`, {
+        method: 'GET',
+      });
+      if (!response.ok) throw new Error("Failed to purchase label");
+      const apiResponse = await response.json();
+      onDownloadLabel(apiResponse.data.label_url)
+      console.log("Label purchased:", apiResponse);
+    } catch (err) {
+      console.error("Purchase label failed:", err);
+    }
+  }
   return (
     <Card className='previewCard'>
       <CardContent className='sm:!p-12'>
@@ -150,6 +195,143 @@ const PreviewCard = ({ invoiceData, onImageClick }: { invoiceData: Order | undef
               It was a pleasure working with you and your team. We hope you will keep us in mind for future projects.
             </Typography>
           </Grid>
+          {shipmentData && (
+            <>
+              <Grid item xs={12}><Divider className='my-6' /></Grid>
+              <Grid item xs={12}>
+                <Typography variant='h5' className='font-medium'>Shipment Details</Typography>
+              </Grid>
+
+
+              <Grid item xs={12}>
+                <Grid container spacing={6}>
+
+                  <Grid item xs={12} sm={6}>
+                    <Typography className='font-medium' color='text.primary'>Ship To:</Typography>
+                    <div className='mt-2'>
+                      <Typography>{shipmentData.to_address.name}</Typography>
+                      <Typography>{shipmentData.to_address.street1}</Typography>
+                      {shipmentData.to_address.street2 && <Typography>{shipmentData.to_address.street2}</Typography>}
+                      <Typography>{`${shipmentData.to_address.city}, ${shipmentData.to_address.zip}, ${shipmentData.to_address.country}`}</Typography>
+                      {shipmentData.to_address.phone && <Typography>{shipmentData.to_address.phone}</Typography>}
+                    </div>
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <Typography className='font-medium' color='text.primary'>Ship From:</Typography>
+                    <div className='mt-2'>
+                      <Typography>{shipmentData.from_address?.name}</Typography>
+                      <Typography>{shipmentData.from_address?.street1}</Typography>
+                      {shipmentData.from_address?.street2 && (<Typography>{shipmentData.from_address.street2}</Typography>)}
+                      <Typography>{`${shipmentData.from_address?.city}, ${shipmentData.from_address?.zip}, ${shipmentData.from_address?.country}`}</Typography>
+                      {shipmentData.from_address?.phone && <Typography>{shipmentData.from_address.phone}</Typography>}
+                    </div>
+                  </Grid>
+                </Grid>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography className='font-medium' color='text.primary'>Parcels:</Typography>
+                <div className='overflow-x-auto border rounded mt-3'>
+                  <table className='min-w-full text-sm'>
+                    <thead className='bg-muted'>
+                      <tr>
+                        <th className='p-3 text-left'>Length</th>
+                        <th className='p-3 text-left'>Width</th>
+                        <th className='p-3 text-left'>Height</th>
+                        <th className='p-3 text-left'>Weight</th>
+                        <th className='p-3 text-left'>Package</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {shipmentData.parcels.map((p, i) => (
+                        <tr key={i} className='border-t'>
+                          <td className='p-3'>{p.length || '-'}</td>
+                          <td className='p-3'>{p.width || '-'}</td>
+                          <td className='p-3'>{p.height || '-'}</td>
+                          <td className='p-3'>{p.weight}</td>
+                          <td className='p-3'>{p.predefined_package || '-'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Grid>
+
+              {shipmentData.selected_rate && (
+                <Grid item xs={12}>
+                  <Typography className='font-medium' color='text.primary'>Selected Rate:</Typography>
+
+
+                  <div className='mt-3 border rounded p-4'>
+                    <div className='flex justify-between'>
+                      <Typography>Carrier:</Typography>
+                      <Typography>{shipmentData.selected_rate.carrier}</Typography>
+                    </div>
+                    <div className='flex justify-between'>
+                      <Typography>Service:</Typography>
+                      <Typography>{shipmentData.selected_rate.service}</Typography>
+                    </div>
+                    <div className='flex justify-between'>
+                      <Typography>Cost:</Typography>
+                      <Typography>${shipmentData.selected_rate.shipment_cost}</Typography>
+                    </div>
+                    <div className='flex justify-between'>
+                      <Typography>Est. Days:</Typography>
+                      <Typography>{shipmentData.selected_rate.estimated_days}</Typography>
+                    </div>
+                  </div>
+                </Grid>
+              )}
+
+              {(shipmentData.tracking_number || shipmentData.tracking_url) && (
+                <Grid item xs={12}>
+                  <Typography className='font-medium' color='text.primary'>Tracking:</Typography>
+
+
+                  <div className='mt-3 border rounded p-4'>
+                    {shipmentData.tracking_number && (
+                      <div className='flex justify-between'>
+                        <Typography>Tracking Number:</Typography>
+                        <Typography>{shipmentData.tracking_number}</Typography>
+                      </div>
+                    )}
+
+
+                    {shipmentData.tracking_url && (
+                      <div className='flex justify-between'>
+                        <Typography>URL:</Typography>
+                        <a href={shipmentData.tracking_url} target='_blank' className='text-primary underline'>View Tracking</a>
+                      </div>
+                    )}
+                  </div>
+                </Grid>
+              )}
+
+              {shipmentData.label_url && (
+                <Grid item xs={12}>
+                  <Typography className='font-medium' color='text.primary'>Label:</Typography>
+
+
+                  <div className='mt-3'>
+                    <a href={shipmentData.label_url} target='_blank' className='text-primary underline'>Download Label ({shipmentData.label_format})</a>
+                  </div>
+                </Grid>
+              )}
+
+
+              {shipmentData.notes && (
+                <Grid item xs={12}>
+                  <Typography className='font-medium' color='text.primary'>Shipment Notes:</Typography>
+                  <Typography className='mt-2'>{shipmentData.notes}</Typography>
+                </Grid>
+              )}
+
+              <Grid item xs={12}>
+                <Button variant='contained' fullWidth onClick={() => onPurchaseLabel()}>
+                  Purchase Label
+                </Button>
+              </Grid>
+            </>
+          )}
         </Grid>
       </CardContent>
     </Card>

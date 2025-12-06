@@ -8,7 +8,7 @@ import InvoiceListTable from './InvoiceListTable'
 import InvoiceCard from './InvoiceCard'
 
 const InvoiceList = () => {
-  
+
   return (
     <Grid container spacing={6}>
 
@@ -16,7 +16,7 @@ const InvoiceList = () => {
         <InvoiceCard />
       </Grid>
       <Grid item xs={12}>
-        <InvoiceListTable  />
+        <InvoiceListTable />
       </Grid>
     </Grid>
   )
