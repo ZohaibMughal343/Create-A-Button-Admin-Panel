@@ -312,7 +312,11 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
 
 
                   <div className='mt-3'>
-                    <a href={shipmentData.label_url} target='_blank' className='text-primary underline'>Download Label ({shipmentData.label_format})</a>
+                    <Grid item xs={12}>
+                      <Button variant='contained' fullWidth onClick={() => onPurchaseLabel()}>
+                        <a href={shipmentData.label_url} target='_blank' className='underline'>Download Label ({shipmentData.label_format})</a>
+                      </Button>
+                    </Grid>
                   </div>
                 </Grid>
               )}
@@ -324,12 +328,6 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
                   <Typography className='mt-2'>{shipmentData.notes}</Typography>
                 </Grid>
               )}
-
-              <Grid item xs={12}>
-                <Button variant='contained' fullWidth onClick={() => onPurchaseLabel()}>
-                  Purchase Label
-                </Button>
-              </Grid>
             </>
           )}
         </Grid>
