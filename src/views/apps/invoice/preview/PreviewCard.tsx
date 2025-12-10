@@ -57,7 +57,7 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
   const onPurchaseLabel = async () => {
     setIsLoading(true)
     try {
-      let response = await fetch(`http://localhost:5000/api/v1/shipments/${shipmentData?.easypost_shipment_id}/purchase/${shipmentData?.selected_rate?.rate_id}`, {
+      let response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${shipmentData?.easypost_shipment_id}/purchase/${shipmentData?.selected_rate?.rate_id}`, {
         method: 'GET',
       });
       if (!response.ok) throw new Error("Failed to purchase label");
