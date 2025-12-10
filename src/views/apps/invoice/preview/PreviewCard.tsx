@@ -21,6 +21,8 @@ import Image from 'next/image';
 import { Order } from '@/types/apps/orderTypes';
 import { Shipment } from '@/types/apps/shipmentTypes';
 import { Button } from '@mui/material';
+import { useState } from 'react';
+import Loader from '@/components/Loader';
 
 export const onDownloadLabel = (labelUrl: string, fileName = "purchased-label.pdf") => {
   // try {
@@ -50,17 +52,22 @@ export const onDownloadLabel = (labelUrl: string, fileName = "purchased-label.pd
 };
 
 const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData: Order | undefined; shipmentData: Shipment | undefined; onImageClick: () => void }) => {
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
   const onPurchaseLabel = async () => {
+    setIsLoading(true)
     try {
-      const response = await fetch(`http://localhost:5000/api/v1/shipments/${shipmentData?.easypost_shipment_id}/purchase/${shipmentData?.selected_rate?.rate_id}`, {
+      let response = await fetch(`http://localhost:5000/api/v1/shipments/${shipmentData?.easypost_shipment_id}/purchase/${shipmentData?.selected_rate?.rate_id}`, {
         method: 'GET',
       });
       if (!response.ok) throw new Error("Failed to purchase label");
-      const apiResponse = await response.json();
+      const apiResponse: any = await response.json();
       onDownloadLabel(apiResponse.data.label_url)
       console.log("Label purchased:", apiResponse);
     } catch (err) {
       console.error("Purchase label failed:", err);
+    } finally {
+      setIsLoading(false)
     }
   }
   return (
@@ -169,7 +176,7 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
                 </div>
                 <div className='flex justify-between'>
                   <Typography>Shipping:</Typography>
-                  <Typography>${invoiceData?.shippingCost}</Typography>
+                  <Typography>${shipmentData?.selected_rate?.shipment_cost}</Typography>
                 </div>
                 <div className='flex justify-between'>
                   <Typography>Discount:</Typography>
@@ -178,7 +185,7 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
                 <Divider className='my-2' />
                 <div className='flex justify-between font-medium'>
                   <Typography>Total:</Typography>
-                  <Typography>${invoiceData?.totalAmount}</Typography>
+                  <Typography>${(Number(invoiceData?.totalAmount || 0) + Number(shipmentData?.selected_rate?.shipment_cost || 0)).toFixed(2)}</Typography>
                 </div>
               </div>
             </div>
@@ -310,16 +317,32 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
                 <Grid item xs={12}>
                   <Typography className='font-medium' color='text.primary'>Label:</Typography>
 
-
                   <div className='mt-3'>
                     <Grid item xs={12}>
-                      <Button variant='contained' fullWidth onClick={() => onPurchaseLabel()}>
+                      <Button variant='contained' fullWidth>
                         <a href={shipmentData.label_url} target='_blank' className='underline'>Download Label ({shipmentData.label_format})</a>
                       </Button>
                     </Grid>
                   </div>
                 </Grid>
               )}
+
+              {!shipmentData.label_url && (
+                <Grid item xs={12}>
+                  <Typography className='font-medium' color='text.primary'>Label:</Typography>
+
+                  <div className='mt-3'>
+                    <Grid item xs={12}>
+                      <Button variant='contained' fullWidth onClick={() => onPurchaseLabel()}>
+                        <Loader loading={isLoading}>
+                          <a className='underline'>Download Label</a>
+                        </Loader>
+                      </Button>
+                    </Grid>
+                  </div>
+                </Grid>
+              )}
+
 
 
               {shipmentData.notes && (
