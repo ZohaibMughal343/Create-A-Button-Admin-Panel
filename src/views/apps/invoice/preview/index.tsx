@@ -7,6 +7,9 @@ import Grid from '@mui/material/Grid';
 import PreviewActions from './PreviewActions';
 import PreviewCard from './PreviewCard';
 
+// Type Imports
+import type { Shipment } from '@/types/apps/shipmentTypes';
+
 import { useGetSingleOrderQuery } from '@/redux-store/services/order';
 import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
 import { useEffect, useState } from 'react';
@@ -15,26 +18,25 @@ import JavascriptPDF from 'jspdf';
 const Preview = ({ id }: { id: string }) => {
   const { data: invoiceData, error } = useGetSingleOrderQuery(id);
   const { handleQueryError } = useQueryErrorHandler();
-  console.log(invoiceData);
 
-  const [shipment, setShipment] = useState(null);
+  const [shipment, setShipment] = useState<Shipment | undefined>(undefined);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (!invoiceData) return;
     (async () => {
-      setIsLoading(true)
+      setIsLoading(true);
       try {
-        let apiResponse: any = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${invoiceData._id}`)
-        apiResponse = await apiResponse.json()
+        let apiResponse: any = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${invoiceData._id}`);
+        apiResponse = await apiResponse.json();
         setShipment(apiResponse.data);
       } catch (err) {
         console.error('Failed to fetch shipments:', err);
       } finally {
-        setIsLoading(false)
+        setIsLoading(false);
       }
-    })()
-  }, [invoiceData])
+    })();
+  }, [invoiceData]);
 
   // Handle Print Button Click
   const handleButtonClick = () => {
@@ -98,7 +100,7 @@ const Preview = ({ id }: { id: string }) => {
         <PreviewCard invoiceData={invoiceData} shipmentData={shipment} onImageClick={() => { }} />
       </Grid>
       <Grid item xs={12} md={3}>
-        <PreviewActions id={id} onButtonClick={handleButtonClick} onImageClick={handleImageClick} />
+        <PreviewActions id={id} shipmentData={shipment} onButtonClick={handleButtonClick} onImageClick={handleImageClick} />
       </Grid>
     </Grid>
   );

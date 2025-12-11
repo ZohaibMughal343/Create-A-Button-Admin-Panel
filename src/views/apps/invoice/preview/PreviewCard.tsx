@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 // MUI Imports
 import Card from '@mui/material/Card';
@@ -9,67 +9,28 @@ import Divider from '@mui/material/Divider';
 
 // Type Imports
 import type { InvoiceType } from '@/types/apps/invoiceTypes';
+import type { Order } from '@/types/apps/orderTypes';
+import type { Shipment } from '@/types/apps/shipmentTypes';
 
 // Component Imports
 import Logo from '@components/layout/shared/Logo';
 
 // Style Imports
 import tableStyles from '@core/styles/table.module.css';
-import './print.css';
 import Image from 'next/image';
 
-import { Order } from '@/types/apps/orderTypes';
-import { Shipment } from '@/types/apps/shipmentTypes';
-import { Button } from '@mui/material';
-import { useState } from 'react';
-import Loader from '@/components/Loader';
+// @ts-ignore
+import './print.css';
 
-export const onDownloadLabel = (labelUrl: string, fileName = "purchased-label.pdf") => {
-  // try {
-  // const response = await fetch(labelUrl);
-  // window.open(labelUrl, "_blank"); // open PDF in new tab
-  // if (!response.ok) throw new Error("Failed to fetch label");
-
-  // const blob = await response.blob();
-  // const blobUrl = window.URL.createObjectURL(blob);
-
-  // const link = document.createElement("a");
-  // link.href = blobUrl;
-  // link.download = fileName;
-  // document.body.appendChild(link);
-  // link.click();
-  // link.remove();
-  // URL.revokeObjectURL(blobUrl);
-  // } catch (err) {
-  //   console.error("Label download failed:", err);
-  // }
-  const link = document.createElement("a");
-  link.href = labelUrl;
-  link.download = fileName; // <--- this only works if the server allows cross-origin downloads
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-};
-
-const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData: Order | undefined; shipmentData: Shipment | undefined; onImageClick: () => void }) => {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-
-  const onPurchaseLabel = async () => {
-    setIsLoading(true)
-    try {
-      let response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${shipmentData?.easypost_shipment_id}/purchase/${shipmentData?.selected_rate?.rate_id}`, {
-        method: 'GET',
-      });
-      if (!response.ok) throw new Error("Failed to purchase label");
-      const apiResponse: any = await response.json();
-      onDownloadLabel(apiResponse.data.label_url)
-      console.log("Label purchased:", apiResponse);
-    } catch (err) {
-      console.error("Purchase label failed:", err);
-    } finally {
-      setIsLoading(false)
-    }
-  }
+const PreviewCard = ({
+  invoiceData,
+  shipmentData,
+  onImageClick
+}: {
+  invoiceData: Order | undefined;
+  shipmentData: Shipment | undefined;
+  onImageClick: () => void;
+}) => {
   return (
     <Card className='previewCard'>
       <CardContent className='sm:!p-12'>
@@ -185,7 +146,12 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
                 <Divider className='my-2' />
                 <div className='flex justify-between font-medium'>
                   <Typography>Total:</Typography>
-                  <Typography>${(Number(invoiceData?.totalAmount || 0) + Number(shipmentData?.selected_rate?.shipment_cost || 0)).toFixed(2)}</Typography>
+                  <Typography>
+                    $
+                    {(
+                      Number(invoiceData?.totalAmount || 0) + Number(shipmentData?.selected_rate?.shipment_cost || 0)
+                    ).toFixed(2)}
+                  </Typography>
                 </div>
               </div>
             </div>
@@ -203,18 +169,22 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
             </Typography>
           </Grid>
           {shipmentData && (
-            <>
-              <Grid item xs={12}><Divider className='my-6' /></Grid>
+            <div className='no-print w-full'>
               <Grid item xs={12}>
-                <Typography variant='h5' className='font-medium'>Shipment Details</Typography>
+                <Divider className='my-6' />
               </Grid>
-
+              <Grid item xs={12}>
+                <Typography variant='h5' className='font-medium'>
+                  Shipment Details
+                </Typography>
+              </Grid>
 
               <Grid item xs={12}>
                 <Grid container spacing={6}>
-
                   <Grid item xs={12} sm={6}>
-                    <Typography className='font-medium' color='text.primary'>Ship To:</Typography>
+                    <Typography className='font-medium' color='text.primary'>
+                      Ship To:
+                    </Typography>
                     <div className='mt-2'>
                       <Typography>{shipmentData.to_address.name}</Typography>
                       <Typography>{shipmentData.to_address.street1}</Typography>
@@ -224,11 +194,15 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
                     </div>
                   </Grid>
                   <Grid item xs={12} sm={6}>
-                    <Typography className='font-medium' color='text.primary'>Ship From:</Typography>
+                    <Typography className='font-medium' color='text.primary'>
+                      Ship From:
+                    </Typography>
                     <div className='mt-2'>
                       <Typography>{shipmentData.from_address?.name}</Typography>
                       <Typography>{shipmentData.from_address?.street1}</Typography>
-                      {shipmentData.from_address?.street2 && (<Typography>{shipmentData.from_address.street2}</Typography>)}
+                      {shipmentData.from_address?.street2 && (
+                        <Typography>{shipmentData.from_address.street2}</Typography>
+                      )}
                       <Typography>{`${shipmentData.from_address?.city}, ${shipmentData.from_address?.zip}, ${shipmentData.from_address?.country}`}</Typography>
                       {shipmentData.from_address?.phone && <Typography>{shipmentData.from_address.phone}</Typography>}
                     </div>
@@ -236,7 +210,9 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
                 </Grid>
               </Grid>
               <Grid item xs={12}>
-                <Typography className='font-medium' color='text.primary'>Parcels:</Typography>
+                <Typography className='font-medium' color='text.primary'>
+                  Parcels:
+                </Typography>
                 <div className='overflow-x-auto border rounded mt-3'>
                   <table className='min-w-full text-sm'>
                     <thead className='bg-muted'>
@@ -265,8 +241,9 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
 
               {shipmentData.selected_rate && (
                 <Grid item xs={12}>
-                  <Typography className='font-medium' color='text.primary'>Selected Rate:</Typography>
-
+                  <Typography className='font-medium' color='text.primary'>
+                    Selected Rate:
+                  </Typography>
 
                   <div className='mt-3 border rounded p-4'>
                     <div className='flex justify-between'>
@@ -291,8 +268,9 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
 
               {(shipmentData.tracking_number || shipmentData.tracking_url) && (
                 <Grid item xs={12}>
-                  <Typography className='font-medium' color='text.primary'>Tracking:</Typography>
-
+                  <Typography className='font-medium' color='text.primary'>
+                    Tracking:
+                  </Typography>
 
                   <div className='mt-3 border rounded p-4'>
                     {shipmentData.tracking_number && (
@@ -302,56 +280,18 @@ const PreviewCard = ({ invoiceData, shipmentData, onImageClick }: { invoiceData:
                       </div>
                     )}
 
-
                     {shipmentData.tracking_url && (
                       <div className='flex justify-between'>
                         <Typography>URL:</Typography>
-                        <a href={shipmentData.tracking_url} target='_blank' className='text-primary underline'>View Tracking</a>
+                        <a href={shipmentData.tracking_url} target='_blank' className='text-primary underline'>
+                          View Tracking
+                        </a>
                       </div>
                     )}
                   </div>
                 </Grid>
               )}
-
-              {shipmentData.label_url && (
-                <Grid item xs={12}>
-                  <Typography className='font-medium' color='text.primary'>Label:</Typography>
-
-                  <div className='mt-3'>
-                    <Grid item xs={12}>
-                      <Button variant='contained' fullWidth>
-                        <a href={shipmentData.label_url} target='_blank' className='underline'>Download Label ({shipmentData.label_format})</a>
-                      </Button>
-                    </Grid>
-                  </div>
-                </Grid>
-              )}
-
-              {!shipmentData.label_url && (
-                <Grid item xs={12}>
-                  <Typography className='font-medium' color='text.primary'>Label:</Typography>
-
-                  <div className='mt-3'>
-                    <Grid item xs={12}>
-                      <Button variant='contained' fullWidth onClick={() => onPurchaseLabel()}>
-                        <Loader loading={isLoading}>
-                          <a className='underline'>Download Label</a>
-                        </Loader>
-                      </Button>
-                    </Grid>
-                  </div>
-                </Grid>
-              )}
-
-
-
-              {shipmentData.notes && (
-                <Grid item xs={12}>
-                  <Typography className='font-medium' color='text.primary'>Shipment Notes:</Typography>
-                  <Typography className='mt-2'>{shipmentData.notes}</Typography>
-                </Grid>
-              )}
-            </>
+            </div>
           )}
         </Grid>
       </CardContent>
