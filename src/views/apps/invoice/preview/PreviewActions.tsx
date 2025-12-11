@@ -47,7 +47,8 @@ const PreviewActions = ({
   const onDownloadLabel = (labelUrl: string, fileName = 'purchased-label.pdf') => {
     const link = document.createElement('a');
     link.href = labelUrl;
-    link.download = fileName;
+    link.target = "_blank";
+    // link.download = fileName;
     document.body.appendChild(link);
     link.click();
     link.remove();

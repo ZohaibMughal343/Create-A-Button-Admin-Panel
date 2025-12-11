@@ -15,6 +15,7 @@
   /* Only show the .preview-card element when printing */
   .no-print * {
     visibility: hidden;
+    display: none;
   }
   .previewCard * {
     visibility: visible;
