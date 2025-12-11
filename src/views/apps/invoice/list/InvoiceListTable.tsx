@@ -223,9 +223,11 @@ const InvoiceListTable = () => {
         header: () => <div className='text-center'>Invoice</div>,
         cell: ({ row }) => (
           <div className='flex items-center justify-end gap-2'>
-            <Button variant='outlined' size='small' className='text-primary border-primary hover:bg-actionHover'>
-              <Link href={`/${locale}/dashboard/orders/${row.original._id}`}>View</Link>
-            </Button>
+            <Link href={`/${locale}/dashboard/orders/${row.original._id}`}>
+              <Button variant='outlined' size='small' className='text-primary border-primary hover:bg-actionHover'>
+                View
+              </Button>
+            </Link>
             {/* <Button size='small' color='secondary' variant='tonal' className='capitalize' onClick={handlePrint}>
               Print
             </Button> */}
