@@ -64,21 +64,20 @@ const PreviewCard = ({
                     Invoice To:
                   </Typography>
                   <div>
-                    <Typography>{invoiceData?.name}</Typography>
-                    <Typography>{invoiceData?.address}</Typography>
+                    <Typography> Name: {invoiceData?.name}</Typography>
+                    <Typography> Street: {invoiceData?.address}</Typography>
                     <Typography>
-                      {' '}
-                      {invoiceData?.city}, {invoiceData?.zipCode}, {invoiceData?.country}
+                      Address: {invoiceData?.city}, {invoiceData?.zipCode}, {invoiceData?.country}
                     </Typography>
-                    <Typography>{invoiceData?.contact}</Typography>
-                    <Typography>{invoiceData?.email}</Typography>
+                    <Typography>Phone: {invoiceData?.contact}</Typography>
+                    <Typography>Email: {invoiceData?.email}</Typography>
                   </div>
                 </div>
               </Grid>
               <Grid item xs={12} sm={6}>
                 {invoiceData?.image && (
-                  <div className='flex flex-col gap-4'>
-                    <Typography className='font-medium' color='text.primary'>
+                  <div className='flex flex-col items-end gap-4'>
+                    <Typography className='font-medium mr-6' color='text.primary'>
                       Product Image:
                     </Typography>
                     <div className='w-32 h-32 border rounded overflow-hidden'>
@@ -128,7 +127,7 @@ const PreviewCard = ({
                   Salesperson:
                 </Typography>
                 <Typography>Tommy Shelby</Typography> */}
-                <Typography>Thanks for your business</Typography>
+                <Typography>Thanks for your purchase</Typography>
               </div>
               <div className='min-w-[200px]'>
                 <div className='flex justify-between'>

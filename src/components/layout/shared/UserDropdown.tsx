@@ -73,7 +73,7 @@ const UserDropdown = () => {
     setOpen(false);
   };
 
-  const handleUserLogout = async () => {
+  const onLoggingOut = async () => {
     localStorage.removeItem('token');
     localStorage.removeItem('userInfo');
     router.push('/login');
@@ -151,7 +151,7 @@ const UserDropdown = () => {
                       color='error'
                       size='small'
                       endIcon={<i className='tabler-logout' />}
-                      onClick={handleUserLogout}
+                      onClick={onLoggingOut}
                       sx={{ '& .MuiButton-endIcon': { marginInlineStart: 1.5 } }}
                     >
                       Logout

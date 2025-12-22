@@ -1,4 +1,16 @@
 // import { useUploadJsonMutation } from '@/redux-store/services/cloudinary';
+import { notifyError } from "@/utils/toast";
+
+const ALLOWED_FONT_TYPES = ["ttf"]; // extendable list
+
+const getFileExtension = (fileName: string) => {
+  return fileName.split(".").pop()?.toLowerCase() || "";
+};
+
+const isValidFontFile = (file: File) => {
+  const ext = getFileExtension(file.name);
+  return ALLOWED_FONT_TYPES.includes(ext);
+};
 
 const useUploadFont = () => {
   //   const [uploadJson, { data: uploadJsonData, isError, isLoading, error }] = useUploadFontMutation();
@@ -12,6 +24,10 @@ const useUploadFont = () => {
       //   const formData = new FormData();
       //   formData.append('json_file', file);
       //   uploadJson(formData);
+
+      if (!isValidFontFile(file)) {
+        return notifyError(`Font must be a ${ALLOWED_FONT_TYPES.join(", ")} font`);
+      }
       setFont(file);
     }
   };

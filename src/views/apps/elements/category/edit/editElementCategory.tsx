@@ -3,15 +3,15 @@ import React from 'react';
 import CustomTextField from '@/@core/components/mui/TextField';
 import ErrorMsg from '@/components/common/error-msg';
 import { Box, Button, Card, CardContent, Skeleton, Typography } from '@mui/material';
-import useShapeCategorySubmit from '@/hooks/useShapeCategorySubmit';
-import { useGetShapeCategoryQuery } from '@/redux-store/services/shapeCategory';
+import useElementCategorySubmit from '@/hooks/useElementCategorySubmit';
+import { useGetElementCategoryQuery } from '@/redux-store/services/elementCategory';
 import Loader from '@/components/Loader';
 
-const EditShapeCategory = ({ id }: { id: string }) => {
-  const { data: categoryData, isLoading, isError, error } = useGetShapeCategoryQuery(id);
+const EditElementCategory = ({ id }: { id: string }) => {
+  const { data: categoryData, isLoading, isError, error } = useGetElementCategoryQuery(id);
 
-  const { errors, register, handleSubmit, handleSubmitEditCategory, editShapeCategoryLoading } =
-    useShapeCategorySubmit();
+  const { errors, register, handleSubmit, handleSubmitEditCategory, editElementCategoryLoading } =
+    useElementCategorySubmit();
 
   if (isLoading) {
     return (
@@ -54,7 +54,7 @@ const EditShapeCategory = ({ id }: { id: string }) => {
       <form onSubmit={handleSubmit(values => handleSubmitEditCategory(values, id))}>
         <div className='mb-6 bg-backgroundPaper px-6 py-8 rounded-md'>
           <div className='mb-6'>
-            <p className='mb-0 text-base'>Shape Category Name</p>
+            <p className='mb-0 text-base'>Element Category Name</p>
             <CustomTextField
               {...register('name', {
                 required: `Category name is required!`
@@ -85,7 +85,7 @@ const EditShapeCategory = ({ id }: { id: string }) => {
           </div> */}
 
           <Button type='submit' variant='contained' className='w-full'>
-            <Loader loading={editShapeCategoryLoading}>Edit Shape Category</Loader>
+            <Loader loading={editElementCategoryLoading}>Edit Element Category</Loader>
           </Button>
         </div>
       </form>
@@ -93,4 +93,4 @@ const EditShapeCategory = ({ id }: { id: string }) => {
   );
 };
 
-export default EditShapeCategory;
+export default EditElementCategory;

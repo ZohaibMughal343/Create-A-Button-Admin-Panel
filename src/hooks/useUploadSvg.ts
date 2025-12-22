@@ -3,7 +3,7 @@
 const useUploadSvg = () => {
   // const [uploadImage, { data: uploadData, isError, isLoading, error }] = useUploadImageMutation();
 
-  const handleShapeUpload = async (
+  const handleElementUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
     setImage: React.Dispatch<React.SetStateAction<File | null>>,
     setImagePreviewUrl: React.Dispatch<React.SetStateAction<string>>
@@ -18,7 +18,7 @@ const useUploadSvg = () => {
     }
   };
 
-  return { handleShapeUpload };
+  return { handleElementUpload };
 };
 
 export default useUploadSvg;

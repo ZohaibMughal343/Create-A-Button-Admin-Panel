@@ -1,19 +1,19 @@
 import { notifySuccess, notifyError } from '@/utils/toast';
-import { useAddShapeCategoryMutation, useEditShapeCategoryMutation } from '@/redux-store/services/shapeCategory';
+import { useAddElementCategoryMutation, useEditElementCategoryMutation } from '@/redux-store/services/elementCategory';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams, useRouter } from 'next/navigation';
 
-const useShapeCategorySubmit = () => {
+const useElementCategorySubmit = () => {
   const [name, setName] = useState<string>('');
   // const [description, setDescription] = useState<string>('')
   const [error, setError] = useState<string>('');
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const router = useRouter();
   // add
-  const [addShapeCategory, { isLoading: addShapeCategoryLoading }] = useAddShapeCategoryMutation();
+  const [addElementCategory, { isLoading: addElementCategoryLoading }] = useAddElementCategoryMutation();
   // edit
-  const [editShapeCategory, { isLoading: editShapeCategoryLoading }] = useEditShapeCategoryMutation();
+  const [editElementCategory, { isLoading: editElementCategoryLoading }] = useEditElementCategoryMutation();
 
   // react hook form
   const {
@@ -30,12 +30,12 @@ const useShapeCategorySubmit = () => {
   //handleSubmitCategory
   const handleSubmitCategory = async (data: any) => {
     try {
-      const shape_category_data = {
+      const element_category_data = {
         name: data.name
         // description: data.description
       };
 
-      if (shape_category_data.name.trim() === '') {
+      if (element_category_data.name.trim() === '') {
         notifyError('Name is required');
         return;
       } // else if (data.description.trim() === '') {
@@ -43,7 +43,7 @@ const useShapeCategorySubmit = () => {
       //   return
       // }
 
-      const res = await addShapeCategory(shape_category_data);
+      const res = await addElementCategory(element_category_data);
       if ('error' in res) {
         if ('data' in res.error!) {
           const errorData = res.error.data as { message?: string };
@@ -72,7 +72,7 @@ const useShapeCategorySubmit = () => {
         // description: data.description
       };
 
-      const res = await editShapeCategory({ id, data: category_data });
+      const res = await editElementCategory({ id, data: category_data });
 
       if ('error' in res) {
         if ('data' in res.error!) {
@@ -85,7 +85,7 @@ const useShapeCategorySubmit = () => {
         notifyError('Something went wrong');
       } else {
         notifySuccess('Category updated successfully');
-        router.push(`/${locale}/dashboard/shape/shape-category`);
+        router.push(`/${locale}/dashboard/element/element-category`);
         setIsSubmitted(true);
         reset();
       }
@@ -106,12 +106,12 @@ const useShapeCategorySubmit = () => {
     // description,
     // setDescription,
     handleSubmitCategory,
-    addShapeCategoryLoading,
+    addElementCategoryLoading,
     error,
     isSubmitted,
     handleSubmitEditCategory,
-    editShapeCategoryLoading
+    editElementCategoryLoading
   };
 };
 
-export default useShapeCategorySubmit;
+export default useElementCategorySubmit;

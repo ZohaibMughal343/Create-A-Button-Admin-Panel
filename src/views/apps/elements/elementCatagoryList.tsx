@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { UseFormRegister } from 'react-hook-form';
 
-import { useGetAllShapeCategoriesQuery } from '@/redux-store/services/shapeCategory';
+import { useGetAllElementCategoriesQuery } from '@/redux-store/services/elementCategory';
 import CustomTextField from '@core/components/mui/TextField';
 import { MenuItem } from '@mui/material';
 
-const ShapeCategoryList = ({ register, default_value }: { register: UseFormRegister<any>; default_value?: string }) => {
-  const { data: categories, isLoading } = useGetAllShapeCategoriesQuery();
+const ElementCategoryList = ({ register, default_value }: { register: UseFormRegister<any>; default_value?: string }) => {
+  const { data: categories, isLoading } = useGetAllElementCategoriesQuery();
   const [categoryList, setCategoryList] = useState<any[]>([]);
 
   useEffect(() => {
@@ -41,4 +41,4 @@ const ShapeCategoryList = ({ register, default_value }: { register: UseFormRegis
   );
 };
 
-export default ShapeCategoryList;
+export default ElementCategoryList;

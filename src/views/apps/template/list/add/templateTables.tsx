@@ -53,7 +53,7 @@ import Loader from '@/components/Loader';
 
 const TemplateTables = () => {
   const { data: templates, isLoading, isError, error } = useGetAllTemplatesQuery();
-  const [deleteTemplate, {}] = useDeleteTemplateMutation();
+  const [deleteTemplate, { }] = useDeleteTemplateMutation();
   const { handleQueryError } = useQueryErrorHandler();
 
   const [globalFilter, setGlobalFilter] = useState<string>('');
@@ -106,11 +106,11 @@ const TemplateTables = () => {
         cell: ({ row }) => {
           const pageIndex = table.getState().pagination.pageIndex;
           const pageSize = table.getState().pagination.pageSize;
-          const rowIndex = row.index + 1 + pageIndex * pageSize;
+          const rowIndex = row.index + 1;
           return (
             <Typography className='font-medium' color='text.primary'>
               #{row.original._id}
-              {/* #{rowIndex} */}
+              {/* {rowIndex}. */}
             </Typography>
           );
         }
@@ -402,7 +402,7 @@ const TemplateTables = () => {
                     >
                       <MenuItem value='circle'>Circle</MenuItem>
                       <MenuItem value='square'>Square</MenuItem>
-                      <MenuItem value='triangle'>Triangle</MenuItem>
+                      {/* <MenuItem value='triangle'>Triangle</MenuItem> */}
                     </CustomTextField>
                   </div>
 

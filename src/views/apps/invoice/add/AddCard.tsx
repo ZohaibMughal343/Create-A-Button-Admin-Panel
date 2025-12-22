@@ -303,7 +303,7 @@ const AddAction = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                     </Typography>
                     <CustomTextField defaultValue='Tommy Shelby' />
                   </div> */}
-                  <CustomTextField placeholder='Thanks for your business' />
+                  <CustomTextField placeholder='Thanks for your purchase' />
                 </div>
                 <div className='min-is-[200px]'>
                   <div className='flex items-center justify-between'>

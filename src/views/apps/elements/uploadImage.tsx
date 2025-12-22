@@ -29,7 +29,7 @@ const UploadImage = ({ file, setImgUrl, setImage, setValue, isCenter = false }: 
               onClick={() => {
                 setImgUrl('');
                 setImage(null);
-                setValue && setValue('shape_name', '');
+                setValue && setValue('element_name', '');
               }}
               type='button'
               className='absolute -top-4 -right-3 text-red-500 focus:outline-none'

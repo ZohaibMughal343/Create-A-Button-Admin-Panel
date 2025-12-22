@@ -34,8 +34,8 @@ const EditProductForm = ({ id }: { id: string }) => {
     setbackType,
     backType,
     setSizes,
-    setCanvasShape,
-    canvasShape,
+    setCanvasElement,
+    canvasElement,
     sizes,
     setImg,
     img,
@@ -56,7 +56,7 @@ const EditProductForm = ({ id }: { id: string }) => {
 
   useEffect(() => {
     if (productData?.canvas_shape) {
-      setCanvasShape(productData?.canvas_shape);
+      setCanvasElement(productData?.canvas_shape);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productData]);
@@ -202,16 +202,16 @@ const EditProductForm = ({ id }: { id: string }) => {
             <CardContent>
               <Box display='flex' alignItems='center' gap={1} mb={2}>
                 {/* <LocalOffer color='primary' /> */}
-                <Typography variant='subtitle1'>Canvas Shape</Typography>
+                <Typography variant='subtitle1'>Canvas Element</Typography>
               </Box>
               <Box mt={3}>
                 <CustomTextField
                   select
-                  value={canvasShape}
-                  onChange={e => setCanvasShape(e.target.value as 'circle' | 'square' | 'triangle')}
+                  value={canvasElement}
+                  onChange={e => setCanvasElement(e.target.value as 'circle' | 'square' | 'triangle')}
                   fullWidth
                 >
-                  <MenuItem value={'circle'}>Circule</MenuItem>
+                  <MenuItem value={'circle'}>Circle</MenuItem>
                   <MenuItem value={'square'}>Square</MenuItem>
                   <MenuItem value={'triangle'}>Triangle</MenuItem>
                 </CustomTextField>

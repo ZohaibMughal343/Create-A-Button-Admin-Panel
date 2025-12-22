@@ -45,7 +45,7 @@ import FontTags from '../fontTags';
 
 const FontTable = () => {
   const { data: fonts, isLoading, isError, error } = useGetAllFontsQuery();
-  const [deleteFont, {}] = useDeleteFontMutation();
+  const [deleteFont, { }] = useDeleteFontMutation();
 
   const [globalFilter, setGlobalFilter] = useState<string>('');
   const [data, setData] = useState<IFontItem[]>([]);
@@ -68,10 +68,10 @@ const FontTable = () => {
         cell: ({ row }) => {
           const pageIndex = table.getState().pagination.pageIndex;
           const pageSize = table.getState().pagination.pageSize;
-          const rowIndex = row.index + 1 + pageIndex * pageSize;
+          const rowIndex = row.index + 1;
           return (
             <Typography className='font-medium' color='text.primary'>
-              {/* #{row.original._id} */}#{rowIndex}
+              {/* #{row.original._id} */}{rowIndex}.
             </Typography>
           );
         }

@@ -14,7 +14,6 @@ type IPropType = {
 const GlobalFontUpload = ({ setFont, isSubmitted, default_font, font, setIsSubmitted }: IPropType) => {
   const { handleFontUpload /* uploadFontData, isError, isLoading  */ } = useUploadFont();
   // const showDefaultImage = !uploadFontData && !isLoading && !isError && default_font;
-  console.log(font);
   const upload_file = font ? (
     <div className='text-center'>
       <p className='text-sm text-gray-600'>{font.name}</p>

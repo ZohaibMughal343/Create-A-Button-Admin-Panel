@@ -274,7 +274,7 @@ const EditCard = ({ invoiceData, id, data }: { invoiceData?: InvoiceType; id: st
                     </Typography>
                     <CustomTextField defaultValue='Tommy Shelby' />
                   </div> */}
-                  <CustomTextField defaultValue='Thanks for your business' />
+                  <CustomTextField defaultValue='Thanks for your purchase' />
                 </div>
                 <div className='min-is-[200px]'>
                   <div className='flex items-center justify-between'>

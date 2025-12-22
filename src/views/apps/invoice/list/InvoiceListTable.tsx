@@ -114,16 +114,30 @@ type StatusColor = {
 const statusMap: Record<keyof IStatusType, StatusColor> = {
   delivered: { text: 'Delivered', color: 'success' },
   pending: { text: 'Pending', color: 'warning' },
-  processing: { text: 'Processing', color: 'default' },
+  processing: { text: 'Processing', color: 'info' },
   cancel: { text: 'Cancelled', color: 'error' }
 };
 
 const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
   const [updateStatus, { isLoading }] = useUpdateStatusMutation();
 
+  const statusColors: Record<string, { bg: string, color: string }> = {
+    delivered: { bg: '#28C76f29', color: '#28C76F' },
+    processing: { bg: '#00BAD129', color: '#00BAD1' },
+    pending: { bg: '#FF9F4329', color: '#FF9F43' },
+    cancel: { bg: '#FF4C5129', color: '#FF4C51' }
+  };
+
   const handleStatusChange = (id: string, status: keyof IStatusType) => {
     updateStatus({ id, status: { status } });
   };
+
+  const menuItemSx = {
+    '&:hover': {
+      backgroundColor: '#7367F029',
+      color: '#7367F0',
+    },
+  }
 
   return (
     <CustomTextField
@@ -131,16 +145,23 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
       id={`select-status-${row.original._id}`}
       value={row.original.status}
       onChange={e =>
-        handleStatusChange(row.original._id, e.target.value as 'delivered' | 'processing' | 'cancel' | 'pending')
+        handleStatusChange(row.original._id, e.target.value as keyof IStatusType)
       }
       className='max-sm:is-full sm:is-[160px]'
       SelectProps={{ displayEmpty: true }}
+      sx={{
+        '& .MuiSelect-select': {
+          backgroundColor: statusColors[row.original.status].bg ?? '#6B728029',
+          color: statusColors[row.original.status].color ?? '#6B7280',
+          fontWeight: 600,
+        }
+      }}
     >
-      <MenuItem value=''>Select Status</MenuItem>
-      <MenuItem value='delivered'>{isLoading ? 'Loading...' : 'Delivered'}</MenuItem>
-      <MenuItem value='processing'>{isLoading ? 'Loading...' : 'Processing'}</MenuItem>
-      <MenuItem value='pending'>{isLoading ? 'Loading...' : 'Pending'}</MenuItem>
-      <MenuItem value='cancel'>{isLoading ? 'Loading...' : 'Cancelled'}</MenuItem>
+      <MenuItem value='' sx={menuItemSx}>Select Status</MenuItem>
+      <MenuItem value='delivered' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Delivered'}</MenuItem>
+      <MenuItem value='processing' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Processing'}</MenuItem>
+      <MenuItem value='pending' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Pending'}</MenuItem>
+      <MenuItem value='cancel' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Cancelled'}</MenuItem>
     </CustomTextField>
   );
 };
@@ -225,7 +246,7 @@ const InvoiceListTable = () => {
           <div className='flex items-center justify-end gap-2'>
             <Link href={`/${locale}/dashboard/orders/${row.original._id}`}>
               <Button variant='outlined' size='small' className='text-primary border-primary hover:bg-actionHover'>
-                View
+                <i className='tabler-eye text-[20px]' /> &nbsp; View
               </Button>
             </Link>
             {/* <Button size='small' color='secondary' variant='tonal' className='capitalize' onClick={handlePrint}>

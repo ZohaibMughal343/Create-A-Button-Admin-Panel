@@ -48,7 +48,7 @@ import Loader from '@/components/Loader';
 
 const CategoryTables = () => {
   const { data: categories, isLoading, isError, error } = useGetAllCategoriesQuery();
-  const [deleteCategory, {}] = useDeleteCategoryMutation();
+  const [deleteCategory, { }] = useDeleteCategoryMutation();
   const { handleQueryError } = useQueryErrorHandler();
 
   const [globalFilter, setGlobalFilter] = useState<string>('');
@@ -72,10 +72,10 @@ const CategoryTables = () => {
         cell: ({ row }) => {
           const pageIndex = table.getState().pagination.pageIndex;
           const pageSize = table.getState().pagination.pageSize;
-          const rowIndex = row.index + 1 + pageIndex * pageSize;
+          const rowIndex = row.index + 1;
           return (
             <Typography className='font-medium' color='text.primary'>
-              {/* #{row.original._id} */}#{rowIndex}
+              {/* #{row.original._id} */}{rowIndex}.
             </Typography>
           );
         }

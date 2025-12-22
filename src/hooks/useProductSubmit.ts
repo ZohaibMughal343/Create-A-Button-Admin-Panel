@@ -34,7 +34,7 @@ const useProductSubmit = () => {
       innerScaleFactorInches: 0
     }
   ]);
-  const [canvasShape, setCanvasShape] = useState<'circle' | 'square' | 'triangle'>('circle');
+  const [canvasElement, setCanvasElement] = useState<'circle' | 'square' | 'triangle'>('circle');
   const [brand, setBrand] = useState<IBCType>({ name: '', id: '' });
   const [category, setCategory] = useState<IBCType>({ name: '', id: '' });
   // const [parent, setParent] = useState<string>('');
@@ -84,7 +84,7 @@ const useProductSubmit = () => {
       description: data.description,
       // brand: brand,
       category: category,
-      canvas_shape: canvasShape,
+      canvas_shape: canvasElement,
       unit: data.unit,
       quantity: Number(data.quantity),
       // colors: colors,
@@ -175,7 +175,7 @@ const useProductSubmit = () => {
       description: data.description,
       // brand: brand,
       category: category,
-      canvas_shape: canvasShape,
+      canvas_shape: canvasElement,
       unit: data.unit,
       quantity: Number(data.quantity),
       // colors: colors,
@@ -264,8 +264,8 @@ const useProductSubmit = () => {
     setSizes,
     setRelatedImages,
     setbackType,
-    setCanvasShape,
-    canvasShape,
+    setCanvasElement,
+    canvasElement,
     tags,
     isSubmitted,
     backType,

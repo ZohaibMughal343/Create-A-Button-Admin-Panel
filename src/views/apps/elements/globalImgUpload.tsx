@@ -16,16 +16,16 @@ type IPropType = {
 };
 
 const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmitted, setValue }: IPropType) => {
-  const [shapePreviewUrl, setShapePreviewUrl] = useState<string>('');
-  const { handleShapeUpload } = useUploadSvg();
+  const [elementPreviewUrl, setElementPreviewUrl] = useState<string>('');
+  const { handleElementUpload } = useUploadSvg();
 
-  const upload_img = shapePreviewUrl ? (
+  const upload_img = elementPreviewUrl ? (
     <UploadImage
       file={{
-        url: shapePreviewUrl
+        url: elementPreviewUrl
       }}
       isCenter={true}
-      setImgUrl={setShapePreviewUrl}
+      setImgUrl={setElementPreviewUrl}
       setImage={setImage}
       setValue={setValue}
     />
@@ -35,9 +35,9 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
 
   useEffect(() => {
     if (default_img) {
-      setShapePreviewUrl(default_img);
+      setElementPreviewUrl(default_img);
     }
-  }, [default_img, setShapePreviewUrl]);
+  }, [default_img, setElementPreviewUrl]);
 
   return (
     <div className='mb-6'>
@@ -47,15 +47,15 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
       </div>
       <div className=''>
         <input
-          onChange={event => handleShapeUpload(event, setImage, setShapePreviewUrl)}
+          onChange={event => handleElementUpload(event, setImage, setElementPreviewUrl)}
           type='file'
           name='image'
-          id='shapeImage'
+          id='elementImage'
           className='hidden'
         />
-        <label htmlFor='shapeImage'>
+        <label htmlFor='elementImage'>
           <Button variant='outlined' component='span' className='w-full'>
-            Upload Shape
+            Upload Element
           </Button>
         </label>
       </div>

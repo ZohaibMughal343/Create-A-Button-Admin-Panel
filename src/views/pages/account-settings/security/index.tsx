@@ -20,7 +20,7 @@ const Security = () => {
       </Grid> */}
       <Grid item xs={12}>
         <CreateApiKey
-          title='Create a Shapes API Key'
+          title='Create an Element API Key'
           placeholder='Server Key 1'
           {...{ apiKeyType: 'icon', integrationData: IntegrationKeys?.result }}
         />

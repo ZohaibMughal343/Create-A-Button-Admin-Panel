@@ -141,7 +141,7 @@ const EditTemplate = ({ id }: { id: string }) => {
               >
                 <MenuItem value='circle'>Circle</MenuItem>
                 <MenuItem value='square'>Square</MenuItem>
-                <MenuItem value='triangle'>Triangle</MenuItem>
+                {/* <MenuItem value='triangle'>Triangle</MenuItem> */}
               </CustomTextField>
             </div>
 

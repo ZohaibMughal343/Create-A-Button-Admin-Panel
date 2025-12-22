@@ -45,7 +45,7 @@ import ImageTags from '../imageTags';
 
 const ImageTables = () => {
   const { data: images, isLoading, isError, error } = useGetAllImagesQuery();
-  const [deleteImage, {}] = useDeleteImageMutation();
+  const [deleteImage, { }] = useDeleteImageMutation();
 
   const [globalFilter, setGlobalFilter] = useState<string>('');
   const [data, setData] = useState<IImageItem[]>([]);
@@ -68,10 +68,10 @@ const ImageTables = () => {
         cell: ({ row }) => {
           const pageIndex = table.getState().pagination.pageIndex;
           const pageSize = table.getState().pagination.pageSize;
-          const rowIndex = row.index + 1 + pageIndex * pageSize;
+          const rowIndex = row.index + 1;
           return (
             <Typography className='font-medium' color='text.primary'>
-              {/* #{row.original._id} */}#{rowIndex}
+              {/* #{row.original._id} */}{rowIndex}.
             </Typography>
           );
         }

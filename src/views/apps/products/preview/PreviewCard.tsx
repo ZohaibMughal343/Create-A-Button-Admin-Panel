@@ -167,7 +167,7 @@ const PreviewCard = ({ invoiceData, id }: { invoiceData?: InvoiceType; id: strin
                   </Typography>
                   <Typography>Tommy Shelby</Typography>
                 </div> */}
-                <Typography>Thanks for your business</Typography>
+                <Typography>Thanks for your purchase</Typography>
               </div>
               <div className='min-is-[200px]'>
                 <div className='flex items-center justify-between'>
