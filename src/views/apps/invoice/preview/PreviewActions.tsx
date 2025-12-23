@@ -35,7 +35,9 @@ const PreviewActions = ({
   onImageClick: () => void;
 }) => {
   // Loading States
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading1, setIsLoading1] = useState<boolean>(false);
+  const [isLoading2, setIsLoading2] = useState<boolean>(false);
+  const [isLoading3, setIsLoading3] = useState<boolean>(false);
 
   // States
   const [paymentDrawerOpen, setPaymentDrawerOpen] = useState(false);
@@ -54,23 +56,38 @@ const PreviewActions = ({
     link.remove();
   };
 
-  const onPurchaseLabel = async () => {
-    setIsLoading(true);
+  const onPurchaseLabel = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    const labelFormat = (event.currentTarget as HTMLButtonElement).getAttribute('data-format') || null;
+    switch (labelFormat) {
+      case 'png':
+        setIsLoading1(true);
+        break;
+      case 'pdf':
+        setIsLoading2(true);
+        break;
+      case 'zpl':
+        setIsLoading3(true);
+        break;
+      default:
+        return null;
+    }
     try {
       let response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/shipments/${shipmentData?.easypost_shipment_id}/purchase/${shipmentData?.selected_rate?.rate_id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/shipments/${shipmentData?.easypost_shipment_id}/purchase/${shipmentData?.selected_rate?.rate_id}/?format=${labelFormat}`,
         {
           method: 'GET'
         }
       );
       if (!response.ok) throw new Error('Failed to purchase label');
       const apiResponse: any = await response.json();
-      onDownloadLabel(apiResponse.data.label_url);
+      onDownloadLabel(apiResponse.data[`label_${labelFormat}_url`]);
       console.log('Label purchased:', apiResponse);
     } catch (err) {
       console.error('Purchase label failed:', err);
     } finally {
-      setIsLoading(false);
+      setIsLoading1(false);
+      setIsLoading2(false);
+      setIsLoading3(false);
     }
   };
 
@@ -102,13 +119,14 @@ const PreviewActions = ({
 
           {shipmentData && (
             <>
-              {shipmentData.label_url && (
+              {shipmentData.label_png_url && (
                 <Grid item xs={12}>
                   <div className='mt-3'>
                     <Grid item xs={12}>
                       <Button fullWidth color='warning' variant='tonal' className='capitalize'>
-                        <a href={shipmentData.label_url} target='_blank' className='underline'>
-                          View Label ({shipmentData.label_format})
+                        <a href={shipmentData.label_png_url} target='_blank' className='underline'>
+                          {/* View Label ({shipmentData.label_format}) */}
+                          View Label (PNG)
                         </a>
                       </Button>
                     </Grid>
@@ -116,12 +134,74 @@ const PreviewActions = ({
                 </Grid>
               )}
 
-              {!shipmentData.label_url && (
+              {!shipmentData.label_png_url && (
                 <Grid item xs={12}>
                   <div className='mt-3'>
                     <Grid item xs={12}>
-                      <Button fullWidth color='info' variant='tonal' className='capitalize' onClick={onPurchaseLabel}>
-                        <Loader loading={isLoading}>Download Label</Loader>
+                      <Button fullWidth color='info' variant='tonal' className='capitalize' data-format={"png"} onClick={onPurchaseLabel}>
+                        <Loader loading={isLoading1}>Purchase Shipment</Loader>
+                      </Button>
+                    </Grid>
+                  </div>
+                </Grid>
+              )}
+            </>
+          )}
+
+          {shipmentData && (
+            <>
+              {shipmentData.label_png_url && shipmentData.label_pdf_url && (
+                <Grid item xs={12}>
+                  <div className='mt-3'>
+                    <Grid item xs={12}>
+                      <Button fullWidth color='warning' variant='tonal' className='capitalize'>
+                        <a href={shipmentData.label_pdf_url} target='_blank' className='underline'>
+                          {/* View Label ({shipmentData.label_format}) */}
+                          View Label (PDF)
+                        </a>
+                      </Button>
+                    </Grid>
+                  </div>
+                </Grid>
+              )}
+
+              {shipmentData.label_png_url && !shipmentData.label_pdf_url && (
+                <Grid item xs={12}>
+                  <div className='mt-3'>
+                    <Grid item xs={12}>
+                      <Button fullWidth color='info' variant='tonal' className='capitalize' data-format={"pdf"} onClick={onPurchaseLabel}>
+                        <Loader loading={isLoading2}>Download Label (PDF)</Loader>
+                      </Button>
+                    </Grid>
+                  </div>
+                </Grid>
+              )}
+            </>
+          )}
+
+          {shipmentData && (
+            <>
+              {shipmentData.label_png_url && shipmentData.label_zpl_url && (
+                <Grid item xs={12}>
+                  <div className='mt-3'>
+                    <Grid item xs={12}>
+                      <Button fullWidth color='warning' variant='tonal' className='capitalize'>
+                        <a href={shipmentData.label_zpl_url} target='_blank' className='underline'>
+                          {/* View Label ({shipmentData.label_format}) */}
+                          View Label (ZPL)
+                        </a>
+                      </Button>
+                    </Grid>
+                  </div>
+                </Grid>
+              )}
+
+              {shipmentData.label_png_url && !shipmentData.label_zpl_url && (
+                <Grid item xs={12}>
+                  <div className='mt-3'>
+                    <Grid item xs={12}>
+                      <Button fullWidth color='info' variant='tonal' className='capitalize' data-format={"zpl"} onClick={onPurchaseLabel}>
+                        <Loader loading={isLoading3}>Download Label (ZPL)</Loader>
                       </Button>
                     </Grid>
                   </div>

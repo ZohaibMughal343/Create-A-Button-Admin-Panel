@@ -60,7 +60,9 @@ export interface Shipment {
     selected_rate?: ISelectedRate;
     tracking_number?: string;
     tracking_url?: string;
-    label_url?: string;
+    label_png_url?: string;
+    label_pdf_url?: string;
+    label_zpl_url?: string;
     label_format?: 'PDF' | 'ZPL' | 'PNG';
     label_file?: string;
     insurance?: IInsurance;
