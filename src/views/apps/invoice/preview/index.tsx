@@ -16,29 +16,11 @@ import { useEffect, useState } from 'react';
 import JavascriptPDF from 'jspdf';
 
 const Preview = ({ id }: { id: string }) => {
-  const { data: invoiceData, error } = useGetSingleOrderQuery(id);
+  const { data: invoiceData, error: invoiceDataError } = useGetSingleOrderQuery(id);
   const { handleQueryError } = useQueryErrorHandler();
 
   const [shipment, setShipment] = useState<Shipment | undefined>(undefined);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-
-  const onFetchShipmentData = async () => {
-    setIsLoading(true);
-    try {
-      let apiResponse: any = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${invoiceData._id}`);
-      apiResponse = await apiResponse.json();
-      setShipment(apiResponse.data);
-    } catch (err) {
-      console.error('Failed to fetch shipments:', err);
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    if (!invoiceData) return;
-    onFetchShipmentData();
-  }, [invoiceData]);
 
   // Handle Print Button Click
   const handleButtonClick = () => {
@@ -90,11 +72,28 @@ const Preview = ({ id }: { id: string }) => {
     });
   };
 
-  useEffect(() => {
-    if (!!error) {
-      handleQueryError(error);
+  const handleFetchShipmentData = async () => {
+    setIsLoading(true);
+    try {
+      let apiResponse: any = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${invoiceData!._id}`);
+      apiResponse = await apiResponse.json();
+      setShipment(apiResponse.data);
+    } catch (err) {
+      console.error('Failed to fetch shipments:', err);
+    } finally {
+      setIsLoading(false);
     }
-  }, [error]);
+  }
+
+  useEffect(() => {
+    if (!invoiceData) return;
+    handleFetchShipmentData();
+  }, [invoiceData]);
+
+  useEffect(() => {
+    if (!invoiceDataError) return;
+    handleQueryError(invoiceDataError);
+  }, [invoiceDataError]);
 
   return (
     <Grid container spacing={6}>
@@ -105,7 +104,7 @@ const Preview = ({ id }: { id: string }) => {
         <PreviewActions
           id={id}
           shipmentData={shipment}
-          onFetchShipmentData={onFetchShipmentData}
+          onFetchShipmentData={handleFetchShipmentData}
           onButtonClick={handleButtonClick}
           onImageClick={handleImageClick}
         />
