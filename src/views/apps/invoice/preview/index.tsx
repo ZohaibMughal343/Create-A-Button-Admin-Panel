@@ -22,20 +22,22 @@ const Preview = ({ id }: { id: string }) => {
   const [shipment, setShipment] = useState<Shipment | undefined>(undefined);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
+  const onFetchShipmentData = async () => {
+    setIsLoading(true);
+    try {
+      let apiResponse: any = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${invoiceData._id}`);
+      apiResponse = await apiResponse.json();
+      setShipment(apiResponse.data);
+    } catch (err) {
+      console.error('Failed to fetch shipments:', err);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   useEffect(() => {
     if (!invoiceData) return;
-    (async () => {
-      setIsLoading(true);
-      try {
-        let apiResponse: any = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/shipments/${invoiceData._id}`);
-        apiResponse = await apiResponse.json();
-        setShipment(apiResponse.data);
-      } catch (err) {
-        console.error('Failed to fetch shipments:', err);
-      } finally {
-        setIsLoading(false);
-      }
-    })();
+    onFetchShipmentData();
   }, [invoiceData]);
 
   // Handle Print Button Click
@@ -100,7 +102,13 @@ const Preview = ({ id }: { id: string }) => {
         <PreviewCard invoiceData={invoiceData} shipmentData={shipment} onImageClick={() => { }} />
       </Grid>
       <Grid item xs={12} md={3}>
-        <PreviewActions id={id} shipmentData={shipment} onButtonClick={handleButtonClick} onImageClick={handleImageClick} />
+        <PreviewActions
+          id={id}
+          shipmentData={shipment}
+          onFetchShipmentData={onFetchShipmentData}
+          onButtonClick={handleButtonClick}
+          onImageClick={handleImageClick}
+        />
       </Grid>
     </Grid>
   );

@@ -27,12 +27,14 @@ const PreviewActions = ({
   id,
   shipmentData,
   onButtonClick,
-  onImageClick
+  onImageClick,
+  onFetchShipmentData
 }: {
   id: string;
   shipmentData: Shipment | undefined;
   onButtonClick: () => void;
   onImageClick: () => void;
+  onFetchShipmentData: () => void;
 }) => {
   // Loading States
   const [isLoading1, setIsLoading1] = useState<boolean>(false);
@@ -82,6 +84,7 @@ const PreviewActions = ({
       const apiResponse: any = await response.json();
       onDownloadLabel(apiResponse.data[`label_${labelFormat}_url`]);
       console.log('Label purchased:', apiResponse);
+      onFetchShipmentData();
     } catch (err) {
       console.error('Purchase label failed:', err);
     } finally {
