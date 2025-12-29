@@ -109,7 +109,7 @@ const ProductListTable = () => {
   const [rowSelection, setRowSelection] = useState({});
   const [globalFilter, setGlobalFilter] = useState('');
   const { data: products, isLoading, isError, error } = useGetAllProductsQuery();
-  const [deleteProduct, {}] = useDeleteProductMutation();
+  const [deleteProduct, { }] = useDeleteProductMutation();
   const { handleQueryError } = useQueryErrorHandler();
   const [data, setData] = useState<IProduct[]>([]);
   const [filteredData, setFilteredData] = useState<IProduct[]>([]);
@@ -126,7 +126,7 @@ const ProductListTable = () => {
 
   const columns = useMemo<ColumnDef<InvoiceTypeWithAction, any>[]>(
     () => [
-      columnHelper.accessor('title', {
+      columnHelper.accessor('image', {
         header: 'Product',
         cell: ({ row }) => (
           <div>
@@ -134,11 +134,19 @@ const ProductListTable = () => {
           </div>
         )
       }),
+      columnHelper.accessor('title', {
+        header: 'Title',
+        cell: ({ row }) => (
+          <Typography className='font-medium' color='text.primary'>
+            {row.original.title}
+          </Typography>
+        )
+      }),
       columnHelper.accessor('sku', {
         header: 'Sku',
         cell: ({ row }) => (
           <Typography className='font-medium' color='text.primary'>
-            {row.original.title}
+            {row.original.sku}
           </Typography>
         )
       }),
@@ -150,10 +158,10 @@ const ProductListTable = () => {
         header: 'Price',
         cell: ({ row }) => <Typography>{`$${row.original.price}`}</Typography>
       }),
-      columnHelper.accessor('status', {
-        header: 'Status',
-        cell: ({ row }) => <Typography>{row.original.status}</Typography>
-      }),
+      // columnHelper.accessor('status', {
+      //   header: 'Status',
+      //   cell: ({ row }) => <Typography>{row.original.status}</Typography>
+      // }),
       columnHelper.accessor('action', {
         header: 'Action',
         cell: ({ row }) => (
@@ -161,14 +169,14 @@ const ProductListTable = () => {
             <IconButton onClick={() => deleteProduct(row.original._id)}>
               <i className='tabler-trash text-textSecondary' />
             </IconButton>
-            <IconButton>
+            {/* <IconButton>
               <Link
                 href={getLocalizedUrl(`/apps/invoice/preview/${row.original._id}`, locale as Locale)}
                 className='flex'
               >
                 <i className='tabler-eye text-textSecondary' />
               </Link>
-            </IconButton>
+            </IconButton> */}
             <OptionMenu
               iconButtonProps={{ size: 'medium' }}
               iconClassName='text-textSecondary'

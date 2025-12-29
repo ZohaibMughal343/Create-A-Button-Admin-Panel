@@ -133,7 +133,8 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
         <table className={tableStyles.table}>
           <thead className='uppercase'>
             <tr className='border-be'>
-              <th className='leading-6 plb-4 pli-2 pis-6 text-left'>Date</th>
+              <th className='leading-6 plb-4 pli-2 pis-6 text-left'>ID</th>
+              <th className='leading-6 plb-4 pli-2'>Date</th>
               <th className='leading-6 plb-4 pli-2'>Customer</th>
               <th className='leading-6 plb-4 pli-2'>Amount</th>
               <th className='leading-6 plb-4 pli-2'>Status</th>
@@ -142,12 +143,19 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
             </tr>
           </thead>
           <tbody>
-            {data?.orders.slice(0, 10).map(order => {
+            {data?.orders.slice(0, 10).map((order, index) => {
               const formattedDate = new Date(order.createdAt).toLocaleDateString();
 
               return (
                 <tr key={order._id} className='border-0'>
                   <td className='pli-2 plb-3 pis-6 text-left'>
+                    <div className='flex flex-col'>
+                      <Typography variant='body2' color='text.disabled' fontSize={16}>
+                        {index}.
+                      </Typography>
+                    </div>
+                  </td>
+                  <td className='pli-2 plb-3'>
                     <div className='flex flex-col'>
                       <Typography color='text.primary'>Order Date:</Typography>
                       <Typography variant='body2' color='text.disabled'>

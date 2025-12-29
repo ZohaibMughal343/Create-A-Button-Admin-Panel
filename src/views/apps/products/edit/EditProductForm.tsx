@@ -213,7 +213,7 @@ const EditProductForm = ({ id }: { id: string }) => {
                 >
                   <MenuItem value={'circle'}>Circle</MenuItem>
                   <MenuItem value={'square'}>Square</MenuItem>
-                  <MenuItem value={'triangle'}>Triangle</MenuItem>
+                  {/* <MenuItem value={'triangle'}>Triangle</MenuItem> */}
                 </CustomTextField>
 
                 <ErrorMsg msg={errors?.canvas_shape?.message as string} />

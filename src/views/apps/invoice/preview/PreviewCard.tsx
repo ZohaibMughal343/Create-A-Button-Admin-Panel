@@ -238,7 +238,7 @@ const PreviewCard = ({
                 </div>
               </Grid>
 
-              {shipmentData.selected_rate && (
+              {/* {shipmentData.selected_rate && (
                 <Grid item xs={12}>
                   <Typography className='font-medium' color='text.primary'>
                     Selected Rate:
@@ -263,7 +263,7 @@ const PreviewCard = ({
                     </div>
                   </div>
                 </Grid>
-              )}
+              )} */}
 
               {(shipmentData.tracking_number || shipmentData.tracking_url) && (
                 <Grid item xs={12}>
