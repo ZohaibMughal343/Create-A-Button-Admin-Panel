@@ -16,13 +16,19 @@ import {
 } from '@mui/material';
 
 import classnames from 'classnames';
-import Image from 'next/image';
+
+// Next Imports
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 // import CategoryImgUpload from '../globalImgUpload';
 import ErrorMsg from '@/components/common/error-msg';
 import tableStyles from '@core/styles/table.module.css';
 import OptionMenu from '@core/components/option-menu';
 import CustomTextField from '@core/components/mui/TextField';
+
+// Util Imports
+import { getLocalizedUrl } from '@/utils/i18n';
 
 import {
   createColumnHelper,
@@ -36,6 +42,9 @@ import {
   getSortedRowModel,
   useReactTable
 } from '@tanstack/react-table';
+
+// Type Imports
+import type { Locale } from '@configs/i18n';
 
 import CategoryChildren from '../categoryChildren';
 import useCategorySubmit from '@/hooks/useCategorySubmit';
@@ -62,6 +71,9 @@ const CategoryTables = () => {
       setFilteredData(categories.result);
     }
   }, [categories]);
+
+  // Hooks
+  const { lang: locale } = useParams();
 
   const columnHelper = createColumnHelper<ICategoryItem>();
 
@@ -110,30 +122,39 @@ const CategoryTables = () => {
               <i className='tabler-trash text-textSecondary' />
             </IconButton>
 
-            <OptionMenu
+            <IconButton>
+              <Link
+                href={getLocalizedUrl(`dashboard/products/category/${row.original._id}`, locale as Locale)}
+                className='flex'
+              >
+                <i className='tabler-pencil text-textSecondary' />
+              </Link>
+            </IconButton>
+
+            {/* <OptionMenu
               iconButtonProps={{ size: 'medium' }}
               iconClassName='text-textSecondary'
               options={[
-                {
-                  text: 'Download',
-                  icon: 'tabler-download',
-                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                },
-                {
-                  text: 'Edit',
-                  icon: 'tabler-pencil',
-                  href: `/en/dashboard/products/category/${row.original._id}`,
-                  linkProps: {
-                    className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
-                  }
-                }
+                // {
+                //   text: 'Download',
+                //   icon: 'tabler-download',
+                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                // },
+                // {
+                //   text: 'Edit',
+                //   icon: 'tabler-pencil',
+                //   href: `/en/dashboard/products/category/${row.original._id}`,
+                //   linkProps: {
+                //     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
+                //   }
+                // }
                 // {
                 //   text: 'Duplicate',
                 //   icon: 'tabler-copy',
                 //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
                 // }
               ]}
-            />
+            /> */}
           </div>
         )
       })

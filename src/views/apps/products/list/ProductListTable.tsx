@@ -16,7 +16,6 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import MenuItem from '@mui/material/MenuItem';
 import TablePagination from '@mui/material/TablePagination';
-import type { TextFieldProps } from '@mui/material/TextField';
 
 // Third-party Imports
 import classnames from 'classnames';
@@ -169,23 +168,24 @@ const ProductListTable = () => {
             <IconButton onClick={() => deleteProduct(row.original._id)}>
               <i className='tabler-trash text-textSecondary' />
             </IconButton>
-            {/* <IconButton>
+            <IconButton>
               <Link
-                href={getLocalizedUrl(`/apps/invoice/preview/${row.original._id}`, locale as Locale)}
+                href={getLocalizedUrl(`dashboard/products/edit/${row.original._id}`, locale as Locale)}
                 className='flex'
               >
-                <i className='tabler-eye text-textSecondary' />
+                <i className='tabler-pencil text-textSecondary' />
               </Link>
-            </IconButton> */}
-            <OptionMenu
+            </IconButton>
+
+            {/* <OptionMenu
               iconButtonProps={{ size: 'medium' }}
               iconClassName='text-textSecondary'
               options={[
-                // {
-                //   text: 'Download',
-                //   icon: 'tabler-download',
-                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                // },
+                {
+                  text: 'Download',
+                  icon: 'tabler-download',
+                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
+                },
                 {
                   text: 'Edit',
                   icon: 'tabler-pencil',
@@ -193,14 +193,14 @@ const ProductListTable = () => {
                   linkProps: {
                     className: 'flex items-center is-full plb-2 pli-4 gap-2 text-textSecondary'
                   }
+                },
+                {
+                  text: 'Duplicate',
+                  icon: 'tabler-copy',
+                  menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
                 }
-                // {
-                //   text: 'Duplicate',
-                //   icon: 'tabler-copy',
-                //   menuItemProps: { className: 'flex items-center gap-2 text-textSecondary' }
-                // }
               ]}
-            />
+            /> */}
           </div>
         ),
         enableSorting: false

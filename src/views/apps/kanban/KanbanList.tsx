@@ -181,11 +181,11 @@ const KanbanList = (props: KanbanListProps) => {
                     onClick: () => setEditDisplay(!editDisplay)
                   }
                 },
-                {
-                  text: 'Delete',
-                  icon: 'tabler-trash',
-                  menuItemProps: { className: 'flex items-center gap-2', onClick: handleDeleteColumn }
-                }
+                // {
+                //   text: 'Delete',
+                //   icon: 'tabler-trash',
+                //   menuItemProps: { className: 'flex items-center gap-2', onClick: handleDeleteColumn }
+                // }
               ]}
             />
           </div>
