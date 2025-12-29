@@ -328,9 +328,11 @@ const ProductListTable = () => {
               <MenuItem value='50'>50</MenuItem>
             </CustomTextField>
           </div>
-          <Button variant='contained' startIcon={<i className='tabler-plus' />}>
-            <Link href={`/${locale}/dashboard/products/add`}> Create Product</Link>
-          </Button>
+          <Link href={`/${locale}/dashboard/products/add`}>
+            <Button variant='contained' startIcon={<i className='tabler-plus' />}>
+              Create Product
+            </Button>
+          </Link>
         </div>
       </CardContent>
       <div className='overflow-x-auto'>
