@@ -6,13 +6,14 @@ import upload_default from '@/assets/Icons/upload.png';
 
 type IPropType = {
   file: { url: string };
+  inputRef?: React.RefObject<HTMLInputElement>;
   setImgUrl: React.Dispatch<React.SetStateAction<string>>;
   setImage: React.Dispatch<React.SetStateAction<File | null>>;
   isCenter?: boolean;
   setValue?: (field: string, value: string) => void;
 };
 
-const UploadImage = ({ file, setImgUrl, setImage, setValue, isCenter = false }: IPropType) => {
+const UploadImage = ({ file, inputRef, setImgUrl, setImage, setValue, isCenter = false }: IPropType) => {
   return (
     <>
       {file.url && (
@@ -29,6 +30,7 @@ const UploadImage = ({ file, setImgUrl, setImage, setValue, isCenter = false }: 
               onClick={() => {
                 setImgUrl('');
                 setImage(null);
+                inputRef && inputRef.current && (inputRef.current.value = '');
                 setValue && setValue('product_name', '');
               }}
               type='button'

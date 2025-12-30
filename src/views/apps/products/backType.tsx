@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Box, Typography, Button, Grid } from '@mui/material';
 import CustomTextField from '@/@core/components/mui/TextField';
-import { UseFormRegister } from 'react-hook-form';
 
 type BackItem = { name: string; price: number };
 
@@ -18,12 +17,24 @@ const BackType = ({ backType, setbackType, default_value }: IPropType) => {
     }
   }, [default_value, setbackType]);
 
+  const normalizeNumber = (value: string) => {
+    const parsed = parseFloat(value);
+
+    // Block invalid or negative values
+    if (Number.isNaN(parsed) || parsed < 0) return '0.00';
+    return parsed.toFixed(2);
+  };
+
   const handleChange = (index: number, field: keyof BackItem, value: string) => {
     const updated = [...backType];
 
-    const newItem = { ...updated[index], [field]: field === 'price' ? Number(value) : value };
+    if (field === 'price') {
+      const parsed = parseFloat(normalizeNumber(value));
+      updated[index] = { ...updated[index], [field]: parsed };
+    } else {
+      updated[index] = { ...updated[index], [field]: value };
+    }
 
-    updated[index] = newItem;
     setbackType(updated);
   };
 
@@ -41,6 +52,7 @@ const BackType = ({ backType, setbackType, default_value }: IPropType) => {
               <CustomTextField
                 fullWidth
                 placeholder='e.g. Basic Plan'
+                type='text'
                 value={item.name}
                 onChange={e => handleChange(index, 'name', e.target.value)}
               />

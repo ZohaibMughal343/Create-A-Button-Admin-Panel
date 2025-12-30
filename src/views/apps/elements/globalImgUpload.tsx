@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@mui/material';
 import UploadImage from './uploadImage';
@@ -19,11 +19,13 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
   const [elementPreviewUrl, setElementPreviewUrl] = useState<string>('');
   const { handleElementUpload } = useUploadSvg();
 
+  const hiddenFileInputRef = useRef<HTMLInputElement>(null);
   const upload_img = elementPreviewUrl ? (
     <UploadImage
       file={{
         url: elementPreviewUrl
       }}
+      inputRef={hiddenFileInputRef}
       isCenter={true}
       setImgUrl={setElementPreviewUrl}
       setImage={setImage}
@@ -47,11 +49,13 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
       </div>
       <div className=''>
         <input
+          ref={hiddenFileInputRef}
           onChange={event => handleElementUpload(event, setImage, setElementPreviewUrl)}
           type='file'
           name='image'
           id='elementImage'
           className='hidden'
+          accept='image/svg+xml'
         />
         <label htmlFor='elementImage'>
           <Button variant='outlined' component='span' className='w-full'>

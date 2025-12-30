@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { Button } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import UploadImage from './uploadImage';
 import useUploadImage from '@/hooks/useUploadImg';
 import upload_default from '@/assets/Icons/upload.png';
@@ -19,11 +19,13 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string>('');
   const { handleImageUpload } = useUploadImage();
 
+  const hiddenFileInputRef = useRef<HTMLInputElement>(null);
   const upload_img = imagePreviewUrl ? (
     <UploadImage
       file={{
         url: imagePreviewUrl
       }}
+      inputRef={hiddenFileInputRef}
       isCenter={true}
       setImgUrl={setImagePreviewUrl}
       setImage={setImage}
@@ -51,11 +53,13 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
       </span>
       <div className=''>
         <input
+          ref={hiddenFileInputRef}
           onChange={event => handleImageUpload(event, setImage, setImagePreviewUrl)}
           type='file'
           name='image'
           id='categoryImage'
           className='hidden'
+          accept='image/jpg, image/png, image/jpeg'
         />
         <label htmlFor='categoryImage'>
           <Button variant='outlined' component='span' className='w-full'>
