@@ -48,9 +48,9 @@ const PreviewCard = ({
                 </div>
                 <div className='flex flex-col items-start sm:items-end gap-4'>
                   <Typography variant='h5'>{`Invoice #${invoiceData?._id.slice(0, 8)}`}</Typography>
-                  <Typography>{`Order ID: ${invoiceData?.orderId}`}</Typography>
-                  <Typography>{`Payment: ${invoiceData?.paymentMethod} (${invoiceData?.paymentStatus})`}</Typography>
-                  <Typography>{`Status: ${invoiceData?.status}`}</Typography>
+                  <Typography color='text.primary'>{`Order ID: ${invoiceData?.orderId.split('_')[0]}`}</Typography>
+                  <Typography color='text.primary'>{`Payment: ${invoiceData?.paymentMethod} (${invoiceData?.paymentStatus})`}</Typography>
+                  <Typography color='text.primary'>{`Status: ${invoiceData?.status}`}</Typography>
                 </div>
               </div>
             </div>

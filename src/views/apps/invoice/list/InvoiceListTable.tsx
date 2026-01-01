@@ -73,16 +73,23 @@ type InvoiceStatusObj = {
   };
 };
 
+const isMatchingDate = (date: string | Date, searchValue: string) => {
+  if (!date || !searchValue) return false;
+
+  const formattedDate = dayjs(date).format('MMM D YYYY').toLowerCase();  // ISO format
+  return formattedDate.includes(searchValue);
+};
+
 const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
   // Rank the item
-  const itemRank = rankItem(row.getValue(columnId), value);
+  const searchValue = String(value).toLowerCase().trim();
+  const itemRank = rankItem(row.getValue(columnId), searchValue);
 
   // Store the itemRank info
-  addMeta({
-    itemRank
-  });
+  addMeta({ itemRank });
 
   // Return if the item should be filtered in/out
+  if (isMatchingDate(row.original.createdAt, searchValue)) return true;
   return itemRank.passed;
 };
 
@@ -121,7 +128,7 @@ const statusMap: Record<keyof IStatusType, StatusColor> = {
 const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
   const [updateStatus, { isLoading }] = useUpdateStatusMutation();
 
-  const statusColors: Record<string, { bg: string, color: string }> = {
+  const statusColors: Record<string, { bg: string; color: string }> = {
     delivered: { bg: '#28C76f29', color: '#28C76F' },
     processing: { bg: '#00BAD129', color: '#00BAD1' },
     pending: { bg: '#FF9F4329', color: '#FF9F43' },
@@ -135,33 +142,41 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
   const menuItemSx = {
     '&:hover': {
       backgroundColor: '#7367F029',
-      color: '#7367F0',
-    },
-  }
+      color: '#7367F0'
+    }
+  };
 
   return (
     <CustomTextField
       select
       id={`select-status-${row.original._id}`}
       value={row.original.status}
-      onChange={e =>
-        handleStatusChange(row.original._id, e.target.value as keyof IStatusType)
-      }
+      onChange={e => handleStatusChange(row.original._id, e.target.value as keyof IStatusType)}
       className='max-sm:is-full sm:is-[160px]'
       SelectProps={{ displayEmpty: true }}
       sx={{
         '& .MuiSelect-select': {
           backgroundColor: statusColors[row.original.status].bg ?? '#6B728029',
           color: statusColors[row.original.status].color ?? '#6B7280',
-          fontWeight: 600,
+          fontWeight: 600
         }
       }}
     >
-      <MenuItem value='' sx={menuItemSx}>Select Status</MenuItem>
-      <MenuItem value='delivered' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Delivered'}</MenuItem>
-      <MenuItem value='processing' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Processing'}</MenuItem>
-      <MenuItem value='pending' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Pending'}</MenuItem>
-      <MenuItem value='cancel' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Cancelled'}</MenuItem>
+      <MenuItem value='' sx={menuItemSx}>
+        Select Status
+      </MenuItem>
+      <MenuItem value='delivered' sx={menuItemSx}>
+        {isLoading ? 'Loading...' : 'Delivered'}
+      </MenuItem>
+      <MenuItem value='processing' sx={menuItemSx}>
+        {isLoading ? 'Loading...' : 'Processing'}
+      </MenuItem>
+      <MenuItem value='pending' sx={menuItemSx}>
+        {isLoading ? 'Loading...' : 'Pending'}
+      </MenuItem>
+      <MenuItem value='cancel' sx={menuItemSx}>
+        {isLoading ? 'Loading...' : 'Cancelled'}
+      </MenuItem>
     </CustomTextField>
   );
 };
@@ -183,8 +198,13 @@ const InvoiceListTable = () => {
 
   useEffect(() => {
     if (orders?.data) {
-      setData(orders?.data!);
-      setFilteredData(orders?.data!);
+      const enhancedData = orders.data.map(order => ({
+        ...order,
+        createdAt: dayjs(order.createdAt).format('MMM D YYYY').toLowerCase() // ISO format
+      }));
+
+      setData(enhancedData);
+      setFilteredData(enhancedData);
     }
   }, [orders]);
 
@@ -193,7 +213,7 @@ const InvoiceListTable = () => {
       columnHelper.accessor('name', {
         header: 'Customer',
         cell: ({ row }) => (
-          <Typography className='font-medium' color='text.primary'>
+          <Typography className='font-medium whitespace-normal break-all line-clamp-2 truncate w-[180px]' color='text.primary'>
             {row.original.name}
           </Typography>
         )
@@ -226,7 +246,7 @@ const InvoiceListTable = () => {
         )
       }),
       columnHelper.accessor('createdAt', {
-        header: () => <div className='text-center'>Date</div>,
+        header: () => <div className='text-center'>Order Date</div>,
         cell: ({ row }) => (
           <Typography className='text-center'>{dayjs(row.original.createdAt).format('MMM D, YYYY')}</Typography>
         )

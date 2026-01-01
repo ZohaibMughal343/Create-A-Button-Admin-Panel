@@ -138,9 +138,9 @@ const useProductSubmit = () => {
 
       if ('error' in res) {
         if ('data' in res.error!) {
-          const errorData = res.error.data as { message?: string; errorMessages?: { path: string; message: string }[] };
-          if (errorData.errorMessages && Array.isArray(errorData.errorMessages)) {
-            const errorMessage = errorData.errorMessages.map(err => err.message).join(', ');
+          const errorData = res.error.data as { message?: string; errors?: { field: string; message: string }[] };
+          if (errorData.errors && Array.isArray(errorData.errors)) {
+            const errorMessage = errorData.errors.map(err => err.message)[0]; // .join(', ');
             return notifyError(errorMessage);
           }
           if (typeof errorData.message === 'string') {
@@ -224,9 +224,9 @@ const useProductSubmit = () => {
 
       if ('error' in res) {
         if ('data' in res.error!) {
-          const errorData = res.error.data as { message?: string; errorMessages?: { path: string; message: string }[] };
-          if (errorData.errorMessages && Array.isArray(errorData.errorMessages)) {
-            const errorMessage = errorData.errorMessages.map(err => err.message).join(', ');
+          const errorData = res.error.data as { message?: string; errors?: { field: string; message: string }[] };
+          if (errorData.errors && Array.isArray(errorData.errors)) {
+            const errorMessage = errorData.errors.map(err => err.message)[0]; // .join(', ');
             return notifyError(errorMessage);
           }
           if (typeof errorData.message === 'string') {

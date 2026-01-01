@@ -92,7 +92,11 @@ const FontTable = () => {
       columnHelper.accessor('font_name', {
         header: 'Font Name',
         cell: ({ row }) => {
-          return <Typography>{row.original.font_name}</Typography>;
+          return (
+            <Typography className='font-medium whitespace-normal break-all line-clamp-2 truncate w-[180px]' color='text.primary'>
+              {row.original.font_name}
+            </Typography>
+          );
         }
       }),
       columnHelper.accessor('font', {
@@ -110,7 +114,7 @@ const FontTable = () => {
           return (
             <>
               <style dangerouslySetInnerHTML={{ __html: fontFace }} />
-              <Typography sx={{ fontFamily: `'${fontName}'`, fontSize: 16 }}>
+              <Typography sx={{ fontFamily: `'${fontName}'`, fontSize: 16 }} className='line-clamp-1 w-80'>
                 The quick brown fox jumps over the lazy dog.
               </Typography>
             </>
@@ -126,10 +130,7 @@ const FontTable = () => {
               <i className='tabler-trash text-textSecondary' />
             </IconButton>
             <IconButton>
-              <Link
-                href={getLocalizedUrl(`dashboard/fonts/${row.original._id}`, locale as Locale)}
-                className='flex'
-              >
+              <Link href={getLocalizedUrl(`dashboard/fonts/${row.original._id}`, locale as Locale)} className='flex'>
                 <i className='tabler-pencil text-textSecondary' />
               </Link>
             </IconButton>

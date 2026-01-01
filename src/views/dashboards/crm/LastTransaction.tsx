@@ -38,7 +38,7 @@ const statusMap: Record<keyof IStatusType, StatusColor> = {
 const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
   const [updateStatus, { isLoading }] = useUpdateStatusMutation();
 
-  const statusColors: Record<string, { bg: string, color: string }> = {
+  const statusColors: Record<string, { bg: string; color: string }> = {
     delivered: { bg: '#28C76f29', color: '#28C76F' },
     processing: { bg: '#00BAD129', color: '#00BAD1' },
     pending: { bg: '#FF9F4329', color: '#FF9F43' },
@@ -52,9 +52,9 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
   const menuItemSx = {
     '&:hover': {
       backgroundColor: '#7367F029',
-      color: '#7367F0',
-    },
-  }
+      color: '#7367F0'
+    }
+  };
 
   return (
     <CustomTextField
@@ -68,15 +68,25 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
         '& .MuiSelect-select': {
           backgroundColor: statusColors[row.original.status].bg ?? '#6B728029',
           color: statusColors[row.original.status].color ?? '#6B7280',
-          fontWeight: 600,
+          fontWeight: 600
         }
       }}
     >
-      <MenuItem value='' sx={menuItemSx}>Select Status</MenuItem>
-      <MenuItem value='delivered' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Delivered'}</MenuItem>
-      <MenuItem value='processing' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Processing'}</MenuItem>
-      <MenuItem value='pending' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Pending'}</MenuItem>
-      <MenuItem value='cancel' sx={menuItemSx}>{isLoading ? 'Loading...' : 'Cancelled'}</MenuItem>
+      <MenuItem value='' sx={menuItemSx}>
+        Select Status
+      </MenuItem>
+      <MenuItem value='delivered' sx={menuItemSx}>
+        {isLoading ? 'Loading...' : 'Delivered'}
+      </MenuItem>
+      <MenuItem value='processing' sx={menuItemSx}>
+        {isLoading ? 'Loading...' : 'Processing'}
+      </MenuItem>
+      <MenuItem value='pending' sx={menuItemSx}>
+        {isLoading ? 'Loading...' : 'Pending'}
+      </MenuItem>
+      <MenuItem value='cancel' sx={menuItemSx}>
+        {isLoading ? 'Loading...' : 'Cancelled'}
+      </MenuItem>
     </CustomTextField>
   );
 };
@@ -134,7 +144,7 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
           <thead className='uppercase'>
             <tr className='border-be'>
               <th className='leading-6 plb-4 pli-2 pis-6 text-left'>ID</th>
-              <th className='leading-6 plb-4 pli-2'>Date</th>
+              <th className='leading-6 plb-4 pli-2'>Order Date</th>
               <th className='leading-6 plb-4 pli-2'>Customer</th>
               <th className='leading-6 plb-4 pli-2'>Amount</th>
               <th className='leading-6 plb-4 pli-2'>Status</th>
@@ -157,14 +167,16 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
                   </td>
                   <td className='pli-2 plb-3'>
                     <div className='flex flex-col'>
-                      <Typography color='text.primary'>Order Date:</Typography>
+                      {/* <Typography color='text.primary'>Order Date:</Typography> */}
                       <Typography variant='body2' color='text.disabled'>
                         {formattedDate}
                       </Typography>
                     </div>
                   </td>
                   <td className='pli-2 plb-3'>
-                    <Typography color='text.primary'>{order.name}</Typography>
+                    <Typography className='font-medium whitespace-normal break-all line-clamp-2 truncate w-[180px]' color='text.primary'>
+                      {order.name}
+                    </Typography>
                   </td>
                   <td className='pli-2 plb-3'>
                     <Typography color='text.primary'>${order.totalAmount.toLocaleString()}</Typography>
