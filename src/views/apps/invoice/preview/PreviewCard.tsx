@@ -178,7 +178,7 @@ const PreviewCard = ({
                 </Typography>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid item xs={12} mt={4}>
                 <Grid container spacing={6}>
                   <Grid item xs={12} sm={6}>
                     <Typography className='font-medium' color='text.primary'>
@@ -208,7 +208,7 @@ const PreviewCard = ({
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid item xs={12} mt={4}>
                 <Typography className='font-medium' color='text.primary'>
                   Parcels:
                 </Typography>
@@ -220,7 +220,7 @@ const PreviewCard = ({
                         <th className='p-3 text-left'>Width</th>
                         <th className='p-3 text-left'>Height</th>
                         <th className='p-3 text-left'>Weight</th>
-                        <th className='p-3 text-left'>Package</th>
+                        <th className='p-3 text-left'>Packaging</th>
                       </tr>
                     </thead>
                     <tbody>

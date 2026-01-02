@@ -79,7 +79,11 @@ const useTemplateSubmit = () => {
       const res = await addTemplate(formData);
       if ('error' in res) {
         if ('data' in res.error!) {
-          const errorData = res.error.data as { message?: string };
+          const errorData = res.error.data as { message?: string; errors?: { field: string; message: string }[] };
+          if (errorData.errors && Array.isArray(errorData.errors)) {
+            const errorMessage = errorData.errors.map(err => err.message)[0]; // .join(', ');
+            return notifyError(errorMessage);
+          }
           if (typeof errorData.message === 'string') {
             return notifyError(errorData.message);
           }
@@ -128,7 +132,11 @@ const useTemplateSubmit = () => {
       const res = await editTemplate({ id, formData });
       if ('error' in res) {
         if ('data' in res.error!) {
-          const errorData = res.error.data as { message?: string };
+          const errorData = res.error.data as { message?: string; errors?: { field: string; message: string }[] };
+          if (errorData.errors && Array.isArray(errorData.errors)) {
+            const errorMessage = errorData.errors.map(err => err.message)[0]; // .join(', ');
+            return notifyError(errorMessage);
+          }
           if (typeof errorData.message === 'string') {
             return notifyError(errorData.message);
           }
