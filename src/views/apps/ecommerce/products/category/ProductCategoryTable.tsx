@@ -26,6 +26,7 @@ import {
   getFacetedUniqueValues,
   getFacetedMinMaxValues,
   getPaginationRowModel,
+  Header,
   getSortedRowModel
 } from '@tanstack/react-table'
 import type { ColumnDef, FilterFn } from '@tanstack/react-table'
@@ -336,15 +337,16 @@ const ProductCategoryTable = () => {
                         <>
                           <div
                             className={classnames({
-                              'flex items-center': header.column.getIsSorted(),
+                              'flex items-center gap-1.5': header.column.getIsSorted() || true,
                               'cursor-pointer select-none': header.column.getCanSort()
                             })}
                             onClick={header.column.getToggleSortingHandler()}
                           >
                             {flexRender(header.column.columnDef.header, header.getContext())}
                             {{
-                              asc: <i className='tabler-chevron-up text-xl' />,
-                              desc: <i className='tabler-chevron-down text-xl' />
+                              asc: <i className='tabler-arrow-up text-xl' />,
+                              desc: <i className='tabler-arrow-down text-xl' />,
+                              false: <i className='tabler-arrows-sort text-xl' />,
                             }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null}
                           </div>
                         </>
@@ -389,7 +391,7 @@ const ProductCategoryTable = () => {
             table.setPageIndex(page)
           }}
         />
-      </Card>
+      </Card >
       <AddCategoryDrawer
         open={addCategoryOpen}
         categoryData={data}

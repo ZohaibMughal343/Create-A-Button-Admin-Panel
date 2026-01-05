@@ -42,6 +42,7 @@ import {
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
+  Header,
   useReactTable
 } from '@tanstack/react-table';
 
@@ -278,6 +279,12 @@ const TemplateTables = () => {
     content = <ErrorMsg msg='No Template Found' />;
   }
 
+  const EXCLUDED_SORT_COLUMNS = ["action", "invoice", "update status", "description"];
+
+  const isSortable = (header: Header<any, unknown>) => {
+    return !EXCLUDED_SORT_COLUMNS.includes(header.column.columnDef.header!.toString().toLowerCase())
+  }
+
   if (!isLoading && !isError && templates?.success) {
     content = (
       <table className={tableStyles.table}>
@@ -290,16 +297,17 @@ const TemplateTables = () => {
                     <>
                       <div
                         className={classnames({
-                          'flex items-center': header.column.getIsSorted(),
+                          'flex items-center gap-1.5': header.column.getIsSorted() || true,
                           'cursor-pointer select-none': header.column.getCanSort()
                         })}
                         onClick={header.column.getToggleSortingHandler()}
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
-                        {{
-                          asc: <i className='tabler-chevron-up text-xl' />,
-                          desc: <i className='tabler-chevron-down text-xl' />
-                        }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null}
+                        {isSortable(header) && ({
+                          asc: <i className='tabler-arrow-up text-xl' />,
+                          desc: <i className='tabler-arrow-down text-xl' />,
+                          false: <i className='tabler-arrows-sort text-xl' />,
+                        }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null)}
                       </div>
                     </>
                   )}
@@ -308,31 +316,33 @@ const TemplateTables = () => {
             </tr>
           ))}
         </thead>
-        {table?.getFilteredRowModel()?.rows?.length === 0 ? (
-          <tbody>
-            <tr>
-              <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
-                No data available
-              </td>
-            </tr>
-          </tbody>
-        ) : (
-          <tbody>
-            {table
-              ?.getRowModel()
-              ?.rows?.slice(0, table.getState().pagination.pageSize)!
-              .map(row => {
-                return (
-                  <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
-                    {row.getVisibleCells().map(cell => (
-                      <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                    ))}
-                  </tr>
-                );
-              })}
-          </tbody>
-        )}
-      </table>
+        {
+          table?.getFilteredRowModel()?.rows?.length === 0 ? (
+            <tbody>
+              <tr>
+                <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
+                  No data available
+                </td>
+              </tr>
+            </tbody>
+          ) : (
+            <tbody>
+              {table
+                ?.getRowModel()
+                ?.rows?.slice(0, table.getState().pagination.pageSize)!
+                .map(row => {
+                  return (
+                    <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
+                      {row.getVisibleCells().map(cell => (
+                        <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                      ))}
+                    </tr>
+                  );
+                })}
+            </tbody>
+          )
+        }
+      </table >
     );
   }
 

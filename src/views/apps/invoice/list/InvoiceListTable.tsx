@@ -31,6 +31,7 @@ import {
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
+  Header,
   useReactTable
 } from '@tanstack/react-table';
 import classnames from 'classnames';
@@ -231,7 +232,7 @@ const InvoiceListTable = () => {
         cell: ({ row }) => <Typography className='text-center'>{`$${row.original.totalAmount}`}</Typography>
       }),
       columnHelper.accessor('status', {
-        header: () => <div className='text-center'>Status</div>,
+        header: "Status",
         cell: ({ row }) => (
           <div>
             {row.original.status && (
@@ -246,13 +247,13 @@ const InvoiceListTable = () => {
         )
       }),
       columnHelper.accessor('createdAt', {
-        header: () => <div className='text-center'>Order Date</div>,
+        header: "Order Date",
         cell: ({ row }) => (
           <Typography className='text-center'>{dayjs(row.original.createdAt).format('MMM D, YYYY')}</Typography>
         )
       }),
       columnHelper.accessor('action', {
-        header: () => <div className='text-center'>Update Status</div>,
+        header: "Update Status",
         cell: ({ row }) => (
           <div className='flex items-center justify-center'>
             <SimpleSelectField row={row} />
@@ -261,7 +262,8 @@ const InvoiceListTable = () => {
         enableSorting: false
       }),
       columnHelper.accessor('invoice', {
-        header: () => <div className='text-center'>Invoice</div>,
+        header: 'Invoice',
+        enableSorting: false,
         cell: ({ row }) => (
           <div className='flex items-center justify-end gap-2'>
             <Link href={`/${locale}/dashboard/orders/${row.original._id}`}>
@@ -361,6 +363,12 @@ const InvoiceListTable = () => {
     );
   }
 
+  const EXCLUDED_SORT_COLUMNS = ["action", "invoice", "update status", "description"];
+
+  const isSortable = (header: Header<any, unknown>) => {
+    return !EXCLUDED_SORT_COLUMNS.includes(header.column.columnDef.header!.toString().toLowerCase())
+  }
+
   return (
     <Card>
       <CardContent className='flex justify-between flex-col items-start md:items-center md:flex-row gap-4'>
@@ -423,16 +431,17 @@ const InvoiceListTable = () => {
                       <>
                         <div
                           className={classnames({
-                            'flex items-center': header.column.getIsSorted(),
+                            'flex items-center gap-1.5': header.column.getIsSorted() || true,
                             'cursor-pointer select-none': header.column.getCanSort()
                           })}
                           onClick={header.column.getToggleSortingHandler()}
                         >
                           {flexRender(header.column.columnDef.header, header.getContext())}
-                          {{
-                            asc: <i className='tabler-chevron-up text-xl' />,
-                            desc: <i className='tabler-chevron-down text-xl' />
-                          }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null}
+                          {isSortable(header) && ({
+                            asc: <i className='tabler-arrow-up text-xl' />,
+                            desc: <i className='tabler-arrow-down text-xl' />,
+                            false: <i className='tabler-arrows-sort text-xl' />,
+                          }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null)}
                         </div>
                       </>
                     )}
@@ -477,7 +486,7 @@ const InvoiceListTable = () => {
         }}
         onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
       />
-    </Card>
+    </Card >
   );
 };
 
