@@ -6,7 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 
 const useTemplateSubmit = () => {
   const [templateImg, setTemplateImg] = useState<File | null>(null);
-  const [templateJson, setTemplateJson] = useState<string>('');
+  const [templateJson, setTemplateJson] = useState<File | null>(null);
   const [name, setName] = useState<string>('');
   const [error, setError] = useState<string>('');
   const [templateChildren, setTemplateChildren] = useState<string[]>([]);

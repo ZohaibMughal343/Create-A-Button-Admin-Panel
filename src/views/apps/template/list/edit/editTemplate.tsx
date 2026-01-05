@@ -113,12 +113,12 @@ const EditTemplate = ({ id }: { id: string }) => {
             <TemplateJsonFile
               isSubmitted={isSubmitted}
               setJson={setTemplateJson}
-              image={templateJson}
+              jsonFile={templateJson?.name}
               default_json={templateData?.data?.templateJsonUrl}
             />
             <TemplateCategoryList register={register} default_value={templateData?.data?.templateCategoryId} />
 
-            <div className='flex flex-col justify-center gap-2 mb-4'>
+            {/* <div className='flex flex-col justify-center gap-2 mb-4'>
               <Typography className='hidden sm:block'>Select Plan</Typography>
               <CustomTextField
                 select
@@ -129,7 +129,7 @@ const EditTemplate = ({ id }: { id: string }) => {
                 <MenuItem value='standard'>Non Premium Plan</MenuItem>
                 <MenuItem value='premium'>Premium Plan</MenuItem>
               </CustomTextField>
-            </div>
+            </div> */}
 
             <div className='flex flex-col justify-center gap-2 mb-4'>
               <Typography className='hidden sm:block'>Template Type</Typography>

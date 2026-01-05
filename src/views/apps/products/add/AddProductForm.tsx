@@ -119,7 +119,7 @@ const AddProductForm = () => {
               />
               <ErrorMsg msg={errors?.title?.message as string} />
 
-              <Box mt={3}>
+              {/* <Box mt={3}>
                 <CustomTextField
                   {...register('sku', { required: 'SKU is required!' })}
                   label='SKU'
@@ -127,7 +127,7 @@ const AddProductForm = () => {
                   placeholder='FXSKU-123456'
                 />
                 <ErrorMsg msg={errors?.sku?.message as string} />
-              </Box>
+              </Box> */}
 
               <Box mt={3}>
                 <CustomTextField

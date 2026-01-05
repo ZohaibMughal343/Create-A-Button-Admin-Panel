@@ -128,15 +128,15 @@ const CategoryTables = () => {
           </Typography>
         )
       }),
-      columnHelper.accessor('description', {
-        header: 'Description',
-        enableSorting: false,
-        cell: ({ row }) => (
-          <Typography className='font-medium text-sm truncate w-96' color='text.primary'>
-            {row.original.description || 'No description'}
-          </Typography>
-        )
-      }),
+      // columnHelper.accessor('description', {
+      //   header: 'Description',
+      //   enableSorting: false,
+      //   cell: ({ row }) => (
+      //     <Typography className='font-medium text-sm truncate w-96' color='text.primary'>
+      //       {row.original.description || 'No description'}
+      //     </Typography>
+      //   )
+      // }),
       columnHelper.accessor('action', {
         header: 'Action',
         enableSorting: false,
@@ -308,9 +308,14 @@ const CategoryTables = () => {
                 .map(row => {
                   return (
                     <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
-                      {row.getVisibleCells().map(cell => (
-                        <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                      ))}
+                      {row.getVisibleCells().map(cell => {
+                        const isActionCell = cell.column.id === 'action';
+                        return (
+                          <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
+                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          </td>
+                        )
+                      })}
                     </tr>
                   );
                 })}

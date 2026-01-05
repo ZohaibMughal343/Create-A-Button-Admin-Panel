@@ -333,9 +333,14 @@ const TemplateTables = () => {
                 .map(row => {
                   return (
                     <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
-                      {row.getVisibleCells().map(cell => (
-                        <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                      ))}
+                      {row.getVisibleCells().map(cell => {
+                        const isActionCell = cell.column.id === 'action';
+                        return (
+                          <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
+                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          </td>
+                        )
+                      })}
                     </tr>
                   );
                 })}
@@ -404,10 +409,14 @@ const TemplateTables = () => {
                     <ErrorMsg msg={(errors?.template_name?.message as string) || ''} />
                   </div>
 
-                  <TemplateJsonFile isSubmitted={isSubmitted} setJson={setTemplateJson} image={templateJson} />
+                  <TemplateJsonFile
+                    isSubmitted={isSubmitted}
+                    setJson={setTemplateJson}
+                    jsonFile={templateJson?.name}
+                  />
                   <TemplateCategoryList register={register} />
 
-                  <div className='flex flex-col justify-center gap-2 mb-4'>
+                  {/* <div className='flex flex-col justify-center gap-2 mb-4'>
                     <Typography className='hidden sm:block'>Select Plan</Typography>
                     <CustomTextField
                       select
@@ -418,7 +427,7 @@ const TemplateTables = () => {
                       <MenuItem value='standard'>Non Premium Plan</MenuItem>
                       <MenuItem value='premium'>Premium Plan</MenuItem>
                     </CustomTextField>
-                  </div>
+                  </div> */}
 
                   <div className='flex flex-col justify-center gap-2 mb-4'>
                     <Typography className='hidden sm:block'>Template Type</Typography>

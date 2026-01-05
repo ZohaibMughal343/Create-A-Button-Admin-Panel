@@ -317,9 +317,9 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                         >
                           {flexRender(header.column.columnDef.header, header.getContext())}
                           {isSortable(header) && ({
-                            asc: <i className='tabler-arrow-up text-xl' />,
-                            desc: <i className='tabler-arrow-down text-xl' />,
-                            false: <i className='tabler-arrows-sort text-xl' />,
+                            asc: <i className='tabler-arrow-up text-gray-400 text-lg' />,
+                            desc: <i className='tabler-arrow-down text-gray-400 text-lg' />,
+                            false: <i className='tabler-arrows-sort text-gray-400 text-lg' />,
                           }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null)}
                         </div>
                       </>

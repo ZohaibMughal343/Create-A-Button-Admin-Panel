@@ -143,7 +143,7 @@ const EditProductForm = ({ id }: { id: string }) => {
               />
               <ErrorMsg msg={errors?.title?.message as string} />
 
-              <Box mt={3}>
+              {/* <Box mt={3}>
                 <CustomTextField
                   {...register('sku', { required: 'SKU is required!' })}
                   label='SKU'
@@ -152,7 +152,7 @@ const EditProductForm = ({ id }: { id: string }) => {
                   defaultValue={productData?.sku}
                 />
                 <ErrorMsg msg={errors?.sku?.message as string} />
-              </Box>
+              </Box> */}
 
               <Box mt={3}>
                 <CustomTextField

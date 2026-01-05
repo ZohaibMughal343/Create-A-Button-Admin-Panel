@@ -13,7 +13,6 @@ type IPropType = {
 const GlobalJsonUpload = ({ setJson, isSubmitted, default_json, jsonFile, setIsSubmitted }: IPropType) => {
   const [jsonFilePreviewUrl, setJsonFilePreviewUrl] = useState<string>('');
   const { handleJsonFileUpload } = useUploadJson();
-  const showDefaultjsonFile = default_json;
 
   const upload_json = jsonFile ? (
     <div className='text-center'>
@@ -52,7 +51,7 @@ const GlobalJsonUpload = ({ setJson, isSubmitted, default_json, jsonFile, setIsS
         </label>
       </div>
       <div className='text-center'>
-        <p className='text-sm text-gray-600 w-96 break-words text-start'>{default_json}</p>
+        {upload_json || (default_json ? <p className='text-sm text-gray-600 w-96 break-words text-start'>{default_json}</p> : null)}
       </div>
     </div>
   );

@@ -291,9 +291,14 @@ const CourseTable = ({ courseData }: { courseData?: Course[] }) => {
                 .map(row => {
                   return (
                     <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
-                      {row.getVisibleCells().map(cell => (
-                        <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                      ))}
+                      {row.getVisibleCells().map(cell => {
+                        const isActionCell = cell.column.id === 'action';
+                        return (
+                          <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
+                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          </td>
+                        )
+                      })}
                     </tr>
                   )
                 })}

@@ -70,7 +70,7 @@ const useProductSubmit = () => {
     // product data
     const productData: IAddProduct = {
       tags: undefined,
-      sku: data.sku,
+      // sku: data.sku,
       title: data.title,
       // parent: parent,
       // children: children,
@@ -93,7 +93,7 @@ const useProductSubmit = () => {
 
     console.log(productData);
 
-    formData.append('sku', productData.sku);
+    // formData.append('sku', productData.sku);
     formData.append('title', productData.title);
     // formData.append('parent', productData.parent);
     if (productData.image) {
@@ -161,7 +161,7 @@ const useProductSubmit = () => {
 
     // product data
     const productData: IAddProduct = {
-      sku: data.sku,
+      // sku: data.sku,
       title: data.title,
       // parent: parent,
       // children: children,
@@ -185,7 +185,7 @@ const useProductSubmit = () => {
 
     console.log(productData);
 
-    formData.append('sku', productData.sku);
+    // formData.append('sku', productData.sku);
     formData.append('title', productData.title);
     // formData.append('parent', productData.parent);
     if (productData.image) {

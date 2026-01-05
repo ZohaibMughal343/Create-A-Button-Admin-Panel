@@ -141,9 +141,9 @@ const ProductInformation = () => {
           <Grid item xs={12}>
             <CustomTextField fullWidth label='Product Name' placeholder='iPhone 14' />
           </Grid>
-          <Grid item xs={12} sm={6}>
+          {/* <Grid item xs={12} sm={6}>
             <CustomTextField fullWidth label='SKU' placeholder='FXSK123U' />
-          </Grid>
+          </Grid> */}
           <Grid item xs={12} sm={6}>
             <CustomTextField fullWidth label='Barcode' placeholder='0123-4567' />
           </Grid>

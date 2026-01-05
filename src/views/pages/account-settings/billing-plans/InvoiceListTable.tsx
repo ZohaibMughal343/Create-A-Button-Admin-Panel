@@ -386,9 +386,9 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                         >
                           {flexRender(header.column.columnDef.header, header.getContext())}
                           {isSortable(header) && ({
-                            asc: <i className='tabler-arrow-up text-xl' />,
-                            desc: <i className='tabler-arrow-down text-xl' />,
-                            false: <i className='tabler-arrows-sort text-xl' />,
+                            asc: <i className='tabler-arrow-up text-gray-400 text-lg' />,
+                            desc: <i className='tabler-arrow-down text-gray-400 text-lg' />,
+                            false: <i className='tabler-arrows-sort text-gray-400 text-lg' />,
                           }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null)}
                         </div>
                       </>
@@ -414,9 +414,14 @@ const InvoiceListTable = ({ invoiceData }: { invoiceData?: InvoiceType[] }) => {
                 .map(row => {
                   return (
                     <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
-                      {row.getVisibleCells().map(cell => (
-                        <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                      ))}
+                      {row.getVisibleCells().map(cell => {
+                        const isActionCell = cell.column.id === 'action';
+                        return (
+                          <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
+                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          </td>
+                        )
+                      })}
                     </tr>
                   );
                 })}

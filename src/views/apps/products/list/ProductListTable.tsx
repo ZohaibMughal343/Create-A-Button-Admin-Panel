@@ -142,14 +142,14 @@ const ProductListTable = () => {
           </Typography>
         )
       }),
-      columnHelper.accessor('sku', {
-        header: 'Sku',
-        cell: ({ row }) => (
-          <Typography className='font-medium' color='text.primary'>
-            {row.original.sku}
-          </Typography>
-        )
-      }),
+      // columnHelper.accessor('sku', {
+      //   header: 'Sku',
+      //   cell: ({ row }) => (
+      //     <Typography className='font-medium' color='text.primary'>
+      //       {row.original.sku}
+      //     </Typography>
+      //   )
+      // }),
       columnHelper.accessor('quantity', {
         header: 'Quantity',
         cell: ({ row }) => <Typography>{row.original.quantity}</Typography>
@@ -308,7 +308,7 @@ const ProductListTable = () => {
             placeholder='Search Product'
             className='max-sm:is-full sm:is-[250px]'
           />
-          <CustomTextField
+          {/* <CustomTextField
             select
             id='select-status'
             value={status}
@@ -319,7 +319,7 @@ const ProductListTable = () => {
             <MenuItem value=''>Product Status</MenuItem>
             <MenuItem value='active'>Active</MenuItem>
             <MenuItem value='inactive'>Inactive</MenuItem>
-          </CustomTextField>
+          </CustomTextField> */}
         </div>
         <div className='flex flex-col sm:flex-row items-center justify-between gap-4 is-full sm:is-auto'>
           <div className='flex items-center gap-2 is-full sm:is-auto'>
@@ -360,9 +360,9 @@ const ProductListTable = () => {
                         >
                           {flexRender(header.column.columnDef.header, header.getContext())}
                           {isSortable(header) && ({
-                            asc: <i className='tabler-arrow-up text-xl' />,
-                            desc: <i className='tabler-arrow-down text-xl' />,
-                            false: <i className='tabler-arrows-sort text-xl' />,
+                            asc: <i className='tabler-arrow-up text-gray-400 text-lg' />,
+                            desc: <i className='tabler-arrow-down text-gray-400 text-lg' />,
+                            false: <i className='tabler-arrows-sort text-gray-400 text-lg' />,
                           }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null)}
                         </div>
                       </>
@@ -388,9 +388,14 @@ const ProductListTable = () => {
                 .map(row => {
                   return (
                     <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
-                      {row.getVisibleCells().map(cell => (
-                        <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
-                      ))}
+                      {row.getVisibleCells().map(cell => {
+                        const isActionCell = cell.column.id === 'action';
+                        return (
+                          <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
+                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          </td>
+                        );
+                      })}
                     </tr>
                   );
                 })}

@@ -143,13 +143,13 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
         <table className={tableStyles.table}>
           <thead className='uppercase'>
             <tr className='border-be'>
-              <th className='leading-6 plb-4 pli-2 pis-6 text-left'>ID</th>
-              <th className='leading-6 plb-4 pli-2'>Order Date</th>
-              <th className='leading-6 plb-4 pli-2'>Customer</th>
-              <th className='leading-6 plb-4 pli-2'>Amount</th>
-              <th className='leading-6 plb-4 pli-2'>Status</th>
+              <th className='leading-6 plb-4 pli-2 w-24 pis-6 text-left'>ID</th>
+              <th className='leading-6 plb-4 pli-2 w-32'>Order Date</th>
+              <th className='leading-6 plb-4 pli-2 w-48'>Customer</th>
+              <th className='leading-6 plb-4 pli-2 w-32'>Amount</th>
+              <th className='leading-6 plb-4 pli-2 w-32'>Status</th>
               {/* <th className='leading-6 plb-4 pli-2'>Action</th> */}
-              <th className='leading-6 plb-4 pli-2 pie-6 text-right'>Invoice</th>
+              <th className='leading-6 plb-4 pli-2 w-32 pie-6 text-right'>Invoice</th>
             </tr>
           </thead>
           <tbody>
@@ -158,14 +158,14 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
 
               return (
                 <tr key={order._id} className='border-0'>
-                  <td className='pli-2 plb-3 pis-6 text-left'>
+                  <td className='pli-2 plb-3 w-24 pis-6 text-left'>
                     <div className='flex flex-col'>
                       <Typography variant='body2' color='text.disabled' fontSize={16}>
                         {index}.
                       </Typography>
                     </div>
                   </td>
-                  <td className='pli-2 plb-3'>
+                  <td className='pli-2 plb-3 w-32'>
                     <div className='flex flex-col'>
                       {/* <Typography color='text.primary'>Order Date:</Typography> */}
                       <Typography variant='body2' color='text.disabled'>
@@ -173,15 +173,15 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
                       </Typography>
                     </div>
                   </td>
-                  <td className='pli-2 plb-3'>
+                  <td className='pli-2 plb-3 w-48'>
                     <Typography className='font-medium whitespace-normal break-all line-clamp-2 truncate w-[180px]' color='text.primary'>
                       {order.name}
                     </Typography>
                   </td>
-                  <td className='pli-2 plb-3'>
+                  <td className='pli-2 plb-3 w-32'>
                     <Typography color='text.primary'>${order.totalAmount.toLocaleString()}</Typography>
                   </td>
-                  {/* <td className='pli-2 plb-3'>
+                  {/* <td className='pli-2 plb-3 w-32'>
                     {order.status && (
                       <Chip
                         variant='tonal'
@@ -191,10 +191,10 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
                       />
                     )}
                   </td> */}
-                  <td className='pli-2 plb-3'>
+                  <td className='pli-2 plb-3 w-32'>
                     <SimpleSelectField row={{ original: order } as Row<InvoiceTypeWithAction>} />
                   </td>
-                  <td className='pli-2 plb-3 pie-6 text-right'>
+                  <td className='pli-2 plb-3 w-32 pie-6 text-right'>
                     <div className='flex items-center justify-end gap-2'>
                       <Button
                         variant='outlined'

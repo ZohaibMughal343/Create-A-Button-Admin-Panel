@@ -30,7 +30,7 @@ export type InvoiceType = {
   balance: string | number;
   invoiceStatus: InvoiceStatus;
   product: string;
-  sku: string;
+  // sku: string;
   quantity: number;
   price: number;
   status: string;

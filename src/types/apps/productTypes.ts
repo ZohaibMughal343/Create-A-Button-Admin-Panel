@@ -1,6 +1,6 @@
 export interface IProduct {
   tags: string[] | undefined;
-  sku: string;
+  // sku: string;
   title: string;
   // parent: string;
   // children: string;
@@ -49,7 +49,7 @@ export interface ProductResponse {
 // IAddProduct
 export interface IAddProduct extends IProduct {
   tags: string[] | undefined;
-  sku: string;
+  // sku: string;
   title: string;
   // parent: string;
   // children: string;

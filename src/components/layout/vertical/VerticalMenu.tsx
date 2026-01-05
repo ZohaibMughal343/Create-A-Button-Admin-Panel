@@ -19,6 +19,8 @@ type RenderExpandIconProps = {
 type Props = {
   dictionary: Awaited<ReturnType<typeof getDictionary>>;
   scrollMenu: (container: any, isPerfectScrollbar: boolean) => void;
+  readonly isCollapsed: boolean;
+  readonly isHovered: boolean;
 };
 
 const RenderExpandIcon = ({ open, transitionDuration }: RenderExpandIconProps) => (
@@ -27,7 +29,7 @@ const RenderExpandIcon = ({ open, transitionDuration }: RenderExpandIconProps) =
   </StyledVerticalNavExpandIcon>
 );
 
-const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
+const VerticalMenu = ({ dictionary, scrollMenu, isCollapsed, isHovered }: Props) => {
   // Hooks
   const theme = useTheme();
   const router = useRouter();
@@ -39,6 +41,7 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
   const { lang: locale } = params;
 
   const ScrollWrapper = isBreakpointReached ? 'div' : PerfectScrollbar;
+  const isExpanded = !isCollapsed || isHovered;
 
   const onLoggingOut = async () => {
     localStorage.removeItem('token');
@@ -122,19 +125,19 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
         <GenerateVerticalMenu menuData={menuData(dictionary)} />
       </Menu> */}
       </ScrollWrapper>
-      <div className='flex items-center plb-2 pli-3'>
+      <div className='flex items-center justify-center plb-2 pli-3'>
         <Button
-          fullWidth
-          variant='contained'
+          fullWidth={isExpanded}
+          variant={isExpanded && 'contained'}
+          size={isExpanded ? 'medium' : 'large'}
           color='error'
-          size='medium'
           startIcon={<i className='tabler-logout-2' />}
           onClick={onLoggingOut}
           {...{
             sx: { '& .MuiButton-startIcon': { marginInlineStart: 1.5 } }
           }}
         >
-          Logout
+          {isExpanded && 'Logout'}
         </Button>
       </div>
     </>

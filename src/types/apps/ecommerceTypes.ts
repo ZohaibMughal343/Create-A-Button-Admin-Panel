@@ -44,7 +44,7 @@ export type ProductType = {
   productName: string;
   category: string;
   stock: boolean;
-  sku: number;
+  // sku: number;
   price: string;
   qty: number;
   status: string;
