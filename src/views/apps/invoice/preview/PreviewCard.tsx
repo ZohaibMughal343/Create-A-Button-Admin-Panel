@@ -220,17 +220,17 @@ const PreviewCard = ({
                         <th className='p-3 text-left'>Width</th>
                         <th className='p-3 text-left'>Height</th>
                         <th className='p-3 text-left'>Weight</th>
-                        <th className='p-3 text-left'>Packaging</th>
+                        <th className='p-3 text-left w-32'>Packaging</th>
                       </tr>
                     </thead>
                     <tbody>
                       {shipmentData.parcels.map((p, i) => (
                         <tr key={i} className='border-t'>
-                          <td className='p-3'>{p.length || '-'}</td>
-                          <td className='p-3'>{p.width || '-'}</td>
-                          <td className='p-3'>{p.height || '-'}</td>
-                          <td className='p-3'>{p.weight}</td>
-                          <td className='p-3'>{p.predefined_package || '-'}</td>
+                          <td className='p-3 text-left'>{p.length || '-'}</td>
+                          <td className='p-3 text-left'>{p.width || '-'}</td>
+                          <td className='p-3 text-left'>{p.height || '-'}</td>
+                          <td className='p-3 text-left'>{p.weight}</td>
+                          <td className='p-3 text-left w-32'>{p.predefined_package || '-'}</td>
                         </tr>
                       ))}
                     </tbody>

@@ -45,7 +45,7 @@ const GlobalFontUpload = ({ setFont, isSubmitted, default_font, font, setIsSubmi
         </label>
       </div>
       <div className='text-center'>
-        <p className='text-xs text-gray-600 w-96 break-words text-center'>{upload_file}</p>
+        <p className='text-xs text-gray-600 w-full break-words text-center'>{upload_file}</p>
       </div>
     </div>
   );

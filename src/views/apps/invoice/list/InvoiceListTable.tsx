@@ -181,6 +181,7 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
     </CustomTextField>
   );
 };
+
 const InvoiceListTable = () => {
   // States
   const [status, setStatus] = useState<InvoiceType['invoiceStatus']>('');
@@ -265,10 +266,13 @@ const InvoiceListTable = () => {
         header: 'Invoice',
         enableSorting: false,
         cell: ({ row }) => (
-          <div className='flex items-center justify-end gap-2'>
+          <div className='flex items-center'>
             <Link href={`/${locale}/dashboard/orders/${row.original._id}`}>
-              <Button variant='outlined' size='small' className='text-primary border-primary hover:bg-actionHover'>
+              {/* <Button variant='outlined' size='small' className='text-primary border-primary hover:bg-actionHover'>
                 <i className='tabler-eye text-[20px]' /> &nbsp; View
+              </Button> */}
+              <Button variant='tonal' size='small' className='text-primary hover:bg-actionHover'>
+                <i className='tabler-eye text-[22px]' />
               </Button>
             </Link>
             {/* <Button size='small' color='secondary' variant='tonal' className='capitalize' onClick={handlePrint}>
@@ -467,7 +471,7 @@ const InvoiceListTable = () => {
                   return (
                     <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
                       {row.getVisibleCells().map(cell => {
-                        const isActionCell = cell.column.id === 'action';
+                        const isActionCell = cell.column.id === 'invoice';
                         return (
                           <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
