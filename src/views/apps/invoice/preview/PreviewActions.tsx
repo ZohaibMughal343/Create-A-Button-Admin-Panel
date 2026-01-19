@@ -116,7 +116,7 @@ const PreviewActions = ({
           >
             Print Invoice
           </Button>
-          <Button fullWidth color='success' variant='tonal' className='capitalize' onClick={onImageClick}>
+          <Button fullWidth variant='contained' className='capitalize' onClick={onImageClick}>
             Download
           </Button>
 
@@ -126,8 +126,8 @@ const PreviewActions = ({
                 <Grid item xs={12}>
                   <div className='mt-3'>
                     <Grid item xs={12}>
-                      <Button fullWidth color='warning' variant='tonal' className='capitalize'>
-                        <a href={shipmentData.label_png_url} target='_blank' className='underline'>
+                      <Button fullWidth variant='contained' className='capitalize'>
+                        <a href={shipmentData.label_png_url} target='_blank' className=''>
                           {/* View Label ({shipmentData.label_format}) */}
                           View Label (PNG)
                         </a>
@@ -141,7 +141,7 @@ const PreviewActions = ({
                 <Grid item xs={12}>
                   <div className='mt-3'>
                     <Grid item xs={12}>
-                      <Button fullWidth color='info' variant='tonal' className='capitalize' data-format={"png"} onClick={onPurchaseLabel}>
+                      <Button fullWidth variant='contained' className='capitalize' data-format={"png"} onClick={onPurchaseLabel}>
                         <Loader loading={isLoading1}>Purchase Shipment</Loader>
                       </Button>
                     </Grid>
@@ -157,8 +157,8 @@ const PreviewActions = ({
                 <Grid item xs={12}>
                   <div className='mt-3'>
                     <Grid item xs={12}>
-                      <Button fullWidth color='warning' variant='tonal' className='capitalize'>
-                        <a href={shipmentData.label_pdf_url} target='_blank' className='underline'>
+                      <Button fullWidth variant='contained' className='capitalize'>
+                        <a href={shipmentData.label_pdf_url} target='_blank' className=''>
                           {/* View Label ({shipmentData.label_format}) */}
                           View Label (PDF)
                         </a>
@@ -172,7 +172,7 @@ const PreviewActions = ({
                 <Grid item xs={12}>
                   <div className='mt-3'>
                     <Grid item xs={12}>
-                      <Button fullWidth color='info' variant='tonal' className='capitalize' data-format={"pdf"} onClick={onPurchaseLabel}>
+                      <Button fullWidth variant='contained' className='capitalize' data-format={"pdf"} onClick={onPurchaseLabel}>
                         <Loader loading={isLoading2}>Download Label (PDF)</Loader>
                       </Button>
                     </Grid>
@@ -188,8 +188,8 @@ const PreviewActions = ({
                 <Grid item xs={12}>
                   <div className='mt-3'>
                     <Grid item xs={12}>
-                      <Button fullWidth color='warning' variant='tonal' className='capitalize'>
-                        <a href={shipmentData.label_zpl_url} target='_blank' className='underline'>
+                      <Button fullWidth variant='contained' className='capitalize'>
+                        <a href={shipmentData.label_zpl_url} target='_blank' className=''>
                           {/* View Label ({shipmentData.label_format}) */}
                           View Label (ZPL)
                         </a>

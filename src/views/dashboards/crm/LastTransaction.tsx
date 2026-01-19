@@ -79,13 +79,14 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
         '& .MuiSelect-select': {
           backgroundColor: statusColors[row.original.status]?.bg ?? '#6B728029',
           color: statusColors[row.original.status]?.color ?? '#6B7280',
-          fontWeight: 600
+          fontWeight: 600,
+          borderRadius: '4px',
         }
       }}
     >
-      <MenuItem value='' sx={menuItemSx}>
+      {/* <MenuItem value='' sx={menuItemSx}>
         Select Status
-      </MenuItem>
+      </MenuItem> */}
       <MenuItem value='delivered' sx={menuItemSx}>
         {isLoading ? 'Loading...' : 'Delivered'}
       </MenuItem>
@@ -171,14 +172,14 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
                 <tr key={order._id} className='border-0'>
                   <td className='pli-2 plb-3 pis-6 text-left'>
                     <div className='flex flex-col'>
-                      <Typography variant='body2' color='text.disabled' fontSize={16}>
+                      <Typography variant='body2' color='text.primary' fontSize={16}>
                         {index + 1}.
                       </Typography>
                     </div>
                   </td>
                   <td className='pli-8 plb-3'>
                     <div className='flex flex-col'>
-                      <Typography variant='body2' color='text.disabled'>
+                      <Typography variant='body2' color='text.primary'>
                         {formattedDate}
                       </Typography>
                     </div>

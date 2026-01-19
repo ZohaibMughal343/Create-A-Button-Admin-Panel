@@ -26,7 +26,7 @@ import classnames from 'classnames';
 import type { InvoiceType } from '@/types/apps/invoiceTypes';
 
 // Component Imports
-import Logo from '@components/layout/shared/Logo';
+import Logo from '@/components/layout/shared/Logo';
 import CustomTextField from '@core/components/mui/TextField';
 
 // Styled Component Imports

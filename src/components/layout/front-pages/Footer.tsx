@@ -15,8 +15,8 @@ import type { Mode } from '@core/types'
 
 // Component Imports
 import Link from '@components/Link'
-import Logo from '@components/layout/shared/Logo'
 import CustomTextField from '@core/components/mui/TextField'
+import Logo from '@/components/layout/shared/Logo'
 
 // Hooks Imports
 import { useImageVariant } from '@core/hooks/useImageVariant'
@@ -45,7 +45,7 @@ const Footer = ({ mode }: { mode: Mode }) => {
             <Grid item xs={12} lg={5}>
               <div className='flex flex-col items-start gap-6'>
                 <Link href='/front-pages/landing-page'>
-                  <Logo color='var(--mui-palette-common-white)' />
+                  <LogoServerWrapper color='var(--mui-palette-common-white)' />
                 </Link>
                 <Typography color='white' className='md:max-is-[390px] opacity-[78]'>
                   Most Powerful & Comprehensive 🤩 React NextJS Admin Template with Elegant Material Design & Unique

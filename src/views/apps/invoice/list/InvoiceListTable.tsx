@@ -159,13 +159,14 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
         '& .MuiSelect-select': {
           backgroundColor: statusColors[row.original.status].bg ?? '#6B728029',
           color: statusColors[row.original.status].color ?? '#6B7280',
-          fontWeight: 600
+          fontWeight: 600,
+          borderRadius: '4px',
         }
       }}
     >
-      <MenuItem value='' sx={menuItemSx}>
+      {/* <MenuItem value='' sx={menuItemSx}>
         Select Status
-      </MenuItem>
+      </MenuItem> */}
       <MenuItem value='delivered' sx={menuItemSx}>
         {isLoading ? 'Loading...' : 'Delivered'}
       </MenuItem>

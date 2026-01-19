@@ -17,6 +17,7 @@ import themeConfig from '@configs/themeConfig';
 
 // Hook Imports
 import { useSettings } from '@core/hooks/useSettings';
+import { useColorScheme } from '@mui/material';
 
 type LogoTextProps = {
   isHovered?: VerticalNavContextProps['isHovered'];
@@ -48,6 +49,7 @@ const Logo = ({ color }: { color?: CSSProperties['color'] }) => {
   // Hooks
   const { isHovered, transitionDuration, isBreakpointReached } = useVerticalNav();
   const { settings } = useSettings();
+  const { mode: systemMode } = useColorScheme()
 
   // Vars
   const { layout } = settings;
@@ -73,7 +75,10 @@ const Logo = ({ color }: { color?: CSSProperties['color'] }) => {
         <Image
           className='static'
           fill
-          src={'/images/logos/createabutton_without_bg.png'}
+          src={systemMode === 'light' ?
+            '/images/logos/createabutton_without_bg_dark.png' :
+            '/images/logos/createabutton_without_bg_light.png'
+          }
           priority
           alt='Create a button'
         />

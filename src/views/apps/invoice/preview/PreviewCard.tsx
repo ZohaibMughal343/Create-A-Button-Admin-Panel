@@ -13,7 +13,7 @@ import type { Order } from '@/types/apps/orderTypes';
 import type { Shipment } from '@/types/apps/shipmentTypes';
 
 // Component Imports
-import Logo from '@components/layout/shared/Logo';
+import Logo from '@/components/layout/shared/Logo';
 
 // Style Imports
 import tableStyles from '@core/styles/table.module.css';
@@ -226,10 +226,10 @@ const PreviewCard = ({
                     <tbody>
                       {shipmentData.parcels.map((p, i) => (
                         <tr key={i} className='border-t'>
-                          <td className='p-3 text-left'>{p.length || '-'}</td>
-                          <td className='p-3 text-left'>{p.width || '-'}</td>
-                          <td className='p-3 text-left'>{p.height || '-'}</td>
-                          <td className='p-3 text-left'>{p.weight}</td>
+                          <td className='p-3 text-left'>{`${p.length} Inches` || '-'}</td>
+                          <td className='p-3 text-left'>{`${p.width} Inches` || '-'}</td>
+                          <td className='p-3 text-left'>{`${p.height} Inches` || '-'}</td>
+                          <td className='p-3 text-left'>{`${p.weight} oz` || '-'}</td>
                           <td className='p-3 text-left w-32'>{p.predefined_package || '-'}</td>
                         </tr>
                       ))}

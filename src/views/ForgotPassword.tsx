@@ -19,7 +19,7 @@ import type { Locale } from '@configs/i18n'
 
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
-import Logo from '@components/layout/shared/Logo'
+import Logo from '@/components/layout/shared/Logo'
 import CustomTextField from '@core/components/mui/TextField'
 
 // Hook Imports

@@ -262,7 +262,7 @@ const CategoryTables = () => {
 
   if (!isLoading && !isError && element?.success) {
     content = (
-      <table className={tableStyles.table}>
+      <table className={`${tableStyles.table} ${tableStyles.myTable}`}>
         <thead>
           {table.getHeaderGroups().map(headerGroup => (
             <tr key={headerGroup.id}>
@@ -309,9 +309,9 @@ const CategoryTables = () => {
                   return (
                     <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
                       {row.getVisibleCells().map(cell => {
-                        const isActionCell = cell.column.id === 'action';
+                        const isActionCell = ['_id', 'action'].includes(cell.column.id);
                         return (
-                          <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
+                          <td key={cell.id} style={{ width: isActionCell ? "8rem" : undefined }}>
                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                           </td>
                         )
