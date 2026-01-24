@@ -131,7 +131,7 @@ const AccountDetails = () => {
                   hidden
                   type='file'
                   value={fileInput}
-                  accept='image/jpg, image/png, image/jpeg'
+                  accept='.jpg,.jpeg,.png'
                   onChange={handleFileInputChange}
                   id='account-settings-upload-image'
                 />

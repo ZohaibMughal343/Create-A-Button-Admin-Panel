@@ -47,6 +47,7 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
       <div className='text-center'>
         {isSubmitted ? <Image src={upload_default} alt='upload-img' width={100} height={91} /> : upload_img}
       </div>
+      <span className='text-tiny text-center w-full inline-block mb-3'>(Only SVG Image Type will be accepted.)</span>
       <div className=''>
         <input
           ref={hiddenFileInputRef}
@@ -55,7 +56,7 @@ const GlobalImgUpload = ({ setImage, isSubmitted, default_img, image, setIsSubmi
           name='image'
           id='elementImage'
           className='hidden'
-          accept='image/svg+xml'
+          accept='.svg'
         />
         <label htmlFor='elementImage'>
           <Button variant='outlined' component='span' className='w-full'>

@@ -15,6 +15,7 @@ import { elementService } from './services/element';
 import { productService } from './services/product';
 import { categoryService } from './services/category';
 import { templateService } from './services/template';
+import { feedbackService } from './services/feedback';
 
 import { integrationService } from './services/integration';
 import { elementCategoryService } from './services/elementCategory';
@@ -34,6 +35,7 @@ export const store = configureStore({
     [productService.reducerPath]: productService.reducer,
     [categoryService.reducerPath]: categoryService.reducer,
     [templateService.reducerPath]: templateService.reducer,
+    [feedbackService.reducerPath]: feedbackService.reducer,
 
     [integrationService.reducerPath]: integrationService.reducer,
     [elementCategoryService.reducerPath]: elementCategoryService.reducer,
@@ -49,6 +51,7 @@ export const store = configureStore({
       productService.middleware,
       categoryService.middleware,
       templateService.middleware,
+      feedbackService.middleware,
 
       integrationService.middleware,
       elementCategoryService.middleware,

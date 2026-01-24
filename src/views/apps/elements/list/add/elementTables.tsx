@@ -50,13 +50,12 @@ import type { Locale } from '@configs/i18n';
 import useElementSubmit from '@/hooks/useElementSubmit';
 import ElementCategoryList from '../../elementCatagoryList';
 
-import type { ICategoryItem } from '@/types/apps/categoryTypes';
 import DebouncedInput from '@/components/common/debounced-input';
 import TablePaginationComponent from '@/components/TablePaginationComponent';
 import { useDeleteElementMutation, useGetAllElementsQuery } from '@/redux-store/services/element';
 import { useQueryErrorHandler } from '@/hooks/useQueryErrorHandler';
 import Loader from '@/components/Loader';
-import { IElementItem } from '@/types/apps/elementTypes';
+import type { IElementItem } from '@/types/apps/elementTypes';
 import ElementTags from '../../elementTags';
 
 const ElementTables = () => {

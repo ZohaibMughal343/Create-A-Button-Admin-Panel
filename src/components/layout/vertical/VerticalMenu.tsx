@@ -109,6 +109,10 @@ const VerticalMenu = ({ dictionary, scrollMenu, isCollapsed, isHovered }: Props)
               Fonts
             </MenuItem>
 
+            <MenuItem href={`/${locale}/dashboard/feedback`} icon={<i className='tabler-message-circle' />}>
+              Feedback
+            </MenuItem>
+
             {/* <MenuItem href={`/${locale}/dashboard/account-settings`} icon={<i className='tabler-user-circle' />}>
             Profile
           </MenuItem> */}

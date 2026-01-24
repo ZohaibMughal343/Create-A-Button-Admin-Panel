@@ -27,7 +27,6 @@ const GlobalFontUpload = ({ setFont, isSubmitted, default_font, font, setIsSubmi
   return (
     <div className='mb-6'>
       <p className='mb-2 text-base'>Upload Font File</p>
-
       <div className=''>
         <input
           onChange={e => handleFontUpload(e, setFont)}
@@ -44,6 +43,7 @@ const GlobalFontUpload = ({ setFont, isSubmitted, default_font, font, setIsSubmi
           Upload Font File
         </label>
       </div>
+      <span className='text-tiny text-center w-full inline-block mt-2'>(Only TTF Font Type will be accepted.)</span>
       <div className='text-center'>
         <p className='text-xs text-gray-600 w-full break-words text-center'>{upload_file}</p>
       </div>
