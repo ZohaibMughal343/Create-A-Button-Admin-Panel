@@ -77,13 +77,13 @@ type InvoiceStatusObj = {
 const isMatchingDate = (date: string | Date, searchValue: string) => {
   if (!date || !searchValue) return false;
 
-  const formattedDate = dayjs(date).format('MMM D YYYY').toLowerCase();  // ISO format
+  const formattedDate = dayjs(date).format('MMM DD YYYY').toLowerCase(); // ISO format
   return formattedDate.includes(searchValue);
 };
 
 const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
   // Rank the item
-  const searchValue = String(value).toLowerCase().trim();
+  const searchValue = String(value).toLowerCase().replaceAll(',', '').trim();
   const itemRank = rankItem(row.getValue(columnId), searchValue);
 
   // Store the itemRank info
@@ -160,7 +160,7 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
           backgroundColor: statusColors[row.original.status].bg ?? '#6B728029',
           color: statusColors[row.original.status].color ?? '#6B7280',
           fontWeight: 600,
-          borderRadius: '4px',
+          borderRadius: '4px'
         }
       }}
     >
@@ -203,7 +203,7 @@ const InvoiceListTable = () => {
     if (orders?.data) {
       const enhancedData = orders.data.map(order => ({
         ...order,
-        createdAt: dayjs(order.createdAt).format('MMM D YYYY').toLowerCase() // ISO format
+        createdAt: dayjs(order.createdAt).format('MMM DD YYYY').toLowerCase() // ISO format
       }));
 
       setData(enhancedData);
@@ -216,7 +216,10 @@ const InvoiceListTable = () => {
       columnHelper.accessor('name', {
         header: 'Customer',
         cell: ({ row }) => (
-          <Typography className='font-medium whitespace-normal break-all line-clamp-2 truncate w-[180px]' color='text.primary'>
+          <Typography
+            className='font-medium whitespace-normal break-all line-clamp-2 truncate w-[180px]'
+            color='text.primary'
+          >
             {row.original.name}
           </Typography>
         )
@@ -234,7 +237,7 @@ const InvoiceListTable = () => {
         cell: ({ row }) => <Typography className='text-center'>{`$${row.original.totalAmount}`}</Typography>
       }),
       columnHelper.accessor('status', {
-        header: "Status",
+        header: 'Status',
         cell: ({ row }) => (
           <div>
             {row.original.status && (
@@ -249,9 +252,9 @@ const InvoiceListTable = () => {
         )
       }),
       columnHelper.accessor('createdAt', {
-        header: "Order Date",
+        header: 'Order Date',
         cell: ({ row }) => (
-          <Typography className='text-center'>{dayjs(row.original.createdAt).format('MMM D, YYYY')}</Typography>
+          <Typography className='text-center'>{dayjs(row.original.createdAt).format('MMM DD, YYYY')}</Typography>
         )
       }),
       // columnHelper.accessor('action', {
@@ -368,11 +371,11 @@ const InvoiceListTable = () => {
     );
   }
 
-  const EXCLUDED_SORT_COLUMNS = ["action", "invoice", "update status", "description"];
+  const EXCLUDED_SORT_COLUMNS = ['action', 'invoice', 'update status', 'description'];
 
   const isSortable = (header: Header<any, unknown>) => {
-    return !EXCLUDED_SORT_COLUMNS.includes(header.column.columnDef.header!.toString().toLowerCase())
-  }
+    return !EXCLUDED_SORT_COLUMNS.includes(header.column.columnDef.header!.toString().toLowerCase());
+  };
 
   return (
     <Card>
@@ -442,11 +445,13 @@ const InvoiceListTable = () => {
                           onClick={header.column.getToggleSortingHandler()}
                         >
                           {flexRender(header.column.columnDef.header, header.getContext())}
-                          {isSortable(header) && ({
-                            asc: <i className='tabler-arrow-up text-gray-400 text-lg' />,
-                            desc: <i className='tabler-arrow-down text-gray-400 text-lg' />,
-                            false: <i className='tabler-arrows-sort text-gray-400 text-lg' />,
-                          }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null)}
+                          {isSortable(header) &&
+                            ({
+                              asc: <i className='tabler-arrow-up text-gray-400 text-lg' />,
+                              desc: <i className='tabler-arrow-down text-gray-400 text-lg' />,
+                              false: <i className='tabler-arrows-sort text-gray-400 text-lg' />
+                            }[header.column.getIsSorted() as 'asc' | 'desc'] ??
+                              null)}
                         </div>
                       </>
                     )}
@@ -474,10 +479,10 @@ const InvoiceListTable = () => {
                       {row.getVisibleCells().map(cell => {
                         const isActionCell = cell.column.id === 'invoice';
                         return (
-                          <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
+                          <td key={cell.id} style={{ width: isActionCell ? '2rem' : undefined }}>
                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                           </td>
-                        )
+                        );
                       })}
                     </tr>
                   );
@@ -496,7 +501,7 @@ const InvoiceListTable = () => {
         }}
         onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
       />
-    </Card >
+    </Card>
   );
 };
 

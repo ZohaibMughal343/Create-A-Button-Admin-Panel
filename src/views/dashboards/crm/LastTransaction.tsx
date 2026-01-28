@@ -72,7 +72,7 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
       select
       id={`select-status-${row.original?._id}`}
       value={row.original?.status}
-      onChange={(e) => handleStatusChange(row.original?._id, e.target.value as keyof IStatusType)}
+      onChange={e => handleStatusChange(row.original?._id, e.target.value as keyof IStatusType)}
       className='max-sm:is-full sm:is-[160px]'
       SelectProps={{ displayEmpty: true }}
       sx={{
@@ -80,7 +80,7 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
           backgroundColor: statusColors[row.original.status]?.bg ?? '#6B728029',
           color: statusColors[row.original.status]?.color ?? '#6B7280',
           fontWeight: 600,
-          borderRadius: '4px',
+          borderRadius: '4px'
         }
       }}
     >
@@ -148,20 +148,17 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
 
   return (
     <Card>
-      <CardHeader
-        title='Recent Orders'
-        action={<OptionMenu options={['Show all entries', 'Refresh', 'Download']} />}
-      />
+      <CardHeader title='Recent Orders' action={<OptionMenu options={['Show all entries', 'Refresh', 'Download']} />} />
       <div className='overflow-x-auto'>
         <table className={tableStyles.table}>
           <thead className='uppercase'>
             <tr className='border-be'>
-              <th className='leading-6 plb-4 pli-2 pis-6 text-left'>ID</th>
-              <th className='leading-6 plb-4 pli-8'>Order Date</th>
-              <th className='leading-6 plb-4 pli-8'>Customer</th>
-              <th className='leading-6 plb-4 pli-8'>Amount</th>
-              <th className='leading-6 plb-4 pli-8'>Status</th>
-              <th className='leading-6 plb-4 pli-2 pie-6 text-center'>Invoice</th>
+              <th className='leading-6 plb-4 font-semibold pli-2 pis-6 text-left'>ID</th>
+              <th className='leading-6 plb-4 font-semibold pli-8'>Order Date</th>
+              <th className='leading-6 plb-4 font-semibold pli-8'>Customer</th>
+              <th className='leading-6 plb-4 font-semibold pli-8'>Amount</th>
+              <th className='leading-6 plb-4 font-semibold pli-8'>Status</th>
+              <th className='leading-6 plb-4 font-semibold pli-2 pie-6 text-center'>Invoice</th>
             </tr>
           </thead>
           <tbody>
@@ -179,7 +176,10 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
                   </td>
                   <td className='pli-8 plb-3'>
                     <div className='flex flex-col'>
-                      <Typography variant='body2' color='text.primary'>
+                      <Typography
+                        className='font-medium whitespace-normal break-all line-clamp-2 truncate'
+                        color='text.primary'
+                      >
                         {formattedDate}
                       </Typography>
                     </div>

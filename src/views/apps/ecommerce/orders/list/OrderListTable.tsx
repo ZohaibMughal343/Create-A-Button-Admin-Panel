@@ -1,24 +1,24 @@
 // React Imports
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react';
 
 // Next Imports
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 
 // MUI Imports
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Button from '@mui/material/Button'
-import Typography from '@mui/material/Typography'
-import Checkbox from '@mui/material/Checkbox'
-import Chip from '@mui/material/Chip'
-import TablePagination from '@mui/material/TablePagination'
-import type { TextFieldProps } from '@mui/material/TextField'
-import MenuItem from '@mui/material/MenuItem'
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Checkbox from '@mui/material/Checkbox';
+import Chip from '@mui/material/Chip';
+import TablePagination from '@mui/material/TablePagination';
+import type { TextFieldProps } from '@mui/material/TextField';
+import MenuItem from '@mui/material/MenuItem';
 
 // Third-party Imports
-import classnames from 'classnames'
-import { rankItem } from '@tanstack/match-sorter-utils'
+import classnames from 'classnames';
+import { rankItem } from '@tanstack/match-sorter-utils';
 import {
   createColumnHelper,
   flexRender,
@@ -31,94 +31,94 @@ import {
   getPaginationRowModel,
   Header,
   getSortedRowModel
-} from '@tanstack/react-table'
-import type { ColumnDef, FilterFn } from '@tanstack/react-table'
-import type { RankingInfo } from '@tanstack/match-sorter-utils'
+} from '@tanstack/react-table';
+import type { ColumnDef, FilterFn } from '@tanstack/react-table';
+import type { RankingInfo } from '@tanstack/match-sorter-utils';
 
 // Type Imports
-import type { ThemeColor } from '@core/types'
-import type { OrderType } from '@/types/apps/ecommerceTypes'
-import type { Locale } from '@configs/i18n'
+import type { ThemeColor } from '@core/types';
+import type { OrderType } from '@/types/apps/ecommerceTypes';
+import type { Locale } from '@configs/i18n';
 
 // Component Imports
-import CustomAvatar from '@core/components/mui/Avatar'
-import OptionMenu from '@core/components/option-menu'
-import CustomTextField from '@core/components/mui/TextField'
-import TablePaginationComponent from '@components/TablePaginationComponent'
+import CustomAvatar from '@core/components/mui/Avatar';
+import OptionMenu from '@core/components/option-menu';
+import CustomTextField from '@core/components/mui/TextField';
+import TablePaginationComponent from '@components/TablePaginationComponent';
 
 // Util Imports
-import { getInitials } from '@/utils/getInitials'
-import { getLocalizedUrl } from '@/utils/i18n'
+import { getInitials } from '@/utils/getInitials';
+import { getLocalizedUrl } from '@/utils/i18n';
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
-import DebouncedInput from '@/components/common/debounced-input'
+import tableStyles from '@core/styles/table.module.css';
+import DebouncedInput from '@/components/common/debounced-input';
 
 declare module '@tanstack/table-core' {
   interface FilterFns {
-    fuzzy: FilterFn<unknown>
+    fuzzy: FilterFn<unknown>;
   }
   interface FilterMeta {
-    itemRank: RankingInfo
+    itemRank: RankingInfo;
   }
 }
 
 type PayementStatusType = {
-  text: string
-  color: ThemeColor
-  colorClassName: string
-}
+  text: string;
+  color: ThemeColor;
+  colorClassName: string;
+};
 
 type StatusChipColorType = {
-  color: ThemeColor
-}
+  color: ThemeColor;
+};
 
 export const paymentStatus: { [key: number]: PayementStatusType } = {
   1: { text: 'Paid', color: 'success', colorClassName: 'text-success' },
   2: { text: 'Pending', color: 'warning', colorClassName: 'text-warning' },
   3: { text: 'Cancelled', color: 'secondary', colorClassName: 'text-secondary' },
   4: { text: 'Failed', color: 'error', colorClassName: 'text-error' }
-}
+};
 
 export const statusChipColor: { [key: string]: StatusChipColorType } = {
   Delivered: { color: 'success' },
   'Out for Delivery': { color: 'primary' },
   'Ready to Pickup': { color: 'info' },
   Dispatched: { color: 'warning' }
-}
+};
 
 type ECommerceOrderTypeWithAction = OrderType & {
-  action?: string
-}
+  action?: string;
+};
 
 const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
   // Rank the item
-  const itemRank = rankItem(row.getValue(columnId), value)
+  const itemRank = rankItem(row.getValue(columnId), value);
 
   // Store the itemRank info
   addMeta({
     itemRank
-  })
+  });
 
   // Return if the item should be filtered in/out
-  return itemRank.passed
-}
+  return itemRank.passed;
+};
 
 // Column Definitions
-const columnHelper = createColumnHelper<ECommerceOrderTypeWithAction>()
+const columnHelper = createColumnHelper<ECommerceOrderTypeWithAction>();
 
 const OrderListTable = ({ orderData }: { orderData?: OrderType[] }) => {
   // States
-  const [rowSelection, setRowSelection] = useState({})
-  const [data, setData] = useState(...[orderData])
-  const [globalFilter, setGlobalFilter] = useState('')
+  const [rowSelection, setRowSelection] = useState({});
+  const [data, setData] = useState(...[orderData]);
+  const [globalFilter, setGlobalFilter] = useState('');
 
   // Hooks
-  const { lang: locale } = useParams()
+  const { lang: locale } = useParams();
 
   // Vars
-  const paypal = '/images/apps/ecommerce/paypal.png'
-  const mastercard = '/images/apps/ecommerce/mastercard.png'
+  const paypal = '/images/apps/ecommerce/paypal.png';
+  const mastercard = '/images/apps/ecommerce/mastercard.png';
 
   const columns = useMemo<ColumnDef<ECommerceOrderTypeWithAction, any>[]>(
     () => [
@@ -253,7 +253,7 @@ const OrderListTable = ({ orderData }: { orderData?: OrderType[] }) => {
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data]
-  )
+  );
 
   const table = useReactTable({
     data: data as OrderType[],
@@ -282,27 +282,27 @@ const OrderListTable = ({ orderData }: { orderData?: OrderType[] }) => {
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues()
-  })
+  });
 
   const getAvatar = (params: Pick<OrderType, 'avatar' | 'customer'>) => {
-    const { avatar, customer } = params
+    const { avatar, customer } = params;
 
     if (avatar) {
-      return <CustomAvatar src={avatar} skin='light' size={34} />
+      return <CustomAvatar src={avatar} skin='light' size={34} />;
     } else {
       return (
         <CustomAvatar skin='light' size={34}>
           {getInitials(customer as string)}
         </CustomAvatar>
-      )
+      );
     }
-  }
+  };
 
-  const EXCLUDED_SORT_COLUMNS = ["action", "invoice", "update status", "description"];
+  const EXCLUDED_SORT_COLUMNS = ['action', 'invoice', 'update status', 'description'];
 
   const isSortable = (header: Header<any, unknown>) => {
-    return !EXCLUDED_SORT_COLUMNS.includes(header.column.columnDef.header!.toString().toLowerCase())
-  }
+    return !EXCLUDED_SORT_COLUMNS.includes(header.column.columnDef.header!.toString().toLowerCase());
+  };
 
   return (
     <Card>
@@ -352,11 +352,13 @@ const OrderListTable = ({ orderData }: { orderData?: OrderType[] }) => {
                           onClick={header.column.getToggleSortingHandler()}
                         >
                           {flexRender(header.column.columnDef.header, header.getContext())}
-                          {isSortable(header) && ({
-                            asc: <i className='tabler-arrow-up text-gray-400 text-lg' />,
-                            desc: <i className='tabler-arrow-down text-gray-400 text-lg' />,
-                            false: <i className='tabler-arrows-sort text-gray-400 text-lg' />,
-                          }[header.column.getIsSorted() as 'asc' | 'desc'] ?? null)}
+                          {isSortable(header) &&
+                            ({
+                              asc: <i className='tabler-arrow-up text-gray-400 text-lg' />,
+                              desc: <i className='tabler-arrow-down text-gray-400 text-lg' />,
+                              false: <i className='tabler-arrows-sort text-gray-400 text-lg' />
+                            }[header.column.getIsSorted() as 'asc' | 'desc'] ??
+                              null)}
                         </div>
                       </>
                     )}
@@ -384,13 +386,13 @@ const OrderListTable = ({ orderData }: { orderData?: OrderType[] }) => {
                       {row.getVisibleCells().map(cell => {
                         const isActionCell = cell.column.id === 'action';
                         return (
-                          <td key={cell.id} style={{ width: isActionCell ? "2rem" : undefined }}>
+                          <td key={cell.id} style={{ width: isActionCell ? '2rem' : undefined }}>
                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                           </td>
-                        )
+                        );
                       })}
                     </tr>
-                  )
+                  );
                 })}
             </tbody>
           )}
@@ -402,11 +404,11 @@ const OrderListTable = ({ orderData }: { orderData?: OrderType[] }) => {
         rowsPerPage={table.getState().pagination.pageSize}
         page={table.getState().pagination.pageIndex}
         onPageChange={(_, page) => {
-          table.setPageIndex(page)
+          table.setPageIndex(page);
         }}
       />
-    </Card >
-  )
-}
+    </Card>
+  );
+};
 
-export default OrderListTable
+export default OrderListTable;
