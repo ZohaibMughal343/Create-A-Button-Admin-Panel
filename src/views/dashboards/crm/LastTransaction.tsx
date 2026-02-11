@@ -32,26 +32,27 @@ import tableStyles from '@core/styles/table.module.css';
 // Types
 import type { Row } from '@tanstack/react-table';
 import type { ThemeColor, SystemMode } from '@core/types';
-import type { InvoiceTypeWithAction, IStatusType } from '@/types/apps/invoiceTypes';
+import type { InvoiceTypeWithAction, IStatus } from '@/types/apps/invoiceTypes';
 
 type StatusColor = {
   text: string;
-  color: ThemeColor;
+  color: string;
+  backgroundColor: string;
 };
 
-const statusMap: Record<keyof IStatusType, StatusColor> = {
-  delivered: { text: 'Delivered', color: 'success' },
-  pending: { text: 'Pending', color: 'warning' },
-  processing: { text: 'Processing', color: 'info' },
-  cancel: { text: 'Cancelled', color: 'error' }
+const statusMap: Record<keyof IStatus, StatusColor> = {
+  delivered: { text: 'Delivered', color: '#FFFFFF', backgroundColor: '#0D944798' },
+  pending: { text: 'Pending', color: '#FFFFFF', backgroundColor: '#FF9F4388' },
+  processing: { text: 'Processing', color: '#FFFFFF', backgroundColor: '#3068B398' },
+  cancel: { text: 'Cancelled', color: '#FFFFFF', backgroundColor: '#FF4C5188' }
 };
 
-const statusColors: Record<string, { bg: string; color: string }> = {
-  delivered: { bg: '#28C76f29', color: '#28C76F' },
-  processing: { bg: '#00BAD129', color: '#00BAD1' },
-  pending: { bg: '#FF9F4329', color: '#FF9F43' },
-  cancel: { bg: '#FF4C5129', color: '#FF4C51' }
-};
+// const statusColors: Record<string, { bg: string; color: string }> = {
+//   delivered: { bg: '#28C76f29', color: '#28C76F' },
+//   processing: { bg: '#00BAD129', color: '#00BAD1' },
+//   pending: { bg: '#FF9F4329', color: '#FF9F43' },
+//   cancel: { bg: '#FF4C5129', color: '#FF4C51' }
+// };
 
 const menuItemSx = {
   '&:hover': {
@@ -63,7 +64,7 @@ const menuItemSx = {
 const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
   const [updateStatus, { isLoading }] = useUpdateStatusMutation();
 
-  const handleStatusChange = (id: string, status: keyof IStatusType) => {
+  const handleStatusChange = (id: string, status: keyof IStatus) => {
     updateStatus({ id, status: { status } });
   };
 
@@ -72,13 +73,13 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
       select
       id={`select-status-${row.original?._id}`}
       value={row.original?.status}
-      onChange={e => handleStatusChange(row.original?._id, e.target.value as keyof IStatusType)}
+      onChange={e => handleStatusChange(row.original?._id, e.target.value as keyof IStatus)}
       className='max-sm:is-full sm:is-[160px]'
       SelectProps={{ displayEmpty: true }}
       sx={{
         '& .MuiSelect-select': {
-          backgroundColor: statusColors[row.original.status]?.bg ?? '#6B728029',
-          color: statusColors[row.original.status]?.color ?? '#6B7280',
+          backgroundColor: statusMap[row.original.status]?.backgroundColor ?? '#6B728029',
+          color: statusMap[row.original.status]?.color ?? '#6B7280',
           fontWeight: 600,
           borderRadius: '4px'
         }
@@ -162,7 +163,7 @@ const LastTransaction = ({ serverMode }: { serverMode: SystemMode }) => {
             </tr>
           </thead>
           <tbody>
-            {data?.orders.slice(0, 10).map((order, index) => {
+            {data?.orders.slice(0, 10).filter(order => order.paymentStatus === 'success').map((order, index) => {
               const formattedDate = new Date(order.createdAt).toLocaleDateString();
 
               return (

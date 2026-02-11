@@ -14,6 +14,8 @@ interface IUser {
   updatedAt: string;
 }
 
+type StatusType = "delivered" | "pending" | "processing" | "cancel";
+
 export interface Order {
   size: string;
   _id: string;
@@ -47,7 +49,7 @@ export interface Order {
   paymentStatus: string;
   orderNote?: string;
   invoice: number;
-  status: string;
+  status: StatusType;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -94,7 +96,8 @@ export interface IOrder {
   name: string;
   totalAmount: number;
   paymentMethod: string;
-  status: string;
+  paymentStatus: string;
+  status: StatusType;
   createdAt: string;
   updatedAt: string;
   invoice: number;

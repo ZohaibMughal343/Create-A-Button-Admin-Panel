@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 // MUI Imports
+import * as XLSX from 'xlsx';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -107,7 +108,7 @@ const invoiceStatusObj: InvoiceStatusObj = {
 // Column Definitions
 const columnHelper = createColumnHelper<InvoiceTypeWithAction>();
 
-interface IStatusType {
+interface IStatus {
   pending: string;
   delivered: string;
   processing: string;
@@ -116,27 +117,35 @@ interface IStatusType {
 
 type StatusColor = {
   text: string;
-  color: ThemeColor;
+  color: string;
+  backgroundColor: string;
 };
 
-const statusMap: Record<keyof IStatusType, StatusColor> = {
-  delivered: { text: 'Delivered', color: 'success' },
-  pending: { text: 'Pending', color: 'warning' },
-  processing: { text: 'Processing', color: 'info' },
-  cancel: { text: 'Cancelled', color: 'error' }
+const statusMap: Record<keyof IStatus, StatusColor> = {
+  delivered: { text: 'Delivered', color: '#FFFFFF', backgroundColor: '#0D944788' },
+  pending: { text: 'Pending', color: '#FFFFFF', backgroundColor: '#FF9F4388' },
+  processing: { text: 'Processing', color: '#FFFFFF', backgroundColor: '#3068B388' },
+  cancel: { text: 'Cancelled', color: '#FFFFFF', backgroundColor: '#FF4C5188' }
 };
 
 const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
   const [updateStatus, { isLoading }] = useUpdateStatusMutation();
 
-  const statusColors: Record<string, { bg: string; color: string }> = {
-    delivered: { bg: '#28C76f29', color: '#28C76F' },
-    processing: { bg: '#00BAD129', color: '#00BAD1' },
-    pending: { bg: '#FF9F4329', color: '#FF9F43' },
-    cancel: { bg: '#FF4C5129', color: '#FF4C51' }
+  const statusMap: Record<keyof IStatus, StatusColor> = {
+    delivered: { text: 'Delivered', color: '#FFFFFF', backgroundColor: '#0D944798' },
+    pending: { text: 'Pending', color: '#FFFFFF', backgroundColor: '#FF9F4388' },
+    processing: { text: 'Processing', color: '#FFFFFF', backgroundColor: '#3068B398' },
+    cancel: { text: 'Cancelled', color: '#FFFFFF', backgroundColor: '#FF4C5188' }
   };
 
-  const handleStatusChange = (id: string, status: keyof IStatusType) => {
+  // const statusColors: Record<string, { bg: string; color: string }> = {
+  //   delivered: { bg: '#28C76f29', color: '#28C76F' },
+  //   processing: { bg: '#00BAD129', color: '#00BAD1' },
+  //   pending: { bg: '#FF9F4329', color: '#FF9F43' },
+  //   cancel: { bg: '#FF4C5129', color: '#FF4C51' }
+  // };
+
+  const handleStatusChange = (id: string, status: keyof IStatus) => {
     updateStatus({ id, status: { status } });
   };
 
@@ -152,13 +161,13 @@ const SimpleSelectField = ({ row }: { row: Row<InvoiceTypeWithAction> }) => {
       select
       id={`select-status-${row.original._id}`}
       value={row.original.status}
-      onChange={e => handleStatusChange(row.original._id, e.target.value as keyof IStatusType)}
+      onChange={e => handleStatusChange(row.original._id, e.target.value as keyof IStatus)}
       className='max-sm:is-full sm:is-[160px]'
       SelectProps={{ displayEmpty: true }}
       sx={{
         '& .MuiSelect-select': {
-          backgroundColor: statusColors[row.original.status].bg ?? '#6B728029',
-          color: statusColors[row.original.status].color ?? '#6B7280',
+          backgroundColor: statusMap[row.original.status]?.backgroundColor ?? '#6B728029',
+          color: statusMap[row.original.status]?.color ?? '#6B7280',
           fontWeight: 600,
           borderRadius: '4px'
         }
@@ -199,12 +208,84 @@ const InvoiceListTable = () => {
 
   const handlePrint = () => window.print();
 
+  const onExportToExcel = () => {
+    if (!filteredData || filteredData.length === 0) {
+      alert('No orders available to export!');
+      return;
+    }
+
+    // Prepare data in the same structure/order as the table columns
+    const exportData = filteredData.map((order, index) => ({
+      'S.No': index + 1,
+      Customer: order.name || '',
+      Quantity: order.cart.reduce((acc, item) => acc + (item.orderQuantity || 0), 0),
+      Total: order.totalAmount ? `$${order.totalAmount}` : '',
+      Status: statusMap[order.status]?.text || order.status || '',
+      'Order Date': order.createdAt ? dayjs(order.createdAt).format('MMM DD, YYYY') : ''
+      // You can add more fields if you want (e.g. order._id, customer email, etc.)
+    }));
+
+    // Create worksheet from the array of objects
+    const ws = XLSX.utils.json_to_sheet(exportData);
+
+    // Auto-fit column widths
+    const colWidths: XLSX.ColInfo[] = [];
+    const headers = Object.keys(exportData[0] || {});
+
+    headers.forEach(header => {
+      let maxLength = header.length;
+
+      exportData.forEach((row: any) => {
+        const value = String(row[header] || '');
+        if (value.length > maxLength) maxLength = value.length;
+      });
+
+      colWidths.push({ wch: Math.min(maxLength + 5, 60) });
+    });
+
+    ws['!cols'] = colWidths;
+
+    // Style header row
+    const range = XLSX.utils.decode_range(ws['!ref'] || 'A1');
+    for (let C = range.s.c; C <= range.e.c; ++C) {
+      const cellAddress = XLSX.utils.encode_cell({ r: 0, c: C });
+      if (!ws[cellAddress]) continue;
+
+      ws[cellAddress].s = {
+        font: { bold: true, sz: 12, color: { rgb: 'FFFFFF' } },
+        alignment: { horizontal: 'center', vertical: 'center' },
+        fill: { fgColor: { rgb: '4F46E5' } } // indigo-ish header background
+      };
+    }
+
+    // Optional: format the Total column as currency (Excel number format)
+    const totalColIndex = headers.indexOf('Total');
+    if (totalColIndex >= 0) {
+      for (let R = 1; R <= exportData.length; ++R) {
+        const cellAddress = XLSX.utils.encode_cell({ r: R, c: totalColIndex });
+        if (ws[cellAddress]) {
+          ws[cellAddress].z = '$#,##0.00'; // Excel currency format
+        }
+      }
+    }
+
+    // Create workbook
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Orders');
+
+    // Generate filename with date
+    const today = new Date().toISOString().slice(0, 10);
+    const fileName = `orders_export_${today}.xlsx`;
+
+    XLSX.writeFile(wb, fileName);
+  };
+
   useEffect(() => {
     if (orders?.data) {
       const enhancedData = orders.data.map(order => ({
         ...order,
         createdAt: dayjs(order.createdAt).format('MMM DD YYYY').toLowerCase() // ISO format
-      }));
+      })).filter(order => order.paymentStatus === 'success'); // Filter to include only successful payments
 
       setData(enhancedData);
       setFilteredData(enhancedData);
@@ -241,12 +322,16 @@ const InvoiceListTable = () => {
         cell: ({ row }) => (
           <div>
             {row.original.status && (
-              <Chip
-                variant='tonal'
-                size='small'
-                label={statusMap[row.original.status]?.text}
-                color={statusMap[row.original.status]?.color}
-              />
+              // <Chip
+              //   variant='tonal'
+              //   size='small'
+              //   label={statusMap[row.original.status]?.text}
+              //   sx={{
+              //     backgroundColor: statusMap[row.original.status]?.backgroundColor,
+              //     color: statusMap[row.original.status]?.color
+              //   }}
+              // />
+              <SimpleSelectField row={{ original: row.original } as Row<InvoiceTypeWithAction>} />
             )}
           </div>
         )
@@ -417,15 +502,14 @@ const InvoiceListTable = () => {
             </CustomTextField>
           </div>
 
-          {/* <Button
+          <Button
             variant='contained'
-            component={Link}
             startIcon={<i className='tabler-upload' />}
-            href={'apps/invoice/add'}
+            onClick={onExportToExcel}
             className='max-sm:is-full'
           >
             Export
-          </Button> */}
+          </Button>
         </div>
       </CardContent>
       <div className='overflow-x-auto'>

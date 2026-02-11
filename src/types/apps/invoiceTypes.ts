@@ -50,7 +50,7 @@ export type SingleInvoiceType = {
   paymentDetails: InvoicePaymentType;
 };
 
-export interface IStatusType {
+export interface IStatus {
   pending: string;
   delivered: string;
   processing: string;

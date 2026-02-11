@@ -27,7 +27,7 @@ const LineAreaMonthlySalesChart = () => {
 
   const totalMonthlyAmount = report?.totalSales?.reduce((acc, curr) => acc + curr, 0) ?? 0;
 
-  const successColor = theme.palette.success.main;
+  const successColor = "#0D9447";
 
   const options: ApexOptions = {
     chart: {
