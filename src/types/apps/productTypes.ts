@@ -2,7 +2,6 @@
 export interface QuantityRange {
   minQuantity: number;
   maxQuantity: number;
-  basePrice: number;
   discountPercent: number;
 }
 
@@ -12,6 +11,7 @@ export interface ButtonSizeConfig {
   size: number;
   productWidth: number;
   productHeight: number;
+  price: number;
   outerScaleFactorInches: number;
   innerScaleFactorInches: number;
   quantityRanges: QuantityRange[];

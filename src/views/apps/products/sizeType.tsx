@@ -9,12 +9,12 @@ import { BUTTON_SIZES } from '@/types/apps/productTypes';
 const emptyQuantityRange = (): QuantityRange => ({
   minQuantity: 0,
   maxQuantity: 0,
-  basePrice: 0,
   discountPercent: 0
 });
 
 const emptySizeConfig = (size: number): ButtonSizeConfig => ({
   size,
+  price: 0, // Single base price for the size
   productWidth: 0,
   productHeight: 0,
   outerScaleFactorInches: 0,
@@ -22,7 +22,7 @@ const emptySizeConfig = (size: number): ButtonSizeConfig => ({
   quantityRanges: [emptyQuantityRange()]
 });
 
-/** Legacy size item from API (old shape without quantityRanges). */
+/** Legacy size item from API (old shape with basePrice in ranges). */
 type LegacySizeItem = {
   size: number;
   name?: string;
@@ -31,7 +31,12 @@ type LegacySizeItem = {
   productHeight?: number;
   outerScaleFactorInches?: number;
   innerScaleFactorInches?: number;
-  quantityRanges?: QuantityRange[];
+  quantityRanges?: Array<{
+    minQuantity: number;
+    maxQuantity: number;
+    basePrice?: number; // Old field
+    discountPercent: number;
+  }>;
 };
 
 /** Ensures we have exactly one config per BUTTON_SIZES, merged with defaults. Supports legacy API shape. */
@@ -40,12 +45,25 @@ function normalizeSizeConfigs(existing: (ButtonSizeConfig | LegacySizeItem)[] | 
   (existing || []).forEach(c => {
     const legacy = c as LegacySizeItem;
     const hasNewShape = Array.isArray(legacy.quantityRanges) && legacy.quantityRanges.length > 0;
+
+    // Extract base price from first range if legacy format, otherwise use price field
+    const basePrice = hasNewShape && legacy.quantityRanges![0]?.basePrice
+      ? legacy.quantityRanges![0].basePrice
+      : (legacy.price ?? 0);
+
+    // Remove basePrice from ranges and keep only discount info
     const quantityRanges = hasNewShape
-      ? legacy.quantityRanges!
-      : [{ minQuantity: 0, maxQuantity: 0, basePrice: legacy.price ?? 0, discountPercent: 0 }];
+      ? legacy.quantityRanges!.map(({ minQuantity, maxQuantity, discountPercent }) => ({
+        minQuantity,
+        maxQuantity,
+        discountPercent
+      }))
+      : [{ minQuantity: 0, maxQuantity: 0, discountPercent: 0 }];
+
     bySize.set(Number(legacy.size), {
       _id: (c as ButtonSizeConfig)._id,
       size: Number(legacy.size),
+      price: Number(basePrice),
       productWidth: Number(legacy.productWidth ?? 0),
       productHeight: Number(legacy.productHeight ?? 0),
       outerScaleFactorInches: Number(legacy.outerScaleFactorInches ?? 0),
@@ -95,7 +113,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
     if (!updated[sizeIndex]) updated[sizeIndex] = emptySizeConfig(BUTTON_SIZES[sizeIndex]);
     const ranges = [...(updated[sizeIndex].quantityRanges || [])];
     if (!ranges[rangeIndex]) ranges[rangeIndex] = emptyQuantityRange();
-    const num = field === 'discountPercent' || field === 'basePrice' ? parseFloat(value) || 0 : parseInt(value, 10) || 0;
+    const num = field === 'discountPercent' ? parseFloat(value) || 0 : parseInt(value, 10) || 0;
     ranges[rangeIndex] = { ...ranges[rangeIndex], [field]: num };
     updated[sizeIndex] = { ...updated[sizeIndex], quantityRanges: ranges };
     setSizeType(updated);
@@ -135,42 +153,48 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
               Button size: {sizeVal.toFixed(2)}"
             </Typography>
             <Grid container spacing={2}>
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid item xs={12} sm={6} md={2.4}>
+                <Typography variant='subtitle2'>Base Price ($)</Typography>
+                <CustomTextField
+                  fullWidth
+                  type='number'
+                  placeholder='Base price'
+                  value={config.price || ''}
+                  onChange={e => updateDimension(sizeIndex, 'price', e.target.value)}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6} md={2.4}>
                 <Typography variant='subtitle2'>Product Width (in)</Typography>
                 <CustomTextField
                   fullWidth
                   type='number'
-                  // inputProps={{ step: 0.01, min: 0 }}
                   value={config.productWidth || ''}
                   onChange={e => updateDimension(sizeIndex, 'productWidth', e.target.value)}
                 />
               </Grid>
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid item xs={12} sm={6} md={2.4}>
                 <Typography variant='subtitle2'>Product Height (in)</Typography>
                 <CustomTextField
                   fullWidth
                   type='number'
-                  // inputProps={{ step: 0.01, min: 0 }}
                   value={config.productHeight || ''}
                   onChange={e => updateDimension(sizeIndex, 'productHeight', e.target.value)}
                 />
               </Grid>
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid item xs={12} sm={6} md={2.4}>
                 <Typography variant='subtitle2'>Outer Boundary (in)</Typography>
                 <CustomTextField
                   fullWidth
                   type='number'
-                  // inputProps={{ step: 0.01, min: 0 }}
                   value={config.outerScaleFactorInches || ''}
                   onChange={e => updateDimension(sizeIndex, 'outerScaleFactorInches', e.target.value)}
                 />
               </Grid>
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid item xs={12} sm={6} md={2.4}>
                 <Typography variant='subtitle2'>Inner Boundary (in)</Typography>
                 <CustomTextField
                   fullWidth
                   type='number'
-                  // inputProps={{ step: 0.01, min: 0 }}
                   value={config.innerScaleFactorInches || ''}
                   onChange={e => updateDimension(sizeIndex, 'innerScaleFactorInches', e.target.value)}
                 />
@@ -178,11 +202,28 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
             </Grid>
 
             <Typography variant='subtitle2' sx={{ mt: 3, mb: 1, display: 'block' }}>
-              Quantity ranges (min – max qty, base price, discount %)
+              Quantity-based discounts (min – max qty, discount %)
             </Typography>
+            <Grid container spacing={2} alignItems='center' sx={{ mb: 2 }}>
+              <Grid item xs={12} sm={4} md={3}>
+                <Typography variant='subtitle2' sx={{ mt: 3, mb: 1, display: 'block' }}>
+                  Min Quantity
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={4} md={3}>
+                <Typography variant='subtitle2' sx={{ mt: 3, mb: 1, display: 'block' }}>
+                  Max Quantity
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={4} md={3}>
+                <Typography variant='subtitle2' sx={{ mt: 3, mb: 1, display: 'block' }}>
+                  Discount Percentage
+                </Typography>
+              </Grid>
+            </Grid>
             {ranges.map((range, rangeIndex) => (
               <Grid key={rangeIndex} container spacing={2} alignItems='center' sx={{ mb: 2 }}>
-                <Grid item xs={12} sm={6} md={2}>
+                <Grid item xs={12} sm={4} md={3}>
                   <CustomTextField
                     fullWidth
                     size='small'
@@ -193,7 +234,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
                     onChange={e => updateQuantityRange(sizeIndex, rangeIndex, 'minQuantity', e.target.value)}
                   />
                 </Grid>
-                <Grid item xs={12} sm={6} md={2}>
+                <Grid item xs={12} sm={4} md={3}>
                   <CustomTextField
                     fullWidth
                     size='small'
@@ -204,24 +245,13 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
                     onChange={e => updateQuantityRange(sizeIndex, rangeIndex, 'maxQuantity', e.target.value)}
                   />
                 </Grid>
-                <Grid item xs={12} sm={6} md={2}>
+                <Grid item xs={12} sm={4} md={3}>
                   <CustomTextField
                     fullWidth
                     size='small'
-                    type='number'
-                    placeholder='Base price'
-                    // inputProps={{ step: 0.01, min: 0 }}
-                    value={range.basePrice === 0 ? '' : range.basePrice}
-                    onChange={e => updateQuantityRange(sizeIndex, rangeIndex, 'basePrice', e.target.value)}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={6} md={2}>
-                  <CustomTextField
-                    fullWidth
-                    size='small'
-                    type='number'
+                    type='input'
                     placeholder='Discount %'
-                    inputProps={{ min: 0, max: 100, step: 0.5 }}
+                    inputProps={{ min: 0, max: 100 }}
                     value={range.discountPercent === 0 ? '' : range.discountPercent}
                     onChange={e => updateQuantityRange(sizeIndex, rangeIndex, 'discountPercent', e.target.value)}
                   />
@@ -240,7 +270,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
               </Grid>
             ))}
             <Button variant='outlined' size='small' onClick={() => addQuantityRange(sizeIndex)} sx={{ mt: 1 }}>
-              Add quantity range
+              Add quantity discount range
             </Button>
 
             {sizeIndex < BUTTON_SIZES.length - 1 && (

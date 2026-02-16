@@ -19,6 +19,7 @@ const useProductSubmit = () => {
     size,
     productWidth: 0,
     productHeight: 0,
+    price: 0,
     outerScaleFactorInches: 0,
     innerScaleFactorInches: 0,
     quantityRanges: [{ minQuantity: 0, maxQuantity: 0, basePrice: 0, discountPercent: 0 }]
@@ -105,6 +106,8 @@ const useProductSubmit = () => {
       formData.append(`sizes[${index}][size]`, `${item.size}`);
       formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
       formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
+      formData.append(`sizes[${index}][price]`, `${item.price}`);
+      formData.append(`sizes[${index}][price]`, `${item.price}`);
       formData.append(`sizes[${index}][outerScaleFactorInches]`, `${item.outerScaleFactorInches}`);
       formData.append(`sizes[${index}][innerScaleFactorInches]`, `${item.innerScaleFactorInches}`);
       formData.append(`sizes[${index}][quantityRanges]`, JSON.stringify(item.quantityRanges || []));
@@ -197,6 +200,7 @@ const useProductSubmit = () => {
       formData.append(`sizes[${index}][size]`, `${item.size}`);
       formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
       formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
+      formData.append(`sizes[${index}][price]`, `${item.price}`);
       formData.append(`sizes[${index}][outerScaleFactorInches]`, `${item.outerScaleFactorInches}`);
       formData.append(`sizes[${index}][innerScaleFactorInches]`, `${item.innerScaleFactorInches}`);
       formData.append(`sizes[${index}][quantityRanges]`, JSON.stringify(item.quantityRanges || []));
