@@ -4,6 +4,7 @@ import CustomTextField from '@/@core/components/mui/TextField';
 
 type SizeItem = {
   name: string;
+  size: number;
   price: number;
   productWidth: number;
   productHeight: number;
@@ -24,7 +25,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
     }
   }, [default_value, setSizeType]);
 
-  const handleChange = (index: number, field: keyof SizeItem, value: string) => {
+  const onInputChange = (index: number, field: keyof SizeItem, value: string) => {
     const updated = [...sizeType];
 
     const newItem = { ...updated[index], [field]: field === 'price' ? Number(value) : value };
@@ -36,7 +37,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
   const addNewItem = () => {
     setSizeType([
       ...sizeType,
-      { name: '', price: 0, productWidth: 0, productHeight: 0, innerScaleFactorInches: 0, outerScaleFactorInches: 0 }
+      { name: '', size: 0, price: 0, productWidth: 0, productHeight: 0, innerScaleFactorInches: 0, outerScaleFactorInches: 0 }
     ]);
   };
 
@@ -51,7 +52,17 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
                 fullWidth
                 placeholder='e.g. Basic Plan'
                 value={item.name}
-                onChange={e => handleChange(index, 'name', e.target.value)}
+                onChange={e => onInputChange(index, 'name', e.target.value)}
+              />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant='subtitle2'>Size</Typography>
+              <CustomTextField
+                fullWidth
+                placeholder='e.g. 20.99'
+                type='number'
+                value={item.size}
+                onChange={e => onInputChange(index, 'size', e.target.value)}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -61,7 +72,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
                 placeholder='e.g. 19.99'
                 type='number'
                 value={item.price}
-                onChange={e => handleChange(index, 'price', e.target.value)}
+                onChange={e => onInputChange(index, 'price', e.target.value)}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -71,7 +82,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
                 placeholder='e.g. 20.99'
                 type='number'
                 value={item.productWidth}
-                onChange={e => handleChange(index, 'productWidth', e.target.value)}
+                onChange={e => onInputChange(index, 'productWidth', e.target.value)}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -81,7 +92,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
                 placeholder='e.g. 20.99'
                 type='number'
                 value={item.productHeight}
-                onChange={e => handleChange(index, 'productHeight', e.target.value)}
+                onChange={e => onInputChange(index, 'productHeight', e.target.value)}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -91,7 +102,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
                 placeholder='e.g. 20.99'
                 type='number'
                 value={item.outerScaleFactorInches}
-                onChange={e => handleChange(index, 'outerScaleFactorInches', e.target.value)}
+                onChange={e => onInputChange(index, 'outerScaleFactorInches', e.target.value)}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -101,7 +112,7 @@ const SizeType = ({ sizeType, setSizeType, default_value }: IPropType) => {
                 placeholder='e.g. 20.99'
                 type='number'
                 value={item.innerScaleFactorInches}
-                onChange={e => handleChange(index, 'innerScaleFactorInches', e.target.value)}
+                onChange={e => onInputChange(index, 'innerScaleFactorInches', e.target.value)}
               />
             </Grid>
           </Grid>

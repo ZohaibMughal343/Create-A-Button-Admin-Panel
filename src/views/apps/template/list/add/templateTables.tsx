@@ -416,7 +416,7 @@ const TemplateTables = () => {
                   />
                   <TemplateCategoryList register={register} />
 
-                  {/* <div className='flex flex-col justify-center gap-2 mb-4'>
+                  <div className='flex flex-col justify-center gap-2 mb-4'>
                     <Typography className='hidden sm:block'>Select Plan</Typography>
                     <CustomTextField
                       select
@@ -427,7 +427,7 @@ const TemplateTables = () => {
                       <MenuItem value='standard'>Non Premium Plan</MenuItem>
                       <MenuItem value='premium'>Premium Plan</MenuItem>
                     </CustomTextField>
-                  </div> */}
+                  </div>
 
                   <div className='flex flex-col justify-center gap-2 mb-4'>
                     <Typography className='hidden sm:block'>Template Type</Typography>

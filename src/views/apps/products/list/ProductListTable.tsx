@@ -150,9 +150,9 @@ const ProductListTable = () => {
       //     </Typography>
       //   )
       // }),
-      columnHelper.accessor('quantity', {
-        header: 'Quantity',
-        cell: ({ row }) => <Typography>{row.original.quantity}</Typography>
+      columnHelper.accessor('stock', {
+        header: 'Stock',
+        cell: ({ row }) => <Typography>{row.original.stock}</Typography>
       }),
       columnHelper.accessor('price', {
         header: 'Price',

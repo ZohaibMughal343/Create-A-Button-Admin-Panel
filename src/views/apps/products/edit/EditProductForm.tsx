@@ -100,15 +100,15 @@ const EditProductForm = ({ id }: { id: string }) => {
               <ProductCategory setCategory={setCategory} default_value={productData?.category} />
               <ErrorMsg msg={errors?.category?.message as string} />
               <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
-                <Typography variant='subtitle1'>Product Quantity</Typography>
+                <Typography variant='subtitle1'>Product Stock</Typography>
               </Box>
               <CustomTextField
-                {...register('quantity', { required: 'Quantity is required!' })}
+                {...register('stock', { required: 'Stock is required!' })}
                 fullWidth
                 placeholder='e.g. 100'
-                defaultValue={productData?.quantity}
+                defaultValue={productData?.stock}
               />
-              <ErrorMsg msg={errors?.quantity?.message as string} />
+              <ErrorMsg msg={errors?.stock?.message as string} />
             </CardContent>
           </Card>
 

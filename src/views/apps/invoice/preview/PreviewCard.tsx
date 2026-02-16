@@ -108,7 +108,7 @@ const PreviewCard = ({
                   {invoiceData?.cart.map((item, index) => (
                     <tr key={index} className='border-t'>
                       <td className='p-3'>{item.title}</td>
-                      <td className='p-3'>{item.size}</td>
+                      <td className='p-3'>{item.size} Inch</td>
                       <td className='p-3'>{item.backType}</td>
                       <td className='p-3'>{item.orderQuantity}</td>
                       <td className='p-3'>${(+item.price).toFixed(2)}</td>

@@ -25,11 +25,12 @@ export interface IProduct {
     id: string;
   };
   unit: string;
-  quantity: number;
+  stock: number;
   // colors: string[];
   sizes: {
     _id?: string;
     name: string;
+    size: number;
     price: number;
     productWidth: number;
     productHeight: number;
@@ -74,10 +75,11 @@ export interface IAddProduct extends IProduct {
   };
   canvas_shape: 'circle' | 'square' | 'triangle';
   unit: string;
-  quantity: number;
+  stock: number;
   // colors: string[];
   sizes: {
     name: string;
+    size: number;
     price: number;
     productWidth: number;
     productHeight: number;

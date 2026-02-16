@@ -18,22 +18,22 @@ const useProductSubmit = () => {
   const [sizes, setSizes] = useState<
     {
       name: string;
+      size: number;
       price: number;
       productWidth: number;
       productHeight: number;
       outerScaleFactorInches: number;
       innerScaleFactorInches: number;
     }[]
-  >([
-    {
-      name: '',
-      price: 0,
-      productWidth: 0,
-      productHeight: 0,
-      outerScaleFactorInches: 0,
-      innerScaleFactorInches: 0
-    }
-  ]);
+  >([{
+    name: '',
+    size: 0,
+    price: 0,
+    productWidth: 0,
+    productHeight: 0,
+    outerScaleFactorInches: 0,
+    innerScaleFactorInches: 0
+  }]);
   const [canvasElement, setCanvasElement] = useState<'circle' | 'square' | 'triangle'>('circle');
   const [brand, setBrand] = useState<IBCType>({ name: '', id: '' });
   const [category, setCategory] = useState<IBCType>({ name: '', id: '' });
@@ -86,7 +86,7 @@ const useProductSubmit = () => {
       category: category,
       canvas_shape: canvasElement,
       unit: data.unit,
-      quantity: Number(data.quantity),
+      stock: Number(data.stock),
       // colors: colors,
       sizes: sizes
     };
@@ -101,7 +101,7 @@ const useProductSubmit = () => {
     }
     formData.append('originalPrice', productData.originalPrice.toString());
     formData.append('price', productData.price.toString());
-    formData.append('quantity', productData.quantity.toString());
+    formData.append('stock', productData.stock.toString());
     if (productData.discount !== undefined) {
       formData.append('discount', productData.discount.toString());
     }
@@ -113,6 +113,7 @@ const useProductSubmit = () => {
 
     productData.sizes.forEach((item, index) => {
       formData.append(`sizes[${index}][name]`, `${item.name}`);
+      formData.append(`sizes[${index}][size]`, `${item.size}`);
       formData.append(`sizes[${index}][price]`, `${item.price}`);
       formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
       formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
@@ -177,7 +178,7 @@ const useProductSubmit = () => {
       category: category,
       canvas_shape: canvasElement,
       unit: data.unit,
-      quantity: Number(data.quantity),
+      stock: Number(data.stock),
       // colors: colors,
       sizes: sizes,
       tags: undefined
@@ -193,7 +194,7 @@ const useProductSubmit = () => {
     }
     formData.append('originalPrice', productData.originalPrice.toString());
     formData.append('price', productData.price.toString());
-    formData.append('quantity', productData.quantity.toString());
+    formData.append('stock', productData.stock.toString());
     if (productData.discount !== undefined) {
       formData.append('discount', productData.discount.toString());
     }
@@ -205,6 +206,7 @@ const useProductSubmit = () => {
 
     productData.sizes.forEach((item, index) => {
       formData.append(`sizes[${index}][name]`, `${item.name}`);
+      formData.append(`sizes[${index}][size]`, `${item.size}`);
       formData.append(`sizes[${index}][price]`, `${item.price}`);
       formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
       formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
