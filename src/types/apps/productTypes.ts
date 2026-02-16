@@ -1,3 +1,24 @@
+/** Quantity range with base price and discount for a button size */
+export interface QuantityRange {
+  minQuantity: number;
+  maxQuantity: number;
+  basePrice: number;
+  discountPercent: number;
+}
+
+/** Button size config: fixed size + dimensions + quantity-based pricing tiers */
+export interface ButtonSizeConfig {
+  _id?: string;
+  size: number;
+  productWidth: number;
+  productHeight: number;
+  outerScaleFactorInches: number;
+  innerScaleFactorInches: number;
+  quantityRanges: QuantityRange[];
+}
+
+export const BUTTON_SIZES = [1.0, 1.25, 2.25, 2.5, 3.0] as const;
+
 export interface IProduct {
   tags: string[] | undefined;
   // sku: string;
@@ -25,18 +46,9 @@ export interface IProduct {
     id: string;
   };
   unit: string;
-  stock: number;
+  // stock: number;
   // colors: string[];
-  sizes: {
-    _id?: string;
-    name: string;
-    size: number;
-    price: number;
-    productWidth: number;
-    productHeight: number;
-    outerScaleFactorInches: number;
-    innerScaleFactorInches: number;
-  }[];
+  sizes: ButtonSizeConfig[];
   type?: string;
   itemInfo?: string;
   status?: string;
@@ -75,17 +87,9 @@ export interface IAddProduct extends IProduct {
   };
   canvas_shape: 'circle' | 'square' | 'triangle';
   unit: string;
-  stock: number;
+  // stock: number;
   // colors: string[];
-  sizes: {
-    name: string;
-    size: number;
-    price: number;
-    productWidth: number;
-    productHeight: number;
-    outerScaleFactorInches: number;
-    innerScaleFactorInches: number;
-  }[];
+  sizes: ButtonSizeConfig[];
   type?: string;
   itemInfo?: string;
   status?: string;

@@ -77,7 +77,7 @@ const AddProductForm = () => {
               </Box>
               <ProductCategory setCategory={setCategory} />
               <ErrorMsg msg={errors?.category?.message as string} />
-              <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
+              {/* <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
                 <Typography variant='subtitle1'>Product Stock</Typography>
               </Box>
               <CustomTextField
@@ -85,7 +85,7 @@ const AddProductForm = () => {
                 fullWidth
                 placeholder='e.g. 100'
               />
-              <ErrorMsg msg={errors?.stock?.message as string} />
+              <ErrorMsg msg={errors?.stock?.message as string} /> */}
             </CardContent>
           </Card>
 

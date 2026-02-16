@@ -429,6 +429,20 @@ const TemplateTables = () => {
                     </CustomTextField>
                   </div>
 
+                  {selectedPlan === "premium" ? <div className='mb-6'>
+                    <p className='mb-0 text-base'>Price</p>
+                    <CustomTextField
+                      {...register('template_price', {
+                        required: `Price is required!`
+                      })}
+                      className='input w-full h-[44px] rounded-md border border-gray6 text-base mt-3'
+                      type='text'
+                      name='template_price'
+                      placeholder='Enter Price Here'
+                    />
+                    <ErrorMsg msg={(errors?.template_price?.message as string) || ''} />
+                  </div> : null}
+
                   <div className='flex flex-col justify-center gap-2 mb-4'>
                     <Typography className='hidden sm:block'>Template Type</Typography>
                     <CustomTextField
@@ -441,20 +455,6 @@ const TemplateTables = () => {
                       <MenuItem value='square'>Square</MenuItem>
                       {/* <MenuItem value='triangle'>Triangle</MenuItem> */}
                     </CustomTextField>
-                  </div>
-
-                  <div className='mb-6'>
-                    <p className='mb-0 text-base'>Price</p>
-                    <CustomTextField
-                      {...register('template_price', {
-                        required: `Price is required!`
-                      })}
-                      className='input w-full h-[44px] rounded-md border border-gray6 text-base mt-3'
-                      type='text'
-                      name='template_price'
-                      placeholder='Enter Price Here'
-                    />
-                    <ErrorMsg msg={(errors?.template_price?.message as string) || ''} />
                   </div>
 
                   <TemplateTags register={register} tags={tags} setTags={setTags} error={validationError} />

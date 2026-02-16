@@ -131,21 +131,7 @@ const EditTemplate = ({ id }: { id: string }) => {
               </CustomTextField>
             </div>
 
-            <div className='flex flex-col justify-center gap-2 mb-4'>
-              <Typography className='hidden sm:block'>Template Type</Typography>
-              <CustomTextField
-                select
-                value={templateType}
-                onChange={e => setTemplateType(e.target.value)}
-                className='w-full'
-              >
-                <MenuItem value='circle'>Circle</MenuItem>
-                <MenuItem value='square'>Square</MenuItem>
-                {/* <MenuItem value='triangle'>Triangle</MenuItem> */}
-              </CustomTextField>
-            </div>
-
-            <div className='mb-6'>
+            {selectedPlan === "premium" ? <div className='mb-6'>
               <p className='mb-0 text-base'>Price</p>
               <CustomTextField
                 {...register('template_price', {
@@ -158,6 +144,20 @@ const EditTemplate = ({ id }: { id: string }) => {
                 defaultValue={templateData?.data?.templatePrice}
               />
               <ErrorMsg msg={(errors?.template_price?.message as string) || ''} />
+            </div> : null}
+
+            <div className='flex flex-col justify-center gap-2 mb-4'>
+              <Typography className='hidden sm:block'>Template Type</Typography>
+              <CustomTextField
+                select
+                value={templateType}
+                onChange={e => setTemplateType(e.target.value)}
+                className='w-full'
+              >
+                <MenuItem value='circle'>Circle</MenuItem>
+                <MenuItem value='square'>Square</MenuItem>
+                {/* <MenuItem value='triangle'>Triangle</MenuItem> */}
+              </CustomTextField>
             </div>
 
             <TemplateTags

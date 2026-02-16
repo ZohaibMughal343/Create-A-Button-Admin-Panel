@@ -19,7 +19,7 @@ import useProductSubmit from '@/hooks/useProductSubmit';
 import { useGetProductQuery } from '@/redux-store/services/product';
 import BackType from '../backType';
 import Loader from '@/components/Loader';
-import SizeType from '../sizeType';
+import ProductSizeType from '../sizeType';
 
 const EditProductForm = ({ id }: { id: string }) => {
   const { data: productData, isLoading, isError, error } = useGetProductQuery(id);
@@ -99,7 +99,7 @@ const EditProductForm = ({ id }: { id: string }) => {
               </Box>
               <ProductCategory setCategory={setCategory} default_value={productData?.category} />
               <ErrorMsg msg={errors?.category?.message as string} />
-              <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
+              {/* <Box display='flex' alignItems='center' gap={1} mb={3} mt={4}>
                 <Typography variant='subtitle1'>Product Stock</Typography>
               </Box>
               <CustomTextField
@@ -108,7 +108,7 @@ const EditProductForm = ({ id }: { id: string }) => {
                 placeholder='e.g. 100'
                 defaultValue={productData?.stock}
               />
-              <ErrorMsg msg={errors?.stock?.message as string} />
+              <ErrorMsg msg={errors?.stock?.message as string} /> */}
             </CardContent>
           </Card>
 
@@ -226,7 +226,7 @@ const EditProductForm = ({ id }: { id: string }) => {
                 {/* <LocalOffer color='primary' /> */}
                 <Typography variant='subtitle1'>Product Sizes</Typography>
               </Box>
-              <SizeType sizeType={sizes} setSizeType={setSizes} default_value={productData?.sizes} />
+              <ProductSizeType sizeType={sizes} setSizeType={setSizes} default_value={productData?.sizes} />
               <ErrorMsg msg={errors?.sizes?.message as string} />
             </CardContent>
           </Card>

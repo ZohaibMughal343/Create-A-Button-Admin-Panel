@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams, useRouter } from 'next/navigation';
-import { IAddProduct } from '@/types/apps/productTypes';
+import { IAddProduct, ButtonSizeConfig, BUTTON_SIZES } from '@/types/apps/productTypes';
 import { notifyError, notifySuccess } from '@/utils/toast';
 import { useAddProductMutation, useEditProductMutation } from '@/redux-store/services/product';
 
@@ -15,25 +15,15 @@ const useProductSubmit = () => {
   const [img, setImg] = useState<File | null>(null);
   const [relatedImages, setRelatedImages] = useState<string[]>([]);
   const [backType, setbackType] = useState<{ name: string; price: number }[]>([{ name: '', price: 0 }]);
-  const [sizes, setSizes] = useState<
-    {
-      name: string;
-      size: number;
-      price: number;
-      productWidth: number;
-      productHeight: number;
-      outerScaleFactorInches: number;
-      innerScaleFactorInches: number;
-    }[]
-  >([{
-    name: '',
-    size: 0,
-    price: 0,
+  const defaultSizes: ButtonSizeConfig[] = BUTTON_SIZES.map(size => ({
+    size,
     productWidth: 0,
     productHeight: 0,
     outerScaleFactorInches: 0,
-    innerScaleFactorInches: 0
-  }]);
+    innerScaleFactorInches: 0,
+    quantityRanges: [{ minQuantity: 0, maxQuantity: 0, basePrice: 0, discountPercent: 0 }]
+  }));
+  const [sizes, setSizes] = useState<ButtonSizeConfig[]>(defaultSizes);
   const [canvasElement, setCanvasElement] = useState<'circle' | 'square' | 'triangle'>('circle');
   const [brand, setBrand] = useState<IBCType>({ name: '', id: '' });
   const [category, setCategory] = useState<IBCType>({ name: '', id: '' });
@@ -86,7 +76,7 @@ const useProductSubmit = () => {
       category: category,
       canvas_shape: canvasElement,
       unit: data.unit,
-      stock: Number(data.stock),
+      // stock: Number(data.stock),
       // colors: colors,
       sizes: sizes
     };
@@ -101,7 +91,7 @@ const useProductSubmit = () => {
     }
     formData.append('originalPrice', productData.originalPrice.toString());
     formData.append('price', productData.price.toString());
-    formData.append('stock', productData.stock.toString());
+    // formData.append('stock', productData.stock.toString());
     if (productData.discount !== undefined) {
       formData.append('discount', productData.discount.toString());
     }
@@ -112,13 +102,12 @@ const useProductSubmit = () => {
     formData.append('unit', productData.unit);
 
     productData.sizes.forEach((item, index) => {
-      formData.append(`sizes[${index}][name]`, `${item.name}`);
       formData.append(`sizes[${index}][size]`, `${item.size}`);
-      formData.append(`sizes[${index}][price]`, `${item.price}`);
       formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
       formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
       formData.append(`sizes[${index}][outerScaleFactorInches]`, `${item.outerScaleFactorInches}`);
       formData.append(`sizes[${index}][innerScaleFactorInches]`, `${item.innerScaleFactorInches}`);
+      formData.append(`sizes[${index}][quantityRanges]`, JSON.stringify(item.quantityRanges || []));
     });
 
     if (productData.tags) {
@@ -178,7 +167,7 @@ const useProductSubmit = () => {
       category: category,
       canvas_shape: canvasElement,
       unit: data.unit,
-      stock: Number(data.stock),
+      // stock: Number(data.stock),
       // colors: colors,
       sizes: sizes,
       tags: undefined
@@ -194,7 +183,7 @@ const useProductSubmit = () => {
     }
     formData.append('originalPrice', productData.originalPrice.toString());
     formData.append('price', productData.price.toString());
-    formData.append('stock', productData.stock.toString());
+    // formData.append('stock', productData.stock.toString());
     if (productData.discount !== undefined) {
       formData.append('discount', productData.discount.toString());
     }
@@ -205,13 +194,12 @@ const useProductSubmit = () => {
     formData.append('unit', productData.unit);
 
     productData.sizes.forEach((item, index) => {
-      formData.append(`sizes[${index}][name]`, `${item.name}`);
       formData.append(`sizes[${index}][size]`, `${item.size}`);
-      formData.append(`sizes[${index}][price]`, `${item.price}`);
       formData.append(`sizes[${index}][productWidth]`, `${item.productWidth}`);
       formData.append(`sizes[${index}][productHeight]`, `${item.productHeight}`);
       formData.append(`sizes[${index}][outerScaleFactorInches]`, `${item.outerScaleFactorInches}`);
       formData.append(`sizes[${index}][innerScaleFactorInches]`, `${item.innerScaleFactorInches}`);
+      formData.append(`sizes[${index}][quantityRanges]`, JSON.stringify(item.quantityRanges || []));
     });
 
     if (productData.tags) {
