@@ -252,7 +252,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
                     type='input'
                     placeholder='Discount %'
                     inputProps={{ min: 0, max: 100 }}
-                    value={range.discountPercent === 0 ? '' : range.discountPercent}
+                    value={range.discountPercent === 0 ? 0 : range.discountPercent}
                     onChange={e => updateQuantityRange(sizeIndex, rangeIndex, 'discountPercent', e.target.value)}
                   />
                 </Grid>
