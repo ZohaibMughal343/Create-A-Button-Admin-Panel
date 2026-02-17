@@ -304,7 +304,7 @@ const Login = ({ mode }: { mode: SystemMode }) => {
                 Create an account
               </Typography>
             </div>
-            <Divider className='gap-2'>or</Divider>
+            {/* <Divider className='gap-2'>or</Divider>
             <Button
               color='secondary'
               className='self-center text-textPrimary'
@@ -313,7 +313,7 @@ const Login = ({ mode }: { mode: SystemMode }) => {
               onClick={() => loginWithGoogle()}
             >
               Sign in with Google
-            </Button>
+            </Button> */}
           </form>
         </div>
       </div>
