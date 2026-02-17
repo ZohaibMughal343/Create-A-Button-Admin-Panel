@@ -164,7 +164,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
                 />
               </Grid>
               <Grid item xs={12} sm={6} md={2.4}>
-                <Typography variant='subtitle2'>Product Width (in)</Typography>
+                <Typography variant='subtitle2'>Tag line (in)</Typography>
                 <CustomTextField
                   fullWidth
                   type='number'
@@ -173,7 +173,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
                 />
               </Grid>
               <Grid item xs={12} sm={6} md={2.4}>
-                <Typography variant='subtitle2'>Product Height (in)</Typography>
+                <Typography variant='subtitle2'>Cut Line (in)</Typography>
                 <CustomTextField
                   fullWidth
                   type='number'
@@ -182,7 +182,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
                 />
               </Grid>
               <Grid item xs={12} sm={6} md={2.4}>
-                <Typography variant='subtitle2'>Outer Boundary (in)</Typography>
+                <Typography variant='subtitle2'>Face Line</Typography>
                 <CustomTextField
                   fullWidth
                   type='number'
@@ -190,7 +190,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
                   onChange={e => updateDimension(sizeIndex, 'outerScaleFactorInches', e.target.value)}
                 />
               </Grid>
-              <Grid item xs={12} sm={6} md={2.4}>
+              {/* <Grid item xs={12} sm={6} md={2.4}>
                 <Typography variant='subtitle2'>Inner Boundary (in)</Typography>
                 <CustomTextField
                   fullWidth
@@ -198,7 +198,7 @@ const ProductSizeType = ({ sizeType, setSizeType, default_value }: IPropType) =>
                   value={config.innerScaleFactorInches || ''}
                   onChange={e => updateDimension(sizeIndex, 'innerScaleFactorInches', e.target.value)}
                 />
-              </Grid>
+              </Grid> */}
             </Grid>
 
             <Typography variant='subtitle2' sx={{ mt: 3, mb: 1, display: 'block' }}>
