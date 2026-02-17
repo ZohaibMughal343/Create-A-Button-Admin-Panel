@@ -34,6 +34,9 @@ const Preview = ({ id }: { id: string }) => {
       imageWidthInch: number,
       imageHeightInch: number
     ) => {
+
+      console.log("heifght", imageWidthInch)
+      console.log("width", imageHeightInch)
       const margin = 0.65; // Define margin for top, bottom, left, and right
       const customWidth = 794; // Set your custom width
       const customHeight = 1123; // Set your custom height
@@ -41,27 +44,49 @@ const Preview = ({ id }: { id: string }) => {
       const img = new Image();
       img.crossOrigin = 'Anonymous';
       img.onload = () => {
-        const imgHeight = (img.height * imageWidthInch) / img.width;
-        const pageWidth = doc.internal.pageSize.getWidth() - 2 * margin; // Adjust for left and right margins
-        const pageHeight = doc.internal.pageSize.getHeight() - 2 * margin; // Adjust for top and bottom margins
-        let x = margin; // Start x position with left margin
-        let y = margin; // Start y position with top margin
-        const gap = 0.15; // Gap between images
-        // Add the image dynamically based on the number of duplicates
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const gap = 0.15;
+
+        let x = margin;
+        let y = margin;
+
         for (let i = 0; i < numberOfDuplicates; i++) {
-          // If the current x position plus image width exceeds page width, move to the next line
-          if (x + imageWidthInch > pageWidth + margin) {
-            x = margin; // Reset x position to left margin
-            y += imgHeight + gap; // Move down to the next line with gap
+          const circleDiameter = imageHeightInch;
+          const circleRadius = circleDiameter / 2;
+          const imageSize = imageWidthInch;
+
+          // ✅ FIX 1: Check x overflow BEFORE drawing, not after
+          if (x + circleDiameter > pageWidth - margin) {
+            x = margin;              // Reset to left margin
+            y += circleDiameter + gap;
           }
-          // If the current y position plus image height exceeds page height, add a new page
-          if (y + imgHeight > pageHeight + margin) {
-            doc.addPage(); // Add a new page
-            y = margin; // Reset y position for the new page
+
+          // ✅ FIX 2: Use circleDiameter (not imgHeight) for page height check
+          // ✅ FIX 3: Also reset x when adding a new page
+          if (y + circleDiameter > pageHeight - margin) {
+            doc.addPage();
+            y = margin;
+            x = margin;             // ✅ FIX 3: Reset x on new page too
           }
-          doc.addImage(img, 'JPEG', x, y, imageWidthInch, imageHeightInch);
-          x += imageWidthInch + gap; // Move x position for the next image with gap
+
+          // Calculate circle center AFTER position is confirmed valid
+          const circleCenterX = x + circleRadius;
+          const circleCenterY = y + circleRadius;
+
+          // Draw circle
+          doc.setLineWidth(0.01);
+          doc.circle(circleCenterX, circleCenterY, circleRadius, 'S');
+
+          // Center image inside circle
+          const imageX = circleCenterX - imageSize / 2;
+          const imageY = circleCenterY - imageSize / 2;
+          doc.addImage(img, 'JPEG', imageX, imageY, imageSize, imageSize);
+
+          // ✅ FIX 4: Advance x AFTER drawing (it was already correct here, kept clean)
+          x += circleDiameter + gap;
         }
+
         doc.save('image.pdf');
       };
       img.src = imageUrl;
