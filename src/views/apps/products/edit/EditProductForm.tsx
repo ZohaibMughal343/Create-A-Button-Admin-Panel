@@ -169,10 +169,9 @@ const EditProductForm = ({ id }: { id: string }) => {
           </Card>
 
           {/* Pricing */}
-          <Card>
+          {/* <Card>
             <CardContent>
               <Box display='flex' alignItems='center' gap={1} mb={2}>
-                {/* <LocalOffer color='primary' /> */}
                 <Typography variant='subtitle1'>Pricing</Typography>
               </Box>
 
@@ -196,7 +195,7 @@ const EditProductForm = ({ id }: { id: string }) => {
                 <ErrorMsg msg={errors?.discount?.message as string} />
               </Box>
             </CardContent>
-          </Card>
+          </Card> */}
 
           <Card>
             <CardContent>
