@@ -27,81 +27,125 @@ const Preview = ({ id }: { id: string }) => {
     window.print();
   };
 
-  const handleImageClick = () => {
+  import jsPDF from 'jspdf';
+
+  interface CartItem {
+    productId: string;
+    orderQuantity: number;
+    productWidth: number;   // in inches
+    productHeight: number;  // in inches
+  }
+
+  interface InvoiceData {
+    cart: CartItem[];
+    image?: {
+      url: string;
+    };
+  }
+
+  const handleImageClick = (invoiceData: InvoiceData | null) => {
+    if (!invoiceData?.image?.url || !invoiceData.cart.length) return;
+
     const downloadPdf = (
       productId: string,
       imageUrl: string,
-      numberOfDuplicates: number,
-      imageWidthInch: number,
-      imageHeightInch: number,
+      quantity: number,
+      widthInch: number,
+      heightInch: number,
     ) => {
+      // ────────────────────────────────────────────────
+      // Decide shape and size
+      // ────────────────────────────────────────────────
       const isCircle = productId === "6974944e83d7aef335ca0ccd";
       const isSquare = productId === "697494d183d7aef335ca0ccf";
 
-      console.log("heifght", imageWidthInch)
-      console.log("width", imageHeightInch)
-      const margin = 0.65; // Define margin for top, bottom, left, and right
-      const customWidth = 794; // Set your custom width
-      const customHeight = 1123; // Set your custom height
-      const doc = new JavascriptPDF({ orientation: 'portrait', unit: 'in', format: [8.5, 11] });
+      // Use the **smaller** dimension as base size so image fits nicely
+      // (prevents distortion or overflow in non-square shapes)
+      const baseSizeInch = Math.min(widthInch, heightInch);
+
+      console.log(`Product ${productId} → ${isCircle ? 'circle' : isSquare ? 'square' : 'unknown'}`);
+      console.log(`Using size: ${baseSizeInch.toFixed(3)} in`);
+
+      const margin = 0.65;          // inches
+      const gap = 0.15;             // space between items
+      const pageWidth = 8.5;        // letter size
+      const pageHeight = 11;
+
+      const doc = new jsPDF({
+        orientation: 'portrait',
+        unit: 'in',
+        format: [pageWidth, pageHeight],
+      });
+
       const img = new Image();
       img.crossOrigin = 'Anonymous';
-      img.onload = () => {
-        const pageWidth = doc.internal.pageSize.getWidth();
-        const pageHeight = doc.internal.pageSize.getHeight();
-        const gap = 0.15;
 
+      img.onload = () => {
         let x = margin;
         let y = margin;
 
-        for (let i = 0; i < numberOfDuplicates; i++) {
-          const circleDiameter = imageHeightInch;
-          const circleRadius = circleDiameter / 2;
-          const imageSize = imageWidthInch;
-
-          // ✅ FIX 1: Check x overflow BEFORE drawing, not after
-          if (x + circleDiameter > pageWidth - margin) {
-            x = margin;              // Reset to left margin
-            y += circleDiameter + gap;
+        for (let i = 0; i < quantity; i++) {
+          // ─── Check if we need to go to next row ───────────────────────
+          if (x + baseSizeInch > pageWidth - margin) {
+            x = margin;
+            y += baseSizeInch + gap;
           }
 
-          // ✅ FIX 2: Use circleDiameter (not imgHeight) for page height check
-          // ✅ FIX 3: Also reset x when adding a new page
-          if (y + circleDiameter > pageHeight - margin) {
+          // ─── Check if we need a new page ──────────────────────────────
+          if (y + baseSizeInch > pageHeight - margin) {
             doc.addPage();
             y = margin;
-            x = margin;             // ✅ FIX 3: Reset x on new page too
+            x = margin;
           }
 
-          // Calculate circle center AFTER position is confirmed valid
-          const circleCenterX = x + circleRadius;
-          const circleCenterY = y + circleRadius;
+          const centerX = x + baseSizeInch / 2;
+          const centerY = y + baseSizeInch / 2;
 
-          // Draw circle
+          // ─── Draw shape outline ───────────────────────────────────────
           doc.setLineWidth(0.01);
+
           if (isCircle) {
-            doc.circle(circleCenterX, circleCenterY, circleRadius, 'S');
+            doc.circle(centerX, centerY, baseSizeInch / 2, 'S'); // 'S' = stroke
+          } else if (isSquare) {
+            // rect(x, y, width, height, style)
+            doc.rect(x, y, baseSizeInch, baseSizeInch, 'S');
           }
-          if (isSquare) {
-            doc.rect(circleCenterX, circleCenterY, circleDiameter, circleDiameter, 'S');
-          }
+          // else → no border, or you can add default behavior
 
-          // Center image inside circle
-          const imageX = circleCenterX - imageSize / 2;
-          const imageY = circleCenterY - imageSize / 2;
-          doc.addImage(img, 'JPEG', imageX, imageY, imageSize, imageSize);
+          // ─── Place image centered inside the shape ───────────────────
+          const imgX = centerX - widthInch / 2;
+          const imgY = centerY - heightInch / 2;
 
-          // ✅ FIX 4: Advance x AFTER drawing (it was already correct here, kept clean)
-          x += circleDiameter + gap;
+          doc.addImage(
+            img,
+            'JPEG',           // or 'PNG' if needed
+            imgX,
+            imgY,
+            widthInch,        // ← original requested size
+            heightInch
+          );
+
+          // Move to next position
+          x += baseSizeInch + gap;
         }
 
-        doc.save('image.pdf');
+        doc.save(`stickers-${productId.slice(-6)}.pdf`);
       };
+
       img.src = imageUrl;
     };
 
-    invoiceData?.cart.map(item => {
-      downloadPdf(item.productId, invoiceData.image!.url, item.orderQuantity, item.productWidth, item.productHeight);
+    // Call for each cart item (they may have different shapes/sizes)
+    invoiceData.cart.forEach((item) => {
+      if (invoiceData.image?.url) {
+        downloadPdf(
+          item.productId,
+          invoiceData.image.url,
+          item.orderQuantity,
+          item.productWidth,
+          item.productHeight
+        );
+      }
     });
   };
 
