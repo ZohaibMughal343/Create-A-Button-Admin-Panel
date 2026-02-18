@@ -27,8 +27,6 @@ const Preview = ({ id }: { id: string }) => {
     window.print();
   };
 
-  import jsPDF from 'jspdf';
-
   interface CartItem {
     productId: string;
     orderQuantity: number;
@@ -71,7 +69,7 @@ const Preview = ({ id }: { id: string }) => {
       const pageWidth = 8.5;        // letter size
       const pageHeight = 11;
 
-      const doc = new jsPDF({
+      const doc = new JavascriptPDF({
         orientation: 'portrait',
         unit: 'in',
         format: [pageWidth, pageHeight],
