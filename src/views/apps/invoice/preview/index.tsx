@@ -41,7 +41,7 @@ const Preview = ({ id }: { id: string }) => {
     };
   }
 
-  const handleImageClick = (invoiceData: InvoiceData | null) => {
+  const handleImageClick = () => {
     if (!invoiceData?.image?.url || !invoiceData.cart.length) return;
 
     const downloadPdf = (

@@ -25,6 +25,7 @@ export interface Order {
     _id?: string;
     title: string;
     orderQuantity: number;
+    productId: string;
     price: number;
     originalPrice: number;
     backType: string;
