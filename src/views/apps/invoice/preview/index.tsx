@@ -29,11 +29,14 @@ const Preview = ({ id }: { id: string }) => {
 
   const handleImageClick = () => {
     const downloadPdf = (
+      productId: string,
       imageUrl: string,
       numberOfDuplicates: number,
       imageWidthInch: number,
-      imageHeightInch: number
+      imageHeightInch: number,
     ) => {
+      const isCircle = productId === "6974944e83d7aef335ca0ccd";
+      const isSquare = productId === "697494d183d7aef335ca0ccf";
 
       console.log("heifght", imageWidthInch)
       console.log("width", imageHeightInch)
@@ -76,7 +79,12 @@ const Preview = ({ id }: { id: string }) => {
 
           // Draw circle
           doc.setLineWidth(0.01);
-          doc.circle(circleCenterX, circleCenterY, circleRadius, 'S');
+          if (isCircle) {
+            doc.circle(circleCenterX, circleCenterY, circleRadius, 'S');
+          }
+          if (isSquare) {
+            doc.rect(circleCenterX, circleCenterY, circleDiameter, circleDiameter, 'S');
+          }
 
           // Center image inside circle
           const imageX = circleCenterX - imageSize / 2;
@@ -93,7 +101,7 @@ const Preview = ({ id }: { id: string }) => {
     };
 
     invoiceData?.cart.map(item => {
-      downloadPdf(invoiceData.image!.url, item.orderQuantity, item.productWidth, item.productHeight);
+      downloadPdf(item.productId, invoiceData.image!.url, item.orderQuantity, item.productWidth, item.productHeight);
     });
   };
 
