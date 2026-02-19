@@ -120,8 +120,8 @@ const TemplateTables = () => {
           const rowIndex = row.index + 1;
           return (
             <Typography className='font-medium' color='text.primary'>
-              {/* #{row.original._id} */}
-              {rowIndex}.
+              #{row.original._id}
+              {/* {rowIndex}. */}
             </Typography>
           );
         }
