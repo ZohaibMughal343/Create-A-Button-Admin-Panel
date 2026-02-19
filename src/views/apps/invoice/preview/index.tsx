@@ -34,7 +34,6 @@ const Preview = ({ id }: { id: string }) => {
       numberOfDuplicates: number,
       imageWidthInch: number,
       imageHeightInch: number
-      imageHeightInch: number
     ) => {
 
       const isCircle = productId === "6974944e83d7aef335ca0ccd";
