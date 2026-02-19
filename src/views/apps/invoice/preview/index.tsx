@@ -33,8 +33,9 @@ const Preview = ({ id }: { id: string }) => {
       imageUrl: string,
       numberOfDuplicates: number,
       imageWidthInch: number,
-      imageHeightInch: number,
+      imageHeightInch: number
     ) => {
+
       const isCircle = productId === "6974944e83d7aef335ca0ccd";
       const isSquare = productId === "697494d183d7aef335ca0ccf";
 
@@ -79,18 +80,16 @@ const Preview = ({ id }: { id: string }) => {
 
           // Draw circle
           doc.setLineWidth(0.01);
-          // if (isCircle) {
-          //   doc.circle(circleCenterX, circleCenterY, circleRadius, 'S');
-          // }
-          // if (isSquare) {
-          //   doc.rect(circleCenterX, circleCenterY, imageHeightInch, imageHeightInch, 'S');
-          // }
-          doc.circle(circleCenterX, circleCenterY, circleRadius, 'S');
+          if (isCircle) {
+            doc.circle(circleCenterX, circleCenterY, circleRadius, 'S');
+          } else if (isSquare) {
+            doc.rect(x, y, circleDiameter, circleDiameter, 'S');
+          }
 
           // Center image inside circle
           const imageX = circleCenterX - imageSize / 2;
           const imageY = circleCenterY - imageSize / 2;
-          doc.addImage(img, 'JPEG', imageX, imageY, imageSize, imageSize);
+            doc.addImage(img, 'JPEG', imageX, imageY, imageSize, imageSize);
 
           // ✅ FIX 4: Advance x AFTER drawing (it was already correct here, kept clean)
           x += circleDiameter + gap;
@@ -105,6 +104,7 @@ const Preview = ({ id }: { id: string }) => {
       downloadPdf(item.productId, invoiceData.image!.url, item.orderQuantity, item.productWidth, item.productHeight);
     });
   };
+
 
   const handleFetchShipmentData = async () => {
     setIsLoading(true);
