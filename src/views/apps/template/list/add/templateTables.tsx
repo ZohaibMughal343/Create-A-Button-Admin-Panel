@@ -70,6 +70,7 @@ const TemplateTables = () => {
   const [data, setData] = useState<ITemplateItem[]>([]);
   const [filteredData, setFilteredData] = useState<ITemplateItem[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isCopied, setIsCopied] = useState<boolean>(false);
 
   // Hooks
   const { lang: locale } = useParams();
@@ -108,6 +109,30 @@ const TemplateTables = () => {
     return <CustomTextField {...props} value={value} onChange={e => setValue(e.target.value)} />;
   };
 
+  const onCopyTemplateId = async (templateId: string) => {
+    try {
+      await navigator.clipboard.writeText(templateId);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch (err) {
+      const textArea = document.createElement("textarea");
+      textArea.value = templateId;
+      textArea.style.cssText = "position:fixed;left:-9999px;top:-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        setIsCopied(true);
+        setTimeout(() => setIsCopied(false), 2000);
+      } catch {
+        setIsCopied(false);
+      } finally {
+        document.body.removeChild(textArea);
+      }
+    }
+  };
+
   const columnHelper = createColumnHelper<TemplateRes>();
 
   const columns = useMemo(
@@ -120,8 +145,8 @@ const TemplateTables = () => {
           const rowIndex = row.index + 1;
           return (
             <Typography className='font-medium' color='text.primary'>
-              #{row.original._id}
-              {/* {rowIndex}. */}
+              {/* #{row.original._id} */}
+              {rowIndex}.
             </Typography>
           );
         }
@@ -162,6 +187,10 @@ const TemplateTables = () => {
               >
                 <i className='tabler-pencil text-textSecondary' />
               </Link>
+            </IconButton>
+            <IconButton onClick={() => onCopyTemplateId(row.original._id)}>
+              {isCopied ? <i className='tabler-copy-check text-textSecondary' /> :
+                <i className='tabler-copy text-textSecondary' />}
             </IconButton>
 
             {/* <OptionMenu
