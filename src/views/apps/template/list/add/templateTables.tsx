@@ -70,7 +70,8 @@ const TemplateTables = () => {
   const [data, setData] = useState<ITemplateItem[]>([]);
   const [filteredData, setFilteredData] = useState<ITemplateItem[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [isCopied, setIsCopied] = useState<boolean>(false);
+
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Hooks
   const { lang: locale } = useParams();
@@ -110,27 +111,9 @@ const TemplateTables = () => {
   };
 
   const onCopyTemplateId = async (templateId: string) => {
-    try {
-      await navigator.clipboard.writeText(templateId);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    } catch (err) {
-      const textArea = document.createElement("textarea");
-      textArea.value = templateId;
-      textArea.style.cssText = "position:fixed;left:-9999px;top:-9999px";
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      try {
-        document.execCommand("copy");
-        setIsCopied(true);
-        setTimeout(() => setIsCopied(false), 2000);
-      } catch {
-        setIsCopied(false);
-      } finally {
-        document.body.removeChild(textArea);
-      }
-    }
+    await navigator.clipboard.writeText(templateId);
+    setCopiedId(templateId);
+    setTimeout(() => setCopiedId(null), 500);
   };
 
   const columnHelper = createColumnHelper<TemplateRes>();
@@ -189,8 +172,10 @@ const TemplateTables = () => {
               </Link>
             </IconButton>
             <IconButton onClick={() => onCopyTemplateId(row.original._id)}>
-              {isCopied ? <i className='tabler-copy-check text-textSecondary' /> :
-                <i className='tabler-copy text-textSecondary' />}
+              {copiedId === row.original._id
+                ? <i className='tabler-copy-check text-textSecondary' />
+                : <i className='tabler-copy text-textSecondary' />
+              }
             </IconButton>
 
             {/* <OptionMenu
@@ -221,7 +206,7 @@ const TemplateTables = () => {
         )
       })
     ],
-    [data]
+    [data, copiedId]
   );
 
   const table = useReactTable({
