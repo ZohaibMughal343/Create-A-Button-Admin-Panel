@@ -39,45 +39,44 @@ const Preview = ({ id }: { id: string }) => {
       const isCircle = productId === "6974944e83d7aef335ca0ccd";
       const isSquare = productId === "697494d183d7aef335ca0ccf";
 
+      console.log("heifght", imageWidthInch)
+      console.log("width", imageHeightInch)
       const margin = 0.65; // Define margin for top, bottom, left, and right
-      const bleed = 0.125; // Bleed area on each side (1/8 inch is industry standard)
-
-      // const customWidth = 794; // Set your custom width
-      // const customHeight = 1123; // Set your custom height
+      const customWidth = 794; // Set your custom width
+      const customHeight = 1123; // Set your custom height
       const doc = new JavascriptPDF({ orientation: 'portrait', unit: 'in', format: [8.5, 11] });
       const img = new Image();
       img.crossOrigin = 'Anonymous';
       img.onload = () => {
-        const pageWidth = doc.internal.pageSize.getWidth() - 2 * margin;
-        const pageHeight = doc.internal.pageSize.getHeight() - 2 * margin;
-        const gap = 0.35; // Increased gap to accommodate bleed + cut lines
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const gap = 0.15;
 
         let x = margin;
         let y = margin;
 
-        if (isCircle) {
-          for (let i = 0; i < numberOfDuplicates; i++) {
-            const circleDiameter = imageHeightInch;
-            const circleRadius = circleDiameter / 2;
-            const imageSize = imageWidthInch;
+        for (let i = 0; i < numberOfDuplicates; i++) {
+          const circleDiameter = imageHeightInch;
+          const circleRadius = circleDiameter / 2;
+          const imageSize = imageWidthInch;
 
-            // ✅ FIX 1: Check x overflow BEFORE drawing, not after
-            if (x + circleDiameter > pageWidth + margin) {
-              x = margin; // Reset to left margin
-              y += circleDiameter + gap;
-            }
+          // ✅ FIX 1: Check x overflow BEFORE drawing, not after
+          if (x + circleDiameter > pageWidth - margin) {
+            x = margin;              // Reset to left margin
+            y += circleDiameter + gap;
+          }
 
-            // ✅ FIX 2: Use circleDiameter (not imgHeight) for page height check
-            // ✅ FIX 3: Also reset x when adding a new page
-            if (y + circleDiameter > pageHeight + margin) {
-              doc.addPage();
-              y = margin;
-              x = margin; // ✅ FIX 3: Reset x on new page too
-            }
+          // ✅ FIX 2: Use circleDiameter (not imgHeight) for page height check
+          // ✅ FIX 3: Also reset x when adding a new page
+          if (y + circleDiameter > pageHeight - margin) {
+            doc.addPage();
+            y = margin;
+            x = margin;             // ✅ FIX 3: Reset x on new page too
+          }
 
-            // Calculate circle center AFTER position is confirmed valid
-            const circleCenterX = x + circleRadius;
-            const circleCenterY = y + circleRadius;
+          // Calculate circle center AFTER position is confirmed valid
+          const circleCenterX = x + circleRadius;
+          const circleCenterY = y + circleRadius;
 
           // Draw circle
           doc.setLineWidth(0.01);
@@ -92,37 +91,8 @@ const Preview = ({ id }: { id: string }) => {
           const imageY = circleCenterY - imageSize / 2;
             doc.addImage(img, 'JPEG', imageX, imageY, imageSize, imageSize);
 
-            // ✅ FIX 4: Advance x AFTER drawing (it was already correct here, kept clean)
-            x += circleDiameter + gap;
-          }
-        }
-
-        if (isSquare) {
-          for (let i = 0; i < numberOfDuplicates; i++) {
-            const imageSize = imageWidthInch;
-
-            // Check x overflow BEFORE drawing
-            if (x + imageWidthInch > pageWidth + margin) {
-              x = margin;
-              y += imageHeightInch + gap;
-            }
-
-            // Check y overflow and add new page if needed
-            if (y + imageHeightInch > pageHeight + margin) {
-              doc.addPage();
-              y = margin;
-              x = margin;
-            }
-
-            // 1. Draw outer bleed rectangle (light gray) - full size
-            doc.setLineWidth(0.01);
-            doc.rect(x, y, imageSize + bleed * 2, imageSize + bleed * 2, 'S');
-
-            // 4. Add the image (full bleed size)
-            doc.addImage(img, 'JPEG', x + bleed, y + bleed, imageSize, imageSize);
-
-            x += imageWidthInch + gap;
-          }
+          // ✅ FIX 4: Advance x AFTER drawing (it was already correct here, kept clean)
+          x += circleDiameter + gap;
         }
 
         doc.save('image.pdf');
