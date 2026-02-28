@@ -17,6 +17,7 @@ import {
 } from '@mui/material';
 
 import classnames from 'classnames';
+import Swal from "sweetalert2";
 
 // Next Imports
 import Link from 'next/link';
@@ -160,7 +161,21 @@ const TemplateTables = () => {
         enableSorting: false,
         cell: ({ row }) => (
           <div className='flex items-center'>
-            <IconButton onClick={() => deleteTemplate(row.original._id)}>
+            <IconButton onClick={() => {
+              Swal.fire({
+                title: 'Are you sure?',
+                text: 'You won\'t be able to revert this!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+              }).then((result) => {
+                if (result.isConfirmed) {
+                  deleteTemplate(row.original._id)
+                }
+              })
+            }}>
               <i className='tabler-trash text-textSecondary' />
             </IconButton>
             <IconButton>
