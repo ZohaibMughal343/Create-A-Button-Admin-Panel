@@ -62,13 +62,13 @@ const AccountDetails = () => {
     setUpdateFormData({ ...updateFormData, [field]: value });
   };
 
-  const handleSaveChanges = async e => {
+  const handleSaveChanges = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       const formData = new FormData();
 
       formData.append('email', updateFormData?.email);
-      formData.append('image', selectedFile as Blob);
+      formData.append('image', selectedFile ?? imgSrc);
       formData.append('name', updateFormData?.name);
       formData.append('phone', updateFormData?.phone);
       formData.append('country', updateFormData?.country);
